@@ -15,6 +15,7 @@
 #   --workdir DIR      dossier de travail (défaut : <dépôt>/build/iso)
 #   --cachyos-ref REF  branche, tag ou commit de CachyOS-Live-ISO (défaut : master)
 #   --skip-packages    réutilise le dépôt local déjà construit dans le dossier de travail
+#   --packages-only    construit seulement les paquets et le dépôt local (CI), sans ISO
 #   -h, --help         aide
 #
 # Voir docs/BUILD_ISO.md.
@@ -31,6 +32,7 @@ CACHYOS_REF="master"
 REPO_URL="${SUNFLOWER_REPO_URL:-}"
 LIVE_ONLY=false
 SKIP_PACKAGES=false
+PACKAGES_ONLY=false
 
 # ------------------------------------------------------------------ affichage
 msg()  { printf '\033[1;32m==>\033[0m %s\n' "$*"; }
@@ -48,12 +50,13 @@ while (($#)); do
         --workdir)       [[ $# -ge 2 ]] || die "--workdir attend un dossier"; WORKDIR="$2"; shift 2 ;;
         --cachyos-ref)   [[ $# -ge 2 ]] || die "--cachyos-ref attend une référence git"; CACHYOS_REF="$2"; shift 2 ;;
         --skip-packages) SKIP_PACKAGES=true; shift ;;
+        --packages-only) PACKAGES_ONLY=true; shift ;;
         -h|--help)       usage 0 ;;
         *)               warn "option inconnue : $1"; usage 1 ;;
     esac
 done
 
-if [[ -z "$REPO_URL" && "$LIVE_ONLY" != true ]]; then
+if [[ -z "$REPO_URL" && "$LIVE_ONLY" != true && "$PACKAGES_ONLY" != true ]]; then
     die "aucune URL de dépôt [sunflower] : passez --repo-url URL (ou SUNFLOWER_REPO_URL),
     ou --live-only pour une ISO de démonstration sans installateur.
     Raison : l'installation de CachyOS est « en ligne » (pacstrap) : les paquets Sunflower
@@ -84,6 +87,7 @@ check_host() {
     ((${#missing[@]} == 0)) || die "commandes manquantes : ${missing[*]}
     Installez : sudo pacman -S --needed base-devel git rsync python librsvg"
 
+    [[ "$PACKAGES_ONLY" == true ]] && return 0
     local pkgs=(archiso mkinitcpio-archiso git squashfs-tools grub) absent=() p
     for p in "${pkgs[@]}"; do pacman -Qq "$p" >/dev/null 2>&1 || absent+=("$p"); done
     ((${#absent[@]} == 0)) || die "paquets requis par CachyOS-Live-ISO absents : ${absent[*]}
@@ -278,6 +282,7 @@ main() {
     check_host
     check_generated
     build_packages
+    [[ "$PACKAGES_ONLY" == true ]] && { msg "Paquets prêts : $LOCAL_REPO"; return 0; }
     clone_cachyos
     apply_overlay
     run_buildiso

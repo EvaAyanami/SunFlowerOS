@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="t">
+<title id="t">Sunflower OS — gabarit d'icône d'application</title>
+<defs>
+<linearGradient id="tile" x1="128" y1="16" x2="128" y2="240" gradientUnits="userSpaceOnUse">
+<stop offset="0" stop-color="#FFD34D"/><stop offset="1" stop-color="#D98E00"/></linearGradient>
+<linearGradient id="sheen" x1="128" y1="16" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+<stop offset="0" stop-color="#FFFFFF" stop-opacity=".35"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
+</defs>
+<!-- Gabarit d'icône Sunflower : squircle (rayon 22,37 %, coins continus) de 224 px sur 256, marge 16.
+     Remplacer le dégradé #tile par une variante (or, graphite #16181D -> #2F343E, indigo #4F5BD5 -> #3A49C4).
+     Pictogramme : blanc #FFFFFF (ou graphite sur or), contenu dans le cercle-repère r=72,
+     épaisseur de trait 14–16 px. Les repères (#keylines) sont masqués : display="none". -->
+<g id="base">
+<path d="M96.17 16L159.83 16C223.97 16 240 32.03 240 96.17L240 159.83C240 223.97 223.97 240 159.83 240L96.17 240C32.03 240 16 223.97 16 159.83L16 96.17C16 32.03 32.03 16 96.17 16Z" fill="url(#tile)"/>
+<path d="M96.17 16L159.83 16C223.97 16 240 32.03 240 96.17L240 159.83C240 223.97 223.97 240 159.83 240L96.17 240C32.03 240 16 223.97 16 159.83L16 96.17C16 32.03 32.03 16 96.17 16Z" fill="url(#sheen)"/>
+<path d="M96.17 16L159.83 16C223.97 16 240 32.03 240 96.17L240 159.83C240 223.97 223.97 240 159.83 240L96.17 240C32.03 240 16 223.97 16 159.83L16 96.17C16 32.03 32.03 16 96.17 16Z" fill="none" stroke="#000000" stroke-opacity=".08" stroke-width="1"/>
+</g>
+<g id="keylines" display="none" fill="none" stroke="#FF00FF" stroke-width=".75">
+<circle cx="128" cy="128" r="72"/><circle cx="128" cy="128" r="96"/>
+<rect x="56" y="56" width="144" height="144" rx="8"/><rect x="72" y="40" width="112" height="176" rx="8"/>
+<rect x="40" y="72" width="176" height="112" rx="8"/>
+</g>
+<g id="glyph"><!-- pictogramme de l'application --></g>
+</svg>

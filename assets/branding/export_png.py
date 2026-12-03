@@ -10,8 +10,13 @@ Dépendance : PySide6 (QtSvg). Fonctionne sans affichage (QT_QPA_PLATFORM=offscr
 Logos (seulement si les fichiers existent — le kit final n'est produit qu'après
 le choix d'une direction de concept) :
   logo-symbol.svg            -> png/logo-symbol-{16..512}.png
-                                (16/24/32 px depuis logo-compact.svg s'il existe : coupe petite taille)
-  logo-horizontal-*.svg      -> png/<nom>-1024.png (1024 px de large)
+                                (16/24/32 px depuis logo-symbol-small.svg : coupe petite taille)
+  logo-symbol-on-dark.svg    -> png/logo-symbol-on-dark-{16..512}.png (idem, fonds sombres)
+  logo-symbol-mono-*.svg     -> png/<nom>-{64,256}.png
+  logo-horizontal-*.svg, logo-lockup.svg, logo-stacked.svg, logo-compact*.svg,
+  login-logo.svg             -> png/<nom>-1024.png (1024 px de large)
+  boot-logo.svg              -> png/boot-logo-{256,512}.png (Plymouth)
+  installer-logo.svg, logo-start-here.svg -> png/<nom>-{22,32,48,64,128,256}.png
   favicon.svg                -> favicon.ico (16, 32, 48)
 Concepts : concepts/<x>-symbol.svg -> concepts/png/<x>-symbol-{16,32,64,256}.png
 Fonds d'écran : ../wallpapers/*.svg -> 3840x2160 ; si le PNG dépasse 3 Mo,
@@ -81,16 +86,32 @@ def write_ico(images: list[QImage], path: Path):
 
 
 def export_logos():
-    sym, compact = HERE / "logo-symbol.svg", HERE / "logo-compact.svg"
-    if sym.exists():
-        for s in SYMBOL_SIZES:
-            src = compact if (s <= 32 and compact.exists()) else sym
-            save(render(src, s, s), PNG / f"logo-symbol-{s}.png")
-    for lockup in sorted(HERE.glob("logo-horizontal-*.svg")):
-        save(render(lockup, 1024), PNG / f"{lockup.stem}-1024.png")
+    for big, small, stem in (("logo-symbol.svg", "logo-symbol-small.svg", "logo-symbol"),
+                             ("logo-symbol-on-dark.svg", "logo-symbol-small-on-dark.svg", "logo-symbol-on-dark")):
+        sym, compact = HERE / big, HERE / small
+        if sym.exists():
+            for s in SYMBOL_SIZES:
+                src = compact if (s <= 32 and compact.exists()) else sym
+                save(render(src, s, s), PNG / f"{stem}-{s}.png")
+    for mono in sorted(HERE.glob("logo-symbol-mono-*.svg")):
+        for s in (64, 256):
+            save(render(mono, s, s), PNG / f"{mono.stem}-{s}.png")
+    wide = sorted(HERE.glob("logo-horizontal-*.svg")) + sorted(HERE.glob("logo-compact*.svg")) + [
+        HERE / n for n in ("logo-lockup.svg", "logo-stacked.svg", "login-logo.svg")]
+    for lockup in wide:
+        if lockup.exists():
+            save(render(lockup, 1024), PNG / f"{lockup.stem}-1024.png")
+    if (HERE / "boot-logo.svg").exists():
+        for s in (256, 512):
+            save(render(HERE / "boot-logo.svg", s), PNG / f"boot-logo-{s}.png")
+    for name in ("installer-logo.svg", "logo-start-here.svg"):
+        if (HERE / name).exists():
+            for s in (22, 32, 48, 64, 128, 256):
+                save(render(HERE / name, s, s), PNG / f"{Path(name).stem}-{s}.png")
     fav = HERE / "favicon.svg"
     if fav.exists():
         write_ico([render(fav, s, s) for s in (16, 32, 48)], HERE / "favicon.ico")
+        save(render(fav, 32, 32), PNG / "favicon-32.png")
     concepts = HERE / "concepts"
     for svg in sorted(concepts.glob("?-symbol*.svg")):
         for s in (16, 32, 64, 256):

@@ -1,0 +1,43 @@
+{
+  "brand": "Sunflower OS",
+  "tagline": "Le bureau Linux lumineux et simple",
+  "brief": "Une distribution Linux (base CachyOS, bureau KDE Plasma 6 avec barre du haut et dock) qui doit paraître chaleureuse, claire et soignée : la simplicité de Zorin, la finition d'un système premium, sans ressembler à Apple, CachyOS ou Zorin.",
+  "adjectives": ["lumineux", "calme", "soigné", "accessible", "vivant"],
+  "criteria": "Réussite : reconnaissable à 16 px, fonctionne en une couleur et en inversé, distinct des logos de distributions, évoque le tournesol sans être une illustration.",
+  "industry": "software",
+  "mockups": ["readme", "terminal", "app-icon", "website", "sticker", "favicon-tab"],
+  "nav": ["Télécharger", "Fonctionnalités", "Communauté"],
+  "brand_color": "#F5B700",
+  "tile_color": "#16181D",
+  "greyscale": false,
+  "final": true,
+  "designer": "Projet Sunflower OS",
+  "round": 2,
+  "concepts": [
+    {
+      "name": "Couronne de Fibonacci",
+      "symbol": "../logo-symbol.svg",
+      "lockup": "../logo-horizontal-light.svg",
+      "stacked": "../logo-stacked.svg",
+      "avatar": "../logo-symbol-small.svg",
+      "symbol_on_tile": "../logo-symbol-on-dark.svg",
+      "stacked_on_tile": "../boot-logo.svg",
+      "symbol_on_dark": "../logo-symbol-on-dark.svg",
+      "lockup_on_dark": "../logo-horizontal-dark.svg",
+      "stacked_on_dark": "../boot-logo.svg",
+      "idea": "21 rayons inclinés autour d'un cœur de 21 graines placées à l'angle d'or : la croissance en mouvement.",
+      "rationale": [
+        "Nombres de Fibonacci et angle d'or : la géométrie du vrai tournesol, traduite en système",
+        "L'inclinaison de 12° donne un mouvement de rotation : l'évolution continue d'une distribution rolling",
+        "Coupe petite taille (13 rayons, œil doré) nette de 16 à 32 px, sur fond clair comme sombre",
+        "Or tournesol + graine : deux couleurs, aucune confusion avec le vert-sarcelle de CachyOS"
+      ]
+    }
+  ],
+  "recommendation": "Direction retenue : Couronne de Fibonacci, déclinée en symbole, coupe petite taille, lockups horizontal, empilé et compact, versions monochromes et inversées, logos de démarrage, de connexion et d'installation, favicon et gabarit d'icône.",
+  "next_steps": [
+    "Intégrer boot-logo dans le thème Plymouth et login-logo dans SDDM",
+    "Remplacer l'icône du lanceur par logo-start-here(-symbolic)",
+    "Recherche d'antériorité de marque avant tout dépôt"
+  ]
+}

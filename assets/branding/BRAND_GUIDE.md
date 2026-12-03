@@ -1,11 +1,8 @@
 # Sunflower OS — Guide d'identité visuelle
 
-> **Statut : v1 en cours.** La palette, les tokens du design system (`tokens.json`), la typographie
-> et les fonds d'écran sont **validés et utilisables**. Le **logo est au stade des concepts** :
-> trois directions attendent un choix (voir `concepts/concepts.png`). Tout ce qui concerne le logo
-> ci-dessous (construction, zone de protection, tailles minimales) est **provisoire** et sera figé
-> pour la direction retenue, avec le kit complet (`logo-symbol.svg`, versions mono, lockups
-> horizontal/empilé/compact, boot, installateur, connexion, favicon, gabarit d'icône d'application).
+> **Statut : v1.0 — identité validée.** Direction retenue : **« Couronne de Fibonacci »**.
+> Le logo, la palette, les tokens du design system (`tokens.json`), la typographie et les fonds
+> d'écran sont définitifs. Les concepts écartés restent archivés dans `concepts/`.
 
 ## 1. Personnalité
 
@@ -18,48 +15,86 @@ d'un bureau KDE Plasma 6 inspiré de macOS. L'identité doit évoquer :
 
 Mots-clés : *lumineux, calme, soigné, accessible, vivant*.
 
-## 2. Logo — concepts (tour 1)
+## 2. Logo
 
-Fichiers : `concepts/<x>-symbol.svg`, `concepts/<x>-symbol-small.svg` (coupe petite taille, ≤ 32 px),
-`concepts/<x>-lockup.svg`, aperçu `concepts/concepts.png`, PNG d'essai dans `concepts/png/`.
-Générateur reproductible : `concepts/build_concepts.py` (PySide6). Les concepts sont présentés
-**en noir d'abord** ; la couleur n'est appliquée qu'à la direction choisie.
+### Concept
 
-| | Concept | Type | Idée en une phrase |
-|---|---|---|---|
-| **A** (recommandé) | Couronne de Fibonacci | symbole abstrait-figuratif | 21 rayons inclinés autour d'un cœur de 21 graines placées à l'angle d'or : la croissance en mouvement. |
-| B | Orbites d'or | symbole abstrait | Un noyau et trois orbites de 3, 5 et 8 arcs, chacune tournée de 137,5° : le soleil vu comme un système. |
-| C | Le « o » graine | mot-symbole | Le « o » de *sunflower* devient la tête du tournesol : un anneau semé de graines en phyllotaxie. |
+Le symbole est une **couronne de 21 rayons** inclinés autour d'un **cœur semé de 21 graines**.
+Les graines sont placées comme dans un vrai capitule de tournesol : chacune tourne de l'**angle
+d'or (137,5°)** par rapport à la précédente (phyllotaxie de Vogel), et 21 est un nombre de
+Fibonacci. La nature fournit la forme, l'algorithme fournit la construction : c'est l'alliance
+de la chaleur et de la technique. Les rayons, tous inclinés de 12° dans le même sens, mettent la
+fleur en rotation — une distribution qui évolue en continu.
 
-Les trois ont été comparés aux logos de CachyOS (« C »/vortex vert-sarcelle), d'Apple (pomme
-croquée) et de Zorin OS (Z en bandes dans un hexagone), ainsi qu'à Debian, Grafana, Let's Encrypt
-et Realm (soleils/spirales de la bibliothèque de référence) : aucune ressemblance de silhouette.
+Le symbole a été comparé aux logos de CachyOS (« C »/vortex vert-sarcelle), d'Apple et de Zorin OS
+(Z en bandes dans un hexagone), ainsi qu'à des marques « soleil »/« spirale » (Debian, Grafana,
+Let's Encrypt, Realm) : aucune ressemblance de silhouette. Une recherche d'antériorité de marque
+reste recommandée avant tout dépôt.
 
-### Mot-symbole (commun aux trois concepts)
+### Construction (grille 256 × 256, centre 128, 128)
 
-« sunflower OS » est **dessiné géométriquement** (pas de police) : monoline à bouts ronds,
-hauteur d'x 100, ascendantes et capitales 136, graisse 17 (17 % de la hauteur d'x), « o » et « O »
-légèrement élargis (proportions larges), « s » construit sur deux demi-ellipses, approche de base 15
-avec crénage optique (`we`, `ow`, `fl`). Les traits sont convertis en contours pleins
-(`QPainterPathStroker`) : aucun `<text>`, aucune police à installer.
+| Élément | Symbole complet | Coupe petite taille |
+|---|---|---|
+| Rayons | 21 capsules, largeur 16, longueur 54, base sur le cercle r = 68, inclinaison +12° | 13 capsules, largeur 22, longueur 50, base r = 74, +12° |
+| Cœur | disque r = 56, couleur graine | disque r = 58, couleur graine |
+| Graines / œil | 21 graines en phyllotaxie : graine *k* à `c·√(k−½)` (c = 44/√21), angle `k × 137,5°`, diamètre 8,4 → 14,8 | un « œil » or r = 22 au centre |
+| Écart rayons–cœur | 12 (≥ 1 px dès 22 px) | 16 |
 
-### Construction du concept A (provisoire)
+- Version **monochrome** : une seule couleur, graines **évidées** (vrais trous, `fill-rule` respecté).
+- Version **inversée** (blanc sur sombre) : affinée pour compenser l'irradiation — rayons −1,5,
+  cœur −1, graines +0,5.
+- **Lanceur** (`logo-start-here*.svg`, 22–32 px) : 12 rayons de largeur 26, cœur r = 62, œil r = 26.
+- Les angles non orthogonaux sont voulus (21 divisions de 360°, inclinaison 12°).
+- Générateur reproductible : `build_logo.py` (PySide6) ; primitives et mot-symbole dans
+  `concepts/build_concepts.py`.
 
-Grille 256 × 256, centre (128, 128).
+### Mot-symbole
 
-- **Cœur** : disque r = 56, percé de 21 graines (nombre de Fibonacci) en phyllotaxie de Vogel :
-  graine *k* à rayon `c·√(k−½)`, angle `k × 137,5°`, diamètre croissant de 8,4 à 14,8 vers l'extérieur.
-- **Couronne** : 21 rayons-capsules (rectangles à bouts ronds) de largeur 16 et longueur 54, posés
-  sur le cercle r = 68 et inclinés de 12° dans le même sens : la rotation exprime l'évolution.
-- **Coupe petite taille** (≤ 32 px) : 13 rayons de largeur 22, disque plein r = 58 sans graines.
-- Inclinaisons non orthogonales voulues (21 divisions de 360°) : l'avertissement « near-miss angle »
-  de l'audit est attendu pour ce motif.
+« sunflower OS » est **dessiné géométriquement**, sans police : monoline à bouts ronds, hauteur
+d'x 100, ascendantes et capitales 136, graisse 17, « o » et « O » élargis, « s » construit sur deux
+demi-ellipses, approche 15 avec crénage optique (`we`, `ow`, `fl`). Les traits sont convertis en
+contours pleins : aucun `<text>`, aucune police à installer. Il est toujours en minuscules, « OS »
+en capitales, séparés d'une espace de 46 unités. Ne jamais le recomposer avec Inter ou une autre police.
 
-### Zone de protection et tailles minimales (provisoire)
+Dans les lockups : symbole de 216 unités de haut, hauteur d'x = 0,42 × hauteur du symbole,
+espace symbole–texte = 44, texte centré optiquement sur le cœur.
 
-- Zone de protection : **¼ du diamètre du symbole** sur chaque côté (≈ la longueur d'un rayon).
-- Symbole seul : 16 px minimum à l'écran (coupe petite taille en dessous de 33 px), 8 mm en impression.
-- Lockup horizontal : 120 px de large minimum ; en dessous, utiliser le symbole seul.
+### Zone de protection
+
+Unité **x = longueur d'un rayon = 1/5 du diamètre du symbole** (54 unités sur 256).
+Laisser au moins **x** libre tout autour du symbole seul, et tout autour des lockups (mesuré sur
+le symbole du lockup). Aucun texte, bord d'écran ou autre logo dans cette zone.
+
+### Tailles minimales
+
+| Version | Écran | Impression |
+|---|---|---|
+| Symbole complet (`logo-symbol.svg`) | ≥ 40 px | ≥ 12 mm |
+| Coupe petite taille (`logo-symbol-small.svg`, favicon) | 16 – 39 px | 5 – 12 mm |
+| Lanceur (`logo-start-here*.svg`) | 22 – 32 px | — |
+| Lockup horizontal (`logo-horizontal-*.svg`) | ≥ 64 px de haut (≈ 350 px de large) | ≥ 18 mm de haut |
+| Lockup compact (`logo-compact*.svg`, coupe petite taille) | 24 – 63 px de haut | 7 – 18 mm |
+| Lockup empilé (`logo-stacked.svg`, `boot-logo.svg`) | ≥ 160 px de large | ≥ 30 mm |
+
+Sous 16 px (ou 24 px de haut pour un lockup), ne pas utiliser le logo. Les 21 graines du symbole
+complet disparaissent sous 40 px : c'est la raison d'être de la coupe petite taille et du lockup compact.
+
+### Couleurs du logo
+
+Or tournesol `#F5B700` (rayons, graines/œil) + graine `#2E2110` (cœur). Sur fond sombre, le cœur
+passe en `#5C4018` (`seed_on_dark`) pour que le disque reste lisible : versions `*-on-dark`,
+`logo-horizontal-dark`, `login-logo`, `boot-logo`. Le logo reste lisible en niveaux de gris
+(rayons clairs, cœur foncé) et en une couleur (versions mono).
+
+### Fonds autorisés
+
+| Fond | Version |
+|---|---|
+| Blanc, crème `#F7F5F0`, gris clairs (`surface_alt`) | couleur standard ; `logo-horizontal-light` ; mono sombre |
+| Graphite `#16181D`, minuit `#0E1116`, fonds d'écran « Minuit » et « Crépuscule » | `*-on-dark`, `logo-horizontal-dark`, `login-logo`, `boot-logo` ; mono clair |
+| Or `#F5B700` | **mono sombre uniquement** (`logo-symbol-mono-dark`) |
+| Indigo `#4F5BD5` | mono clair uniquement |
+| Photo ou fond d'écran « Aube » | sur une zone calme ; sinon voile uni (crème 80 % ou minuit 70 %) |
 
 ## 3. Palette
 
@@ -71,6 +106,7 @@ Grille 256 × 256, centre (128, 128).
 | Or clair (`gold_light`) | `#FFD34D` | Reflets, dégradés, survols sur fond sombre |
 | Or profond (`gold_deep`) | `#D98E00` | Dégradés, ombres colorées |
 | Graine (`seed`) | `#2E2110` | Cœur du symbole en couleur |
+| Graine sur sombre (`seed_on_dark`) | `#5C4018` | Cœur du symbole sur fond sombre |
 | Graphite (`graphite`) | `#16181D` | Texte, fonds sombres |
 | Minuit (`midnight`) | `#0E1116` | Fond du thème sombre, écran de démarrage |
 | Indigo (`indigo`) | `#4F5BD5` | Accent secondaire (focus, info, liens alternatifs) |
@@ -204,28 +240,36 @@ Si « réduire les animations » est actif : durée 0 (`reduced_motion_duration`
 ## 6. À faire / à éviter
 
 **À faire**
-- Utiliser les fichiers fournis, sans redessiner ni reconstituer le mot-symbole avec une police.
+- Utiliser les fichiers fournis tels quels ; choisir la version selon la taille (§2) et le fond.
 - Garder l'or pour l'action principale et la marque ; une seule action dorée par vue.
-- Poser le logo couleur sur crème, blanc, graphite ou minuit ; la version mono ailleurs.
-- Utiliser la coupe petite taille sous 33 px.
+- Respecter la zone de protection x autour du logo.
 
-**À éviter**
-- Texte doré sur fond clair ; or et indigo côte à côte en aplats de même surface.
-- Déformer, faire pivoter, ajouter ombre portée, contour ou effet 3D au logo.
-- Changer le nombre ou l'inclinaison des rayons/graines : ce sont des nombres de Fibonacci.
-- Placer le logo sur une photo chargée sans voile uniforme.
-- Utiliser du vert-sarcelle ou des tourbillons en « C » (confusion avec CachyOS), ou une pomme.
+**À éviter (exemples de mauvais usage)**
+- Recomposer le mot-symbole avec une police, changer la casse (« Sunflower Os », « SUNFLOWER »).
+- Déformer, étirer, faire pivoter le symbole, ou changer l'inclinaison/le sens des rayons.
+- Modifier le nombre de rayons ou de graines (21/21 ; 13 pour la coupe petite taille).
+- Ajouter ombre portée, contour, lueur, biseau ou effet 3D ; mettre le logo dans un cercle/badge.
+- Recolorer les rayons (vert, bleu, dégradé arc-en-ciel) ; utiliser du vert-sarcelle (confusion CachyOS).
+- Poser le logo couleur sur un fond or ou indigo, ou sur une photo chargée sans voile.
+- Utiliser le symbole complet sous 40 px (graines illisibles) ou la coupe petite taille en grand.
+- Écrire du texte doré sur fond clair (1,6:1) ; placer or et indigo côte à côte en aplats égaux.
 
 ## 7. Exemples d'usage
 
-| Contexte | Version (une fois la direction choisie) |
+| Contexte | Fichier |
 |---|---|
-| Écran de démarrage Plymouth | symbole couleur sur `midnight` `#0E1116`, animation de rotation lente des rayons (480 ms, `standard`) |
-| SDDM / écran de connexion | symbole + mot-symbole clair, sur le fond d'écran « Minuit » |
-| Installateur (Calamares) | lockup horizontal sur `bg` du thème |
-| Lanceur / bouton de la barre du haut | symbole mono (`text` du thème), 16–18 px |
-| Site web, favicon | coupe petite taille |
-| Icônes d'applications Sunflower | squircle 22,37 %, fond dégradé or ou graphite, pictogramme blanc |
+| Écran de démarrage Plymouth | `boot-logo.svg` / `png/boot-logo-512.png` sur minuit `#0E1116` ; animation conseillée : rotation lente des rayons (`emphasis`, 480 ms, `standard`) |
+| SDDM / écran de connexion | `login-logo.svg` / `png/login-logo-1024.png` sur le fond « Minuit » |
+| Installateur (Calamares, `productLogo`) | `installer-logo.svg` (symbole carré avec marge) |
+| Bouton lanceur de la barre du haut | `logo-start-here-symbolic.svg` (suit la couleur du thème, classe `ColorScheme-Text`) ou `logo-start-here.svg` en couleur |
+| Écran « À propos », site, documentation | `logo-horizontal-light.svg` / `logo-horizontal-dark.svg` ; `logo-lockup.svg` = horizontal clair |
+| En-têtes étroits, barres d'outils | `logo-compact.svg` / `logo-compact-dark.svg` |
+| Affiches, pages de garde | `logo-stacked.svg` |
+| Navigateur, PWA | `favicon.svg`, `favicon.ico`, dossier `web/` (manifest, icônes 180/192/512, maskable) |
+| Icônes des applications Sunflower | `app-icon-template.svg` : squircle 224/256 (rayon 22,37 %, coins continus), dégradé or `#FFD34D → #D98E00`, reflet haut, pictogramme blanc dans le cercle-repère r = 72, trait 14–16 ; variantes de fond graphite ou indigo |
+
+Planche de présentation (maquettes README, terminal, icône d'app, site, autocollant, onglet) :
+`board/slide-01.png` à `board/slide-05.png` (source `board/board.html`, `board/spec.json`).
 
 ## 8. Fonds d'écran
 
@@ -241,10 +285,30 @@ Régénération : `python3 ../wallpapers/build_wallpapers.py` puis `python expor
 
 | Fichier | Rôle |
 |---|---|
-| `tokens.json` | Tokens du design system (couleurs, rayons, espacements, ombres, opacités, mouvement, polices) |
-| `contrast_check.py` | Vérification WCAG des paires de couleurs (Python 3 pur) |
-| `export_png.py` | Export PNG (logos, favicon.ico, fonds d'écran) via PySide6 `QSvgRenderer` |
-| `concepts/` | Concepts de logo, générateur, aperçus |
+| `logo-symbol.svg` | Symbole couleur (≥ 40 px) |
+| `logo-symbol-small.svg` | Coupe petite taille couleur (16–39 px) |
+| `logo-symbol-on-dark.svg`, `logo-symbol-small-on-dark.svg` | Idem, cœur éclairci pour fonds sombres |
+| `logo-symbol-mono-dark.svg` / `logo-symbol-mono-light.svg` | Une couleur graphite / blanc (inversé affiné) |
+| `logo-symbol-small-mono-dark.svg` | Coupe petite taille monochrome |
+| `logo-horizontal-light.svg` (= `logo-lockup.svg`) / `logo-horizontal-dark.svg` | Lockups horizontaux |
+| `logo-compact.svg` / `logo-compact-dark.svg` | Lockups horizontaux à coupe petite taille |
+| `logo-stacked.svg` | Lockup empilé (fond clair) |
+| `boot-logo.svg` | Empilé, texte clair (Plymouth, fond sombre) |
+| `login-logo.svg` | Horizontal, texte clair (SDDM) |
+| `installer-logo.svg` | Symbole carré avec marge (Calamares) |
+| `logo-start-here.svg`, `logo-start-here-symbolic.svg` | Lanceur 22–32 px, couleur / symbolique |
+| `favicon.svg`, `favicon.ico` | Favicon (16/32/48) |
+| `app-icon-template.svg` | Gabarit d'icône d'application (squircle) |
+| `png/` | Exports PNG : symbole 16–512 (clair et sombre), mono 64/256, lockups 1024 px, boot 256/512, installateur et lanceur 22–256, favicon 32 |
+| `web/` | Jeu d'icônes web/PWA (via `export_variants.py --web-icons`) |
+| `board/` | Planche de présentation (HTML + PNG) |
+| `tokens.json` | Tokens du design system |
+| `contrast_check.py` | Vérification WCAG des paires de couleurs |
+| `build_logo.py` | Génère tous les SVG du logo |
+| `export_png.py` | Exporte les PNG (logos, favicon.ico, fonds d'écran) via PySide6 |
+| `concepts/` | Concepts du tour 1 (archive) et générateur des primitives |
+
+Régénération complète : `python build_logo.py && python export_png.py` (PySide6 ≥ 6.5).
 
 ## 10. Licence
 

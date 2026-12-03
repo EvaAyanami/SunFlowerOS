@@ -98,6 +98,7 @@ def create(app_id: str, name: str, qml: Path, build: Callable, args) -> tuple:
     actions = ActionQueue()
     ctx = dict(build(args, native, actions) or {})
     ctx.setdefault("actions", actions)
+    ctx.setdefault("sunflowerLogoUrl", paths.logo_url())
     native.set_mono(mono_family())
     engine = QQmlApplicationEngine()
     warnings: list[str] = []

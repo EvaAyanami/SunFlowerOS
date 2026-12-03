@@ -8,6 +8,20 @@ Item {
     width: size; height: size
     Accessible.role: Accessible.Graphic
     Accessible.name: "Sunflower OS"
+    // Symbole officiel s'il est installé ; sinon le dessin de repli ci-dessous.
+    readonly property string officialSource: typeof sunflowerLogoUrl !== "undefined" ? sunflowerLogoUrl : ""
+    Image {
+        anchors.fill: parent
+        visible: root.officialSource !== ""
+        source: root.officialSource
+        sourceSize: Qt.size(root.size * 2, root.size * 2)
+        fillMode: Image.PreserveAspectFit
+        smooth: true
+    }
+    Item {
+        id: fallback
+        anchors.fill: parent
+        visible: root.officialSource === ""
     Repeater {
         model: root.petals
         Item {
@@ -39,5 +53,6 @@ Item {
                 Rectangle { width: root.size * 0.04; height: width; radius: width / 2; color: "#5A4318" }
             }
         }
+    }
     }
 }

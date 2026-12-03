@@ -37,6 +37,14 @@ def tokens_candidates() -> list[Path]:
     return out
 
 
+def logo_url() -> str:
+    """URL du symbole officiel (assets/branding/logo-symbol.svg), ou "" s'il est absent."""
+    for c in (Path("/usr/share/sunflower/branding/logo-symbol.svg"), REPO_ROOT / "assets/branding/logo-symbol.svg"):
+        if c.exists():
+            return c.as_uri()
+    return ""
+
+
 def config_dir() -> Path:
     base = os.environ.get("XDG_CONFIG_HOME") or str(Path.home() / ".config")
     return Path(base) / "sunflower"

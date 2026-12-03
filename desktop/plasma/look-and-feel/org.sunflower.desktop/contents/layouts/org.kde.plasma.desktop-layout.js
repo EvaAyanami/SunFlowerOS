@@ -54,7 +54,23 @@ topBar.height = 2 * Math.ceil(gridUnit * 1.6 / 2);   // hauteur paire
 topBar.floating = false;
 topBar.hiding = "none";
 
+// Favoris du menu (Plasma les migre vers KActivitiesStats au premier chargement si
+// favoritesPortedToKAstats=false — cf. plasma-desktop applets/kickoff/main.qml).
+var MENU_FAVORITES = existingLaunchers([
+    "preferred://browser",
+    "applications:org.sunflower.welcome.desktop",
+    "applications:org.sunflower.system.desktop",
+    "applications:org.sunflower.software.desktop",
+    "applications:org.kde.dolphin.desktop",
+    "applications:org.kde.konsole.desktop",
+    "applications:org.sunflower.ai.desktop",
+    "applications:org.sunflower.toolbox.desktop"
+]).map(function (l) { return l.replace(/^applications:/, ""); });
+
 var kickoff = topBar.addWidget("org.kde.plasma.kickoff");
+kickoff.currentConfigGroup = ["General"];
+kickoff.writeConfig("favorites", MENU_FAVORITES);
+kickoff.writeConfig("favoritesPortedToKAstats", false);
 if (hasSunflowerIcon) {
     kickoff.currentConfigGroup = ["General"];
     kickoff.writeConfig("icon", SUNFLOWER_ICON);
@@ -87,6 +103,13 @@ dock.alignment = "center";
 dock.lengthMode = "fit";      // largeur = contenu
 dock.floating = true;
 dock.hiding = "none";         // visible en permanence : plus simple pour débuter
+
+// Grille plein écran des applications (façon Launchpad), en tête du Dock — kdeplasma-addons.
+var dash = dock.addWidget("org.kde.plasma.kickerdash");
+dash.currentConfigGroup = ["General"];
+dash.writeConfig("icon", "view-grid");
+dash.writeConfig("favoriteApps", MENU_FAVORITES);
+dash.writeConfig("favoritesPortedToKAstats", false);
 
 var tasks = dock.addWidget("org.kde.plasma.icontasks");
 tasks.currentConfigGroup = ["General"];

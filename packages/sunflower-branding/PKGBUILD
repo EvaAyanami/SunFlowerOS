@@ -14,7 +14,7 @@
 
 pkgname=sunflower-branding
 pkgver=0.1.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Sunflower OS : identité visuelle (jetons de design, icônes, fonds d'écran)"
 arch=('any')
 license=('CC-BY-SA-4.0' 'GPL-3.0-or-later')
@@ -44,7 +44,8 @@ package() {
     # Icône du lanceur (start-here-sunflower) : uniquement si le symbole final existe.
     # Sans elle, la disposition Plasma garde l'icône par défaut du lanceur.
     if [[ -f "$a/branding/logo-symbol.svg" ]]; then
-        install -Dm644 "$a/branding/logo-symbol.svg" \
+        # logo-start-here.svg : version dessinée pour le lanceur (22-32 px)
+        install -Dm644 "$a/branding/logo-start-here.svg" \
             "$pkgdir/usr/share/icons/hicolor/scalable/apps/start-here-sunflower.svg"
         install -Dm644 "$a/branding/logo-symbol.svg" \
             "$pkgdir/usr/share/icons/hicolor/scalable/apps/sunflower-logo.svg"

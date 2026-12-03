@@ -57,7 +57,23 @@ if (panel.formFactor === "horizontal") {
     }
 }
 
+// Favoris du menu (Plasma les migre vers KActivitiesStats au premier chargement si
+// favoritesPortedToKAstats=false — cf. plasma-desktop applets/kickoff/main.qml).
+var MENU_FAVORITES = existingLaunchers([
+    "preferred://browser",
+    "applications:org.sunflower.welcome.desktop",
+    "applications:org.sunflower.system.desktop",
+    "applications:org.sunflower.software.desktop",
+    "applications:org.kde.dolphin.desktop",
+    "applications:org.kde.konsole.desktop",
+    "applications:org.sunflower.ai.desktop",
+    "applications:org.sunflower.toolbox.desktop"
+]).map(function (l) { return l.replace(/^applications:/, ""); });
+
 var kickoff = panel.addWidget("org.kde.plasma.kickoff");
+kickoff.currentConfigGroup = ["General"];
+kickoff.writeConfig("favorites", MENU_FAVORITES);
+kickoff.writeConfig("favoritesPortedToKAstats", false);
 if (hasSunflowerIcon) {
     kickoff.currentConfigGroup = ["General"];
     kickoff.writeConfig("icon", SUNFLOWER_ICON);

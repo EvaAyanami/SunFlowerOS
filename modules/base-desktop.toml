@@ -5,6 +5,6 @@ category = "system"
 required = true
 [packages]
 repo = ["plasma-desktop", "plasma-nm", "plasma-pa", "bluedevil", "powerdevil", "kscreen",
-        "kwin", "krunner", "dolphin", "konsole", "ark", "spectacle", "kde-gtk-config",
+        "kwin", "krunner", "kdeplasma-addons", "dolphin", "konsole", "ark", "spectacle", "kde-gtk-config",
         "breeze-gtk", "xdg-desktop-portal-kde", "flatpak", "inter-font", "ttf-jetbrains-mono",
         "sunflower-branding", "sunflower-desktop", "sunflower-core"]

@@ -154,3 +154,11 @@ rejouer).
 - Interaction exacte entre le script de premier démarrage et `cachyos-kde-settings`.
 - Les icônes monochromes `breeze` sur le schéma sombre (Plasma 6 les recolore selon le schéma,
   attendu mais non observé).
+
+## Menu des applications
+- **Barre du haut** : menu Plasma (Kickoff) avec l'icône Sunflower et des favoris préconfigurés
+  (navigateur, Welcome, System, Software, Dolphin, Konsole, AI Center, Toolbox — seulement ceux installés).
+- **Dock, en premier** : grille plein écran des applications (« Application Dashboard », paquet
+  `kdeplasma-addons`), pour ceux qui viennent de macOS.
+- Les favoris sont écrits dans la configuration du widget ; Plasma les migre lui-même au premier
+  chargement (`favoritesPortedToKAstats=false`). Non vérifié sur un vrai Plasma.

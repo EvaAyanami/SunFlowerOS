@@ -8,11 +8,11 @@
 
 pkgname=sunflower-desktop
 pkgver=0.1.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Sunflower OS : configuration du bureau Plasma 6 (barre supérieure + Dock, KRunner, Overview, couleurs)"
 arch=('any')
 license=('GPL-3.0-or-later' 'CC-BY-SA-4.0')
-depends=('plasma-desktop' 'plasma-workspace' 'kwin' 'krunner' 'dolphin' 'breeze' 'breeze-icons'
+depends=('plasma-desktop' 'plasma-workspace' 'kwin' 'krunner' 'kdeplasma-addons' 'dolphin' 'breeze' 'breeze-icons'
          'kconfig' 'diffutils' 'inter-font' 'ttf-jetbrains-mono' 'sunflower-branding')
 optdepends=('konsole: terminal épinglé dans le Dock'
             'spectacle: captures d''écran (touche Impr. écran)'

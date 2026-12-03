@@ -40,9 +40,9 @@ Machine de développement : MacBook M1, sans Docker ni QEMU → **aucune ISO con
 | File Center | ⬜ | Dolphin configuré, pas d'appli Sunflower |
 | Terminal | ⬜ | Konsole par défaut |
 | Installateur (Calamares + profils) | 🧪 | jamais lancé |
-| Image Live | ⬜ | non construite |
-| ISO installable | ⬜ | construction lancée en CI (`.github/workflows/iso.yml`) |
-| Scripts de build | 🧪 | `bash -n` uniquement |
+| Image Live | 🧪 | construite en CI (GitHub Actions), jamais démarrée |
+| ISO installable | 🧪 | construite en CI avec le dépôt `[sunflower]` ; démarrage et installation non testés |
+| Scripts de build | ✅ | build-iso.sh a produit l'ISO en CI |
 | Paquets (PKGBUILD) | ✅ | makepkg réussi sur Arch Linux en CI (GitHub Actions) |
 | Dépôt pacman `[sunflower]` publié | ✅ | release « repo » du dépôt GitHub, mise à jour à chaque push (paquets non signés) |
 | Tests automatisés | ✅ | 25 (core, aussi lancés sur Arch en CI) + 64 (applications) |

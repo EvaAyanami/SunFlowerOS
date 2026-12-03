@@ -9,9 +9,9 @@ recherche globale (KRunner), et une suite d'applications Sunflower qui configure
 > Voir [docs/STATUS.md](docs/STATUS.md) pour la liste exacte de ce qui fonctionne et de ce qui est testé.
 
 <!-- progress:start -->
-**Avancement : 45 %** `█████████░░░░░░░░░░░`
+**Avancement : 49 %** `█████████░░░░░░░░░░░`
 
-✅ 10 livrables testés · 🧪 15 écrits mais non testés sur Linux · ⬜ 14 à faire — détail dans [docs/STATUS.md](docs/STATUS.md)
+✅ 11 livrables testés · 🧪 16 écrits mais non testés sur Linux · ⬜ 12 à faire — détail dans [docs/STATUS.md](docs/STATUS.md)
 <!-- progress:end -->
 
 ![Logo](assets/branding/png/logo-horizontal-light-1024.png)

@@ -8,6 +8,14 @@ recherche globale (KRunner), et une suite d'applications Sunflower qui configure
 > développement actuelle est un Mac Apple Silicon, et l'ISO exige un hôte CachyOS/Arch x86_64.
 > Voir [docs/STATUS.md](docs/STATUS.md) pour la liste exacte de ce qui fonctionne et de ce qui est testé.
 
+<!-- progress:start -->
+**Avancement : 42 %** `████████░░░░░░░░░░░░`
+
+✅ 8 livrables testés · 🧪 16 écrits mais non testés sur Linux · ⬜ 14 à faire — détail dans [docs/STATUS.md](docs/STATUS.md)
+<!-- progress:end -->
+
+![Logo](assets/branding/png/logo-horizontal-light-1024.png)
+
 ## Principe
 CachyOS reste intact (noyaux, dépôts optimisés, `chwd` pour les pilotes, Calamares) ;
 Sunflower ajoute une couche de paquets (`sunflower-core`, `sunflower-desktop`, `sunflower-branding`,

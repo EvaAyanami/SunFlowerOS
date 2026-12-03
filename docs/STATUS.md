@@ -1,43 +1,57 @@
-# État réel du projet — 2026-12-03
+# État réel du projet
 
-Légende : ✅ écrit **et testé** · 🧪 écrit, testé seulement hors Linux (macOS, mode dégradé) ou par validation de syntaxe · ⬜ pas commencé.
-Machine de développement : MacBook M1 (arm64), sans Docker ni QEMU → **aucune ISO construite, aucun démarrage testé.**
+Une ligne par livrable du cahier des charges. `scripts/progress.py` calcule le pourcentage affiché
+dans le README à partir de ce tableau : ✅ = 1 point, 🧪 = ½ point, ⬜ = 0.
 
-## Fondation
-| Élément | État | Preuve |
+- ✅ écrit **et testé** (tests automatisés ou vérification visuelle)
+- 🧪 écrit, mais testé seulement hors Linux (macOS) ou par validation de syntaxe : **jamais exécuté sur CachyOS**
+- ⬜ pas commencé (ou seulement préparé)
+
+Machine de développement : MacBook M1, sans Docker ni QEMU → **aucune ISO construite, aucun démarrage testé.**
+
+| Livrable | État | Détail |
 |---|---|---|
-| `sunflower-core` (hw, drivers, modules, pkg, ai, doctor, appearance, kcm, CLI) | ✅ | 25 tests `core/tests` |
-| Modules optionnels + 6 profils d'installation | ✅ | tests de cohérence |
-| Overlay ISO CachyOS + `scripts/build-iso.sh` | 🧪 | `bash -n`, motifs testés sur les vrais fichiers CachyOS-Live-ISO ; **jamais exécuté** |
-| Installateur (Calamares CachyOS + netinstall Sunflower) | 🧪 | YAML validé, patch testé sur les vrais `settings.conf` ; **jamais lancé** |
-| PKGBUILD (core, desktop, branding, welcome) | 🧪 | `bash -n` ; **makepkg jamais exécuté** |
-| Dépôt pacman `[sunflower]` en ligne (requis pour l'ISO installable) | ⬜ | |
-
-## Bureau
-| Élément | État |
-|---|---|
-| Layout barre supérieure + Dock, layout « classique » | 🧪 exécuté contre une API Plasma simulée |
-| Schémas de couleurs clair / sombre / contraste élevé | 🧪 générés depuis `tokens.json` |
-| Raccourcis (Meta+Espace recherche, Meta+Tab Overview…) | 🧪 |
-| Coins arrondis des fenêtres | ⬜ impossible sans effet KWin tiers (choix : non inclus) |
-
-## Applications (Qt 6 / QML)
-| Application | État |
-|---|---|
-| Welcome Center, System Center, Software Center, Debug Center, AI Center, Toolbox | 🧪 64 tests + chargement QML sans erreur (3 thèmes) ; commandes système (pkexec, pacman, chwd, flatpak) construites et prévisualisées, **jamais exécutées sur Linux** |
-| Learning Lab, Project Studio, Network, Cybersecurity Lab, Windows, Virtualization, AI Lab, Gaming, Security, Backup, File Center, Terminal | ⬜ (icônes prêtes ; modules d'installation prêts) |
-
-## Identité
-| Élément | État |
-|---|---|
-| Palette, tokens, contrastes WCAG | ✅ `contrast_check.py` |
-| Logo | 🧪 3 concepts — **choix en attente**, kit non construit |
-| 18 icônes d'applications (hicolor 16→512 + SVG) | ✅ rendues et vérifiées visuellement |
-| Fonds d'écran (3) | ✅ |
+| Base CachyOS configurée | 🧪 | overlay sur CachyOS-Live-ISO, jamais construit |
+| Détection et pilotes AMD / NVIDIA / Intel / hybride | 🧪 | `sunflower-core` testé sur des sorties lspci réelles ; jamais sur matériel |
+| Logo original + kit | ✅ | `assets/branding/`, rendu vérifié de 16 à 512 px |
+| Design system (tokens + composants QML) | ✅ | contrastes WCAG vérifiés, composants chargés dans 3 thèmes |
+| Icônes des applications | ✅ | 18 icônes, 16 → 512 px |
+| Fonds d'écran | ✅ | 3 fonds |
+| Bureau Plasma (layouts, couleurs, raccourcis) | 🧪 | layouts exécutés contre une API Plasma simulée |
+| Dock | 🧪 | panneau Plasma configuré + réglages via System Center |
+| Barre supérieure | 🧪 | |
+| Centre de contrôle | 🧪 | zone de notification Plasma (native), non personnalisée |
+| Welcome Center | 🧪 | tests + captures ; commandes système jamais exécutées |
+| System Center | 🧪 | |
+| Software Center | 🧪 | |
+| AI Center | 🧪 | client Ollama testé contre un faux serveur |
+| Debug Center | 🧪 | |
+| Toolbox | 🧪 | |
+| Learning Lab | ⬜ | |
+| Project Studio | ⬜ | |
+| Network Center | ⬜ | module de paquets prêt |
+| Cybersecurity Lab | ⬜ | module de paquets prêt |
+| Windows Center | ⬜ | module de paquets prêt |
+| Virtualization Center | ⬜ | module de paquets prêt |
+| AI Lab | ⬜ | |
+| Gaming Center | ⬜ | module de paquets prêt |
+| Security Center | ⬜ | |
+| Backup Center | ⬜ | module de paquets prêt |
+| File Center | ⬜ | Dolphin configuré, pas d'appli Sunflower |
+| Terminal | ⬜ | Konsole par défaut |
+| Installateur (Calamares + profils) | 🧪 | jamais lancé |
+| Image Live | ⬜ | non construite |
+| ISO installable | ⬜ | nécessite aussi le dépôt `[sunflower]` en ligne |
+| Scripts de build | 🧪 | `bash -n` uniquement |
+| Paquets (PKGBUILD) | 🧪 | makepkg jamais exécuté |
+| Tests automatisés | ✅ | 25 (core) + 64 (applications) |
+| Documentation | ✅ | |
+| Roadmap | ✅ | |
+| Rapport de compatibilité | 🧪 | écrit, aucun résultat matériel |
+| Rapport des fonctionnalités (ce fichier) | ✅ | |
 
 ## Non vérifié (aucun résultat n'est revendiqué)
-Boot BIOS/UEFI, Live, installation, Wayland/XWayland, pilotes AMD/NVIDIA/Intel/hybrides sur matériel réel,
-audio, Wi-Fi, Bluetooth, performances, mises à jour. Prochaine étape : un hôte CachyOS x86_64
-(`docs/BUILD_ISO.md`) puis `scripts/test-iso-qemu.sh`.
+Boot BIOS/UEFI, Live, installation, Wayland/XWayland, pilotes sur matériel réel, audio, Wi-Fi,
+Bluetooth, performances, mises à jour. Prochaine étape : un hôte CachyOS x86_64 (`docs/BUILD_ISO.md`).
 
 Captures (macOS, hors écran) : [docs/screenshots/](screenshots/).

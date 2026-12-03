@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Version=1.5
+Name=Centre IA Sunflower
+GenericName=Intelligence artificielle locale
+Comment=IA locale avec Ollama et fournisseurs cloud facultatifs
+Exec=sunflower-ai
+Icon=sunflower-ai
+Terminal=false
+StartupNotify=true
+Categories=Utility;Development;
+Keywords=ia;ai;ollama;llm;chat;modèles;

@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Version=1.5
+Name=Boîte à outils Sunflower
+GenericName=Outils divers
+Comment=Conversions, Base64, empreintes, mots de passe, JSON, unités, diff
+Exec=sunflower-toolbox
+Icon=sunflower-toolbox
+Terminal=false
+StartupNotify=true
+Categories=Utility;
+Keywords=outils;base64;hash;sha256;mot de passe;json;diff;unités;

@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Version=1.5
+Name=Centre système Sunflower
+GenericName=Paramètres du système
+Comment=Apparence, Dock, carte graphique, modules, mises à jour et réglages KDE
+Exec=sunflower-system
+Icon=sunflower-system
+Terminal=false
+StartupNotify=true
+Categories=Settings;System;
+Keywords=système;paramètres;réglages;mises à jour;gpu;dock;settings;

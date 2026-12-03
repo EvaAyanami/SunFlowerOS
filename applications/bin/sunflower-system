@@ -1,0 +1,4 @@
+#!/bin/sh
+# Lanceur de l'application Sunflower « system-center » (suit les liens symboliques, ex. /usr/bin → arbre installé).
+here=$(dirname "$(readlink -f "$0")")
+exec python3 "$here/../system-center/main.py" "$@"

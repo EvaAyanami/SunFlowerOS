@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Version=1.5
+Name=Bienvenue dans Sunflower
+Comment=Affiche l'accueil à l'ouverture de session (désactivable dans l'application)
+Exec=sunflower-welcome --first-run
+Icon=sunflower-welcome
+Terminal=false
+NoDisplay=true
+X-KDE-autostart-phase=2
+OnlyShowIn=KDE;

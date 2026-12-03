@@ -1,0 +1,29 @@
+module Sunflower
+singleton Theme 1.0 Theme.qml
+SfIcon 1.0 SfIcon.qml
+SfButton 1.0 SfButton.qml
+SfCard 1.0 SfCard.qml
+SfSwitch 1.0 SfSwitch.qml
+SfSidebar 1.0 SfSidebar.qml
+SfPage 1.0 SfPage.qml
+SfBadge 1.0 SfBadge.qml
+SfCommandPreview 1.0 SfCommandPreview.qml
+SfProgress 1.0 SfProgress.qml
+SfToast 1.0 SfToast.qml
+SfTextField 1.0 SfTextField.qml
+SfTextArea 1.0 SfTextArea.qml
+SfSegmented 1.0 SfSegmented.qml
+SfComboBox 1.0 SfComboBox.qml
+SfEmptyState 1.0 SfEmptyState.qml
+SfInfoRow 1.0 SfInfoRow.qml
+SfLabel 1.0 SfLabel.qml
+SfSlider 1.0 SfSlider.qml
+SfCheckBox 1.0 SfCheckBox.qml
+SfAppWindow 1.0 SfAppWindow.qml
+SfShadow 1.0 SfShadow.qml
+SfLogo 1.0 SfLogo.qml
+SfBanner 1.0 SfBanner.qml
+SfAppearanceSettings 1.0 SfAppearanceSettings.qml
+SfDriversPanel 1.0 SfDriversPanel.qml
+SfModulesPanel 1.0 SfModulesPanel.qml
+SfConfirm 1.0 SfConfirm.qml

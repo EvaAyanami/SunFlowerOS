@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Version=1.5
+Name=Diagnostic Sunflower
+GenericName=Diagnostic du système
+Comment=Rapport de diagnostic et causes probables des problèmes
+Exec=sunflower-debug
+Icon=sunflower-debug
+Terminal=false
+StartupNotify=true
+Categories=System;Monitor;
+Keywords=diagnostic;debug;problème;rapport;journal;

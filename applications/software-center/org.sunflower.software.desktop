@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Version=1.5
+Name=Logithèque Sunflower
+GenericName=Gestionnaire de logiciels
+Comment=Rechercher et installer des logiciels des dépôts et de Flathub
+Exec=sunflower-software
+Icon=sunflower-software
+Terminal=false
+StartupNotify=true
+Categories=System;PackageManager;
+Keywords=logiciels;applications;installer;paquets;flatpak;pacman;software;

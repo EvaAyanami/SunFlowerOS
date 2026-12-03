@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Version=1.5
+Name=Bienvenue dans Sunflower
+GenericName=Accueil
+Comment=Premiers pas : apparence, pilotes, modules et confidentialité
+Exec=sunflower-welcome
+Icon=sunflower-welcome
+Terminal=false
+StartupNotify=true
+Categories=Settings;System;
+Keywords=bienvenue;accueil;welcome;premiers pas;pilotes;modules;

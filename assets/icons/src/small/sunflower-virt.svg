@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+<title>Virtualization Center</title>
+<defs>
+<linearGradient id="bg" x1="0" y1="64" x2="0" y2="960" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#306693"/><stop offset="1" stop-color="#0E4479"/></linearGradient>
+<linearGradient id="rim" x1="0" y1="64" x2="0" y2="960" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.22"/><stop offset="0.5" stop-color="#FFFFFF" stop-opacity="0.0"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0.0"/></linearGradient>
+</defs>
+<path fill="url(#bg)" d="M305.9 64H718.1C877.7 64 960 146.3 960 305.9V718.1C960 877.7 877.7 960 718.1 960H305.9C146.3 960 64 877.7 64 718.1V305.9C64 146.3 146.3 64 305.9 64Z"/>
+<path fill="url(#rim)" fill-rule="evenodd" d="M305.9 64H718.1C877.7 64 960 146.3 960 305.9V718.1C960 877.7 877.7 960 718.1 960H305.9C146.3 960 64 877.7 64 718.1V305.9C64 146.3 146.3 64 305.9 64ZM320.6 96H703.4C851.6 96 928 172.4 928 320.6V703.4C928 851.6 851.6 928 703.4 928H320.6C172.4 928 96 851.6 96 703.4V320.6C96 172.4 172.4 96 320.6 96Z"/>
+<path fill="#9EB5CA" fill-rule="evenodd" d="M244.7 547.4L512 681L779.3 547.4L787.4 544.6L795.7 544.1L803.7 545.6L811.1 549.2L817.4 554.6L822.2 561.7L825 569.8L825.5 578.1L824 586.1L820.4 593.5L815 599.8L807.9 604.6L526.3 745.4L519.5 747.9L512 748.8L504.5 747.9L497.7 745.4L497.7 745.4L216.1 604.6L209 599.8L203.6 593.5L200 586.1L198.5 578.1L199 569.8L201.8 561.7L206.6 554.6L212.9 549.2L220.3 545.6L228.3 544.1L236.6 544.6Z"/>
+<path fill="#FFFFFF" fill-rule="evenodd" d="M523.4 271.5L805 412.3L815.3 421.6L819.2 435.2L815.3 448.8L805.1 458.1L805 458.1L523.4 598.9L518 600.9L512 601.6L506 600.9L500.5 598.9L500.6 598.9L219 458.1L208.7 448.8L204.8 435.2L208.7 421.6L218.9 412.3L219 412.3L500.6 271.5L506 269.5L512 268.8L522.9 271.8Z"/>
+</svg>

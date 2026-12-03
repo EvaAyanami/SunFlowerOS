@@ -1,0 +1,14 @@
+id = "ai-local"
+name = "IA locale"
+description = "Ollama (moteur local) et llama.cpp. La variante GPU est choisie selon le matériel."
+category = "ai"
+[packages]
+repo = ["ollama"]
+[variants]
+# Choisi par sunflower-core selon le GPU détecté (voir ai.py).
+nvidia = ["ollama-cuda"]
+amd = ["ollama-rocm"]
+vulkan = ["ollama-vulkan"]
+[post_install]
+services = ["ollama.service"]
+notes = ["Open WebUI s'installe en conteneur (podman) depuis l'AI Center : aucune donnée ne quitte la machine."]

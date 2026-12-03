@@ -1,0 +1,11 @@
+# Sunflower OS — KRunner façon Spotlight (système, /etc/xdg/krunnerrc).
+# Clés lues par plasma-workspace/krunner/view.cpp, groupe [General].
+
+[General]
+# Fenêtre libre (centrée à l'écran) au lieu d'être ancrée en haut.
+FreeFloating=true
+# Historique : suggestion de complétion (valeurs : Disabled, ImmediateCompletion,
+# CompletionSuggestion).
+historyBehavior=CompletionSuggestion
+# Rouvrir avec la recherche précédente.
+RetainPriorSearch=true

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+<title>File Center</title>
+<defs>
+<linearGradient id="bg" x1="0" y1="64" x2="0" y2="960" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#53BCEE"/><stop offset="1" stop-color="#1D97D5"/></linearGradient>
+<linearGradient id="rim" x1="0" y1="64" x2="0" y2="960" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.22"/><stop offset="0.5" stop-color="#FFFFFF" stop-opacity="0.0"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0.0"/></linearGradient>
+</defs>
+<path fill="url(#bg)" d="M305.9 64H718.1C877.7 64 960 146.3 960 305.9V718.1C960 877.7 877.7 960 718.1 960H305.9C146.3 960 64 877.7 64 718.1V305.9C64 146.3 146.3 64 305.9 64Z"/>
+<path fill="url(#rim)" fill-rule="evenodd" d="M305.9 64H718.1C877.7 64 960 146.3 960 305.9V718.1C960 877.7 877.7 960 718.1 960H305.9C146.3 960 64 877.7 64 718.1V305.9C64 146.3 146.3 64 305.9 64ZM320.6 96H703.4C851.6 96 928 172.4 928 320.6V703.4C928 851.6 851.6 928 703.4 928H320.6C172.4 928 96 851.6 96 703.4V320.6C96 172.4 172.4 96 320.6 96Z"/>
+<path fill="#A8D8F1" fill-rule="evenodd" d="M224 268.8L448 268.8L461.6 274.4L463.6 279.4L465.2 279.4L491.9 332.8L800 332.8L813.6 338.4L819.2 352L819.2 512L813.6 525.6L800 531.2L224 531.2L210.4 525.6L204.8 512L204.8 288L210.4 274.4Z"/>
+<path fill="#FFFFFF" fill-rule="evenodd" d="M224 454.4C224 433.2 241.2 416 262.4 416L761.6 416C782.8 416 800 433.2 800 454.4L800 729.6C800 750.8 782.8 768 761.6 768L262.4 768C241.2 768 224 750.8 224 729.6Z"/>
+</svg>

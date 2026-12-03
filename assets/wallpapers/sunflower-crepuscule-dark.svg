@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3840 2160" width="3840" height="2160">
+<title>Sunflower OS — Crépuscule (sombre)</title>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="2160" gradientUnits="userSpaceOnUse">
+<stop offset="0" stop-color="#0E1116"/><stop offset=".55" stop-color="#1C1F3A"/><stop offset="1" stop-color="#3A2E4A"/></linearGradient>
+<radialGradient id="sun" cx="1920" cy="2540" r="1500" gradientUnits="userSpaceOnUse">
+<stop offset="0" stop-color="#FFD34D" stop-opacity=".95"/><stop offset=".33" stop-color="#F5B700" stop-opacity=".55"/>
+<stop offset=".6" stop-color="#D98E00" stop-opacity=".18"/><stop offset="1" stop-color="#D98E00" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="3840" height="2160" fill="url(#bg)"/>
+<rect width="3840" height="2160" fill="url(#sun)"/>
+<g><circle cx="1920" cy="2540" r="700" fill="none" stroke="#FFD34D" stroke-opacity="0.200" stroke-width="14.0" stroke-linecap="round" stroke-dasharray="1260.8 205.3" transform="rotate(0.0 1920 2540)"/><circle cx="1920" cy="2540" r="960" fill="none" stroke="#FFD34D" stroke-opacity="0.175" stroke-width="12.5" stroke-linecap="round" stroke-dasharray="1037.5 168.9" transform="rotate(137.5 1920 2540)"/><circle cx="1920" cy="2540" r="1260" fill="none" stroke="#FFD34D" stroke-opacity="0.150" stroke-width="11.0" stroke-linecap="round" stroke-dasharray="972.6 158.3" transform="rotate(275.0 1920 2540)"/><circle cx="1920" cy="2540" r="1600" fill="none" stroke="#FFD34D" stroke-opacity="0.125" stroke-width="9.5" stroke-linecap="round" stroke-dasharray="960.6 156.4" transform="rotate(52.5 1920 2540)"/><circle cx="1920" cy="2540" r="1980" fill="none" stroke="#FFD34D" stroke-opacity="0.100" stroke-width="8.0" stroke-linecap="round" stroke-dasharray="972.6 158.3" transform="rotate(190.0 1920 2540)"/><circle cx="1920" cy="2540" r="2400" fill="none" stroke="#FFD34D" stroke-opacity="0.075" stroke-width="6.5" stroke-linecap="round" stroke-dasharray="997.6 162.4" transform="rotate(327.5 1920 2540)"/></g>
+<circle cx="1920" cy="2540" r="520" fill="#FFC933" fill-opacity=".9"/>
+</svg>

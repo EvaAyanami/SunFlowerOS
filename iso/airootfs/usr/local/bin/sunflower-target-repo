@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Appelé par Calamares (shellprocess@sunflowerrepo, hors chroot) avec la racine de la
+# cible : s'assure que <cible>/etc/pacman.conf contient le dépôt [sunflower], recopié
+# depuis le pacman.conf du système live (une seule source : celui écrit par build-iso.sh).
+set -euo pipefail
+
+root="${1:-}"
+[[ -n "$root" && -d "$root/etc" ]] || { echo "usage : ${0##*/} <racine-cible>" >&2; exit 2; }
+target="$root/etc/pacman.conf"
+[[ -f "$target" ]] || { echo "erreur : $target absent" >&2; exit 1; }
+
+if grep -q '^\[sunflower\]' "$target"; then
+    echo "[sunflower] déjà présent dans $target"
+    exit 0
+fi
+
+# Extrait la section [sunflower] du pacman.conf live (jusqu'à la section suivante).
+section="$(awk '/^\[sunflower\]/{p=1; print; next} /^\[/{p=0} p' /etc/pacman.conf)"
+if [[ -z "$section" ]]; then
+    echo "erreur : pas de dépôt [sunflower] dans /etc/pacman.conf du système live" >&2
+    echo "         (ISO construite sans SUNFLOWER_REPO_URL ?)" >&2
+    exit 1
+fi
+printf '\n%s\n' "$section" >> "$target"
+echo "[sunflower] ajouté à $target (après les dépôts existants)"

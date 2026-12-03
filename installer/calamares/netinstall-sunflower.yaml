@@ -1,0 +1,168 @@
+# FICHIER GÉNÉRÉ par installer/tools/gen_netinstall.py — ne pas modifier à la main.
+# Source : modules/*.toml + modules/profiles.toml
+# Présélection : profil « Standard »
+---
+- name: "Bureau Sunflower"
+  description: "KDE Plasma 6 avec la configuration Sunflower (barre supérieure, Dock, recherche). Profils : Minimal, Standard, Développeur, IA, Cybersécurité, Gaming."
+  critical: true
+  immutable: true
+  selected: true
+  expanded: false
+  packages:
+    - "plasma-desktop"
+    - "plasma-nm"
+    - "plasma-pa"
+    - "bluedevil"
+    - "powerdevil"
+    - "kscreen"
+    - "kwin"
+    - "krunner"
+    - "dolphin"
+    - "konsole"
+    - "ark"
+    - "spectacle"
+    - "kde-gtk-config"
+    - "breeze-gtk"
+    - "xdg-desktop-portal-kde"
+    - "flatpak"
+    - "inter-font"
+    - "ttf-jetbrains-mono"
+    - "sunflower-branding"
+    - "sunflower-desktop"
+    - "sunflower-core"
+- name: "Applications Sunflower"
+  description: "Welcome Center, System Center, Software Center, Debug Center, Toolbox. Profils : Standard, Développeur, IA, Cybersécurité, Gaming."
+  selected: true
+  expanded: false
+  packages:
+    - "sunflower-welcome"
+    - "pyside6"
+    - "pciutils"
+    - "smartmontools"
+    - "lm_sensors"
+- name: "Multimédia"
+  description: "Lecture vidéo/audio, codecs, retouche photo. Profils : Standard, Développeur, IA, Gaming. Flatpak/AUR proposés ensuite par le Welcome Center."
+  selected: true
+  expanded: false
+  packages:
+    - "vlc"
+    - "gwenview"
+    - "okular"
+    - "elisa"
+    - "ffmpeg"
+    - "gst-plugins-good"
+    - "gst-plugins-bad"
+    - "gst-libav"
+- name: "Sauvegardes"
+  description: "Restic, Borg, rsync et instantanés Btrfs (snapper). Profils : Standard, Développeur, IA, Cybersécurité, Gaming."
+  selected: true
+  expanded: false
+  packages:
+    - "restic"
+    - "borg"
+    - "rsync"
+    - "snapper"
+    - "btrfs-progs"
+- name: "Développement"
+  description: "Compilateurs et outils : C/C++, Rust, Python, Go, Java, Node, Git, débogage. Profils : Développeur."
+  selected: false
+  expanded: false
+  packages:
+    - "base-devel"
+    - "git"
+    - "git-lfs"
+    - "cmake"
+    - "ninja"
+    - "clang"
+    - "gdb"
+    - "lldb"
+    - "valgrind"
+    - "rustup"
+    - "python"
+    - "python-pip"
+    - "python-virtualenv"
+    - "go"
+    - "jdk-openjdk"
+    - "nodejs"
+    - "npm"
+    - "typescript"
+    - "sqlite"
+    - "code"
+    - "kate"
+    - "shellcheck"
+- name: "IA locale"
+  description: "Ollama (moteur local) et llama.cpp. La variante GPU est choisie selon le matériel. Profils : IA. Variante GPU (nvidia, amd, vulkan) choisie après installation."
+  selected: false
+  expanded: false
+  packages:
+    - "ollama"
+- name: "Outils réseau"
+  description: "Diagnostic et apprentissage réseau. À utiliser sur des réseaux autorisés. Profils : Cybersécurité."
+  selected: false
+  expanded: false
+  packages:
+    - "iproute2"
+    - "iputils"
+    - "traceroute"
+    - "mtr"
+    - "bind"
+    - "tcpdump"
+    - "wireshark-qt"
+    - "nmap"
+    - "iperf3"
+    - "nftables"
+    - "wireguard-tools"
+    - "openvpn"
+    - "networkmanager-openvpn"
+    - "iw"
+- name: "Laboratoire cybersécurité"
+  description: "Outils d'audit et d'analyse, pour la formation et les tests autorisés uniquement. Profils : Cybersécurité. Flatpak/AUR proposés ensuite par le Welcome Center."
+  selected: false
+  expanded: false
+  packages:
+    - "metasploit"
+    - "john"
+    - "hashcat"
+    - "aircrack-ng"
+    - "hydra"
+    - "nikto"
+    - "sqlmap"
+    - "ghidra"
+    - "radare2"
+    - "binwalk"
+    - "yara"
+    - "clamav"
+    - "lynis"
+- name: "Virtualisation"
+  description: "QEMU/KVM, libvirt, virt-manager, UEFI (OVMF), TPM logiciel. Profils : Cybersécurité."
+  selected: false
+  expanded: false
+  packages:
+    - "qemu-full"
+    - "libvirt"
+    - "virt-manager"
+    - "edk2-ovmf"
+    - "dnsmasq"
+    - "swtpm"
+    - "spice-vdagent"
+- name: "Gaming"
+  description: "Steam, Heroic, Lutris, Bottles, ProtonUp-Qt, MangoHud, GameMode, Gamescope. Profils : Gaming. Flatpak/AUR proposés ensuite par le Welcome Center."
+  selected: false
+  expanded: false
+  packages:
+    - "steam"
+    - "lutris"
+    - "gamemode"
+    - "lib32-gamemode"
+    - "mangohud"
+    - "lib32-mangohud"
+    - "gamescope"
+- name: "Compatibilité Windows"
+  description: "Wine, Winetricks, Bottles. Compatibilité variable selon les logiciels. Profils : Gaming. Flatpak/AUR proposés ensuite par le Welcome Center."
+  selected: false
+  expanded: false
+  packages:
+    - "wine"
+    - "winetricks"
+    - "wine-mono"
+    - "wine-gecko"

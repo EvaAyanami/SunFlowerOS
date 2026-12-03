@@ -1,0 +1,11 @@
+# Sunflower OS — Dolphin (système, /etc/xdg/dolphinrc).
+# Les aperçus (miniatures) sont déjà actifs par défaut (PreviewsShown=true dans
+# dolphin_directoryviewpropertysettings.kcfg) : rien à forcer.
+# Le panneau « Informations » (F11) ne peut pas être activé ici : sa visibilité est
+# stockée dans l'état binaire de la fenêtre ([MainWindow] State). Voir docs/DESKTOP.md.
+
+[General]
+# Infobulles avec aperçu et métadonnées au survol d'un fichier.
+ShowToolTips=true
+# Curseur de zoom dans la barre d'état (taille des icônes).
+ShowZoomSlider=true

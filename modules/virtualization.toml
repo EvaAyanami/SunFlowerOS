@@ -1,0 +1,9 @@
+id = "virtualization"
+name = "Virtualisation"
+description = "QEMU/KVM, libvirt, virt-manager, UEFI (OVMF), TPM logiciel."
+category = "virtualization"
+[packages]
+repo = ["qemu-full", "libvirt", "virt-manager", "edk2-ovmf", "dnsmasq", "swtpm", "spice-vdagent"]
+[post_install]
+services = ["libvirtd.service"]
+user_groups = ["libvirt"]

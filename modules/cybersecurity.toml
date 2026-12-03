@@ -1,0 +1,10 @@
+id = "cybersecurity"
+name = "Laboratoire cybersécurité"
+description = "Outils d'audit et d'analyse, pour la formation et les tests autorisés uniquement."
+category = "security"
+[packages]
+repo = ["metasploit", "john", "hashcat", "aircrack-ng", "hydra", "nikto", "sqlmap", "ghidra",
+        "radare2", "binwalk", "yara", "clamav", "lynis"]
+aur = ["burpsuite", "zaproxy"]
+[post_install]
+notes = ["Usage légal uniquement : n'analysez que des systèmes dont vous avez l'autorisation écrite."]

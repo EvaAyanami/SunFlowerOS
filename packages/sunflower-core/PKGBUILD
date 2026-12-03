@@ -1,0 +1,51 @@
+# Maintainer: Sunflower OS
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
+# Construit depuis l'arbre du dépôt (pas de source=() distante) :
+#   cd packages/sunflower-core && makepkg -sf
+# La racine du dépôt est déduite de $startdir (= dossier de ce PKGBUILD).
+
+pkgname=sunflower-core
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Sunflower OS : bibliothèque Python et CLI « sunflower » (matériel, pilotes, modules, diagnostic)"
+arch=('any')
+license=('GPL-3.0-or-later')
+depends=('python' 'pacman' 'polkit' 'pciutils' 'util-linux' 'iproute2')
+makedepends=('python-build' 'python-installer' 'python-setuptools' 'python-wheel')
+optdepends=('chwd: installation des pilotes matériels (CachyOS)'
+            'flatpak: modules proposant des applications Flatpak'
+            'paru: paquets AUR, uniquement sur consentement explicite'
+            'vulkan-tools: diagnostic Vulkan (vulkaninfo)'
+            'mesa-utils: diagnostic OpenGL (glxinfo)'
+            'kconfig: kwriteconfig6 pour les réglages d''apparence'
+            'qt6-tools: qdbus6 pour le Dock et KWin')
+
+_reporoot() { realpath "$startdir/../.."; }
+
+prepare() {
+    local root; root="$(_reporoot)"
+    [[ -f "$root/core/pyproject.toml" ]] || { error "core/pyproject.toml introuvable sous $root"; return 1; }
+    rm -rf "$srcdir/core" "$srcdir/modules"
+    cp -a "$root/core" "$srcdir/core"
+    cp -a "$root/modules" "$srcdir/modules"
+    rm -rf "$srcdir/core/build" "$srcdir/core/dist" "$srcdir"/core/*.egg-info
+}
+
+build() {
+    cd "$srcdir/core"
+    python -m build --wheel --no-isolation
+}
+
+check() {
+    cd "$srcdir/core"
+    # Les manifestes de modules doivent se charger (source unique de vérité).
+    SUNFLOWER_MODULES_DIR="$srcdir/modules" python -c \
+        'from sunflower_core import modules as m; m.load_all(); m.load_profiles(); print("modules OK")'
+}
+
+package() {
+    cd "$srcdir/core"
+    python -m installer --destdir="$pkgdir" dist/*.whl
+    install -Dm644 -t "$pkgdir/usr/share/sunflower/modules" "$srcdir"/modules/*.toml
+}

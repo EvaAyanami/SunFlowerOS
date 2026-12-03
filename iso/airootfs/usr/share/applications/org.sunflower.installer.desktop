@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Install Sunflower OS
+Name[fr]=Installer Sunflower OS
+Comment=Install Sunflower OS on this computer
+Comment[fr]=Installer Sunflower OS sur cet ordinateur
+Exec=/usr/local/bin/sunflower-installer
+Icon=system-software-install
+Categories=System;

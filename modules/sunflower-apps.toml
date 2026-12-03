@@ -1,0 +1,6 @@
+id = "sunflower-apps"
+name = "Applications Sunflower"
+description = "Welcome Center, System Center, Software Center, Debug Center, Toolbox."
+category = "system"
+[packages]
+repo = ["sunflower-welcome", "pyside6", "pciutils", "smartmontools", "lm_sensors"]

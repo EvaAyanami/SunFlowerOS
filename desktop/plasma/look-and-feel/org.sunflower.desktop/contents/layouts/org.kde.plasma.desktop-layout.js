@@ -1,0 +1,94 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Disposition « Sunflower » (façon macOS) pour Plasma 6 :
+//   - barre supérieure fine : lanceur, menu global, espace, zone de notification, horloge + date ;
+//   - « Dock » en bas : flottant, centré, largeur ajustée au contenu, gestionnaire de tâches
+//     à icônes avec lanceurs épinglés.
+// Exécuté par plasmashell (moteur de scripts du bureau) quand ce Global Theme est appliqué
+// avec sa disposition, ou à la première session d'un nouvel utilisateur.
+// API : https://develop.kde.org/docs/plasma/scripting/api/
+//   Panel : location, height, alignment, lengthMode ("fit", depuis Plasma 6.0), floating, hiding.
+
+// ---------------------------------------------------------------- fond d'écran
+var desktopsArray = desktopsForActivity(currentActivity());
+for (var j = 0; j < desktopsArray.length; j++) {
+    desktopsArray[j].wallpaperPlugin = "org.kde.image";
+}
+
+// ---------------------------------------------------------------- utilitaires
+// Ne garde que les lanceurs dont l'application est installée (évite des icônes cassées).
+function existingLaunchers(candidates) {
+    var out = [];
+    for (var i = 0; i < candidates.length; i++) {
+        var url = candidates[i];
+        if (url.indexOf("applications:") === 0) {
+            if (applicationExists(url.substring("applications:".length))) {
+                out.push(url);
+            }
+        } else {
+            out.push(url); // ex. preferred://browser : résolu par Plasma
+        }
+    }
+    return out;
+}
+
+var SUNFLOWER_ICON = "start-here-sunflower";
+// Icône fournie par sunflower-branding ; à défaut, on garde l'icône par défaut du lanceur.
+var hasSunflowerIcon =
+    fileExists("/usr/share/icons/hicolor/scalable/apps/" + SUNFLOWER_ICON + ".svg") ||
+    fileExists("/usr/share/icons/hicolor/48x48/apps/" + SUNFLOWER_ICON + ".png");
+
+var DOCK_LAUNCHERS = existingLaunchers([
+    "applications:org.kde.dolphin.desktop",
+    "preferred://browser",
+    "applications:org.kde.konsole.desktop",
+    "applications:org.sunflower.welcome.desktop",
+    "applications:org.sunflower.software.desktop",
+    "applications:org.sunflower.system.desktop",
+    "applications:systemsettings.desktop"
+]);
+
+// ---------------------------------------------------------------- barre supérieure
+var topBar = new Panel;
+topBar.location = "top";
+topBar.height = 2 * Math.ceil(gridUnit * 1.6 / 2);   // hauteur paire
+topBar.floating = false;
+topBar.hiding = "none";
+
+var kickoff = topBar.addWidget("org.kde.plasma.kickoff");
+if (hasSunflowerIcon) {
+    kickoff.currentConfigGroup = ["General"];
+    kickoff.writeConfig("icon", SUNFLOWER_ICON);
+}
+
+topBar.addWidget("org.kde.plasma.appmenu");      // menu global (applications Qt/KDE, GTK partiel)
+topBar.addWidget("org.kde.plasma.panelspacer");
+
+// Méthode de saisie pour les langues qui en ont besoin (même liste que le panneau par défaut KDE).
+var imeLangs = ["as", "bn", "bo", "brx", "doi", "gu", "hi", "ja", "kn", "ko", "kok", "ks", "lep",
+                "mai", "ml", "mni", "mr", "ne", "or", "pa", "sa", "sat", "sd", "si", "ta", "te",
+                "th", "ur", "vi", "zh_CN", "zh_TW"];
+if (imeLangs.indexOf(languageId) !== -1) {
+    topBar.addWidget("org.kde.plasma.kimpanel");
+}
+
+topBar.addWidget("org.kde.plasma.systemtray");
+
+var clock = topBar.addWidget("org.kde.plasma.digitalclock");
+clock.currentConfigGroup = ["Appearance"];
+clock.writeConfig("showDate", true);
+clock.writeConfig("dateFormat", "shortDate");
+clock.writeConfig("dateDisplayFormat", 1);   // 1 = BesideTime (date à côté de l'heure)
+
+// ---------------------------------------------------------------- Dock
+var dock = new Panel;
+dock.location = "bottom";
+dock.height = 2 * Math.ceil(gridUnit * 3 / 2);
+dock.alignment = "center";
+dock.lengthMode = "fit";      // largeur = contenu
+dock.floating = true;
+dock.hiding = "none";         // visible en permanence : plus simple pour débuter
+
+var tasks = dock.addWidget("org.kde.plasma.icontasks");
+tasks.currentConfigGroup = ["General"];
+tasks.writeConfig("launchers", DOCK_LAUNCHERS);
+tasks.writeConfig("fill", false);

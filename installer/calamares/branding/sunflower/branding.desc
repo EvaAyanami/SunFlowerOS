@@ -1,0 +1,53 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Branding Calamares de Sunflower OS (format : calamares/src/branding/default/branding.desc).
+# Les images (logo.png, welcome.png) ne sont PAS dans le dépôt : scripts/build-iso.sh les
+# produit depuis assets/ (rsvg-convert) avant de copier ce dossier dans
+# /usr/share/calamares/branding/sunflower de l'ISO. Calamares refuse un branding
+# dont une image est manquante.
+---
+componentName: sunflower
+
+welcomeStyleCalamares: false
+welcomeExpandingLogo: true
+
+windowExpanding: normal
+windowSize: 1024px,620px
+windowPlacement: center
+
+sidebar: widget
+navigation: widget
+
+strings:
+    productName: "Sunflower OS"
+    shortProductName: "Sunflower"
+    version: "0.1"
+    shortVersion: "0.1"
+    versionedName: "Sunflower OS 0.1"
+    shortVersionedName: "Sunflower 0.1"
+    bootloaderEntryName: "SunflowerOS"
+    # Pas d'URL publique pour l'instant : une URL vide masque le bouton correspondant.
+    productUrl: ""
+    supportUrl: ""
+    knownIssuesUrl: ""
+    releaseNotesUrl: ""
+    donateUrl: ""
+
+images:
+    productLogo: "logo.png"
+    productIcon: "logo.png"
+    productWelcome: "welcome.png"
+
+slideshow: "show.qml"
+slideshowAPI: 2
+
+# Couleurs : assets/branding/tokens.json (graphite / or / texte clair).
+style:
+    SidebarBackground: "#16181D"
+    SidebarText: "#F3F1EC"
+    SidebarTextCurrent: "#16181D"
+    SidebarBackgroundCurrent: "#F5B700"
+
+uploadServer:
+    type: "none"
+    url: ""
+    sizeLimit: -1

@@ -1,0 +1,10 @@
+id = "gaming"
+name = "Gaming"
+description = "Steam, Heroic, Lutris, Bottles, ProtonUp-Qt, MangoHud, GameMode, Gamescope."
+category = "gaming"
+[packages]
+repo = ["steam", "lutris", "gamemode", "lib32-gamemode", "mangohud", "lib32-mangohud", "gamescope"]
+flatpak = ["com.heroicgameslauncher.hgl", "com.usebottles.bottles", "net.davidotek.pupgui2"]
+[post_install]
+user_groups = ["gamemode"]
+notes = ["Aucune garantie de compatibilité : vérifiez ProtonDB et areweanticheatyet.com."]

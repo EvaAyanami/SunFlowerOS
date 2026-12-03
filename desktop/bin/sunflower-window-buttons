@@ -1,0 +1,50 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Place les boutons de fenêtre (fermer / réduire / agrandir) à gauche (façon macOS)
+# ou à droite (défaut KDE, façon Windows), pour l'utilisateur courant.
+#
+# Clés : kwinrc [org.kde.kdecoration2] ButtonsOnLeft / ButtonsOnRight
+# (kwin/src/decorations/settings.cpp). Lettres : M=menu, S=sur tous les bureaux,
+# H=aide, I=réduire, A=agrandir, X=fermer, F=au-dessus, B=en dessous, _=espace.
+set -euo pipefail
+
+usage() {
+    echo "Usage : ${0##*/} left|right|status" >&2
+    exit 2
+}
+
+need() {
+    command -v "$1" >/dev/null 2>&1 || { echo "erreur : $1 introuvable (session Plasma 6 ?)" >&2; exit 1; }
+}
+
+need kwriteconfig6
+need kreadconfig6
+
+grp=(--file kwinrc --group org.kde.kdecoration2)
+
+case "${1:-}" in
+    left)
+        # Ordre macOS : fermer, réduire, agrandir à gauche ; menu de fenêtre à droite.
+        kwriteconfig6 "${grp[@]}" --key ButtonsOnLeft "XIA"
+        kwriteconfig6 "${grp[@]}" --key ButtonsOnRight "M"
+        ;;
+    right)
+        # Retour aux valeurs par défaut de KWin.
+        kwriteconfig6 "${grp[@]}" --key ButtonsOnLeft --delete
+        kwriteconfig6 "${grp[@]}" --key ButtonsOnRight --delete
+        ;;
+    status)
+        left=$(kreadconfig6 "${grp[@]}" --key ButtonsOnLeft)
+        right=$(kreadconfig6 "${grp[@]}" --key ButtonsOnRight)
+        echo "gauche : ${left:-(défaut KDE)}  droite : ${right:-(défaut KDE)}"
+        exit 0
+        ;;
+    *) usage ;;
+esac
+
+# Recharge la configuration de KWin si une session tourne (sinon : prise en compte au
+# prochain démarrage de session).
+if command -v qdbus6 >/dev/null 2>&1; then
+    qdbus6 org.kde.KWin /KWin reconfigure >/dev/null 2>&1 || true
+fi
+echo "Boutons de fenêtre : $1"

@@ -1,0 +1,73 @@
+# Maintainer: Sunflower OS
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
+#   cd packages/sunflower-welcome && makepkg -sf
+#
+# Installe le dossier applications/ du dépôt dans /usr/share/sunflower/applications
+# (structure conservée : chaque main.py ajoute ../shared à son sys.path), crée un
+# lanceur /usr/bin/sunflower-<app> et une entrée de menu org.sunflower.<app>.desktop
+# pour chaque application qui possède un main.py. Si l'application fournit déjà son
+# propre fichier org.sunflower.<app>.desktop, celui-ci est utilisé tel quel.
+
+pkgname=sunflower-welcome
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Sunflower OS : Welcome Center et centres Sunflower (Qt 6 / QML, PySide6)"
+arch=('any')
+license=('GPL-3.0-or-later')
+depends=('python' 'pyside6' 'qt6-declarative' 'qt6-svg' 'sunflower-core' 'sunflower-branding')
+optdepends=('kde-cli-tools: ouverture des modules de Configuration du système')
+source=('org.sunflower.welcome-firstrun.desktop')
+sha256sums=('SKIP')
+
+_reporoot() { realpath "$startdir/../.."; }
+
+# dossier → identifiant court, nom affiché, description
+_apps=(
+    "welcome-center|welcome|Bienvenue|Premiers pas, pilotes, apparence et modules"
+    "system-center|system|Centre système|Réglages, matériel, pilotes et mises à jour"
+    "software-center|software|Logithèque Sunflower|Installer des applications et des modules"
+    "ai-center|ai|Centre IA|IA locale : moteurs et modèles sur votre machine"
+    "debug-center|debug|Centre de diagnostic|Diagnostic du système et rapports"
+    "toolbox|toolbox|Boîte à outils|Outils système Sunflower"
+)
+
+package() {
+    local root; root="$(_reporoot)"
+    [[ -d "$root/applications/shared" ]] || { error "applications/shared introuvable sous $root"; return 1; }
+
+    local dest="$pkgdir/usr/share/sunflower/applications"
+    install -dm755 "$dest"
+    cp -r --no-preserve=ownership "$root/applications/." "$dest/"
+    rm -rf "$dest/tests"
+    find "$dest" -type d -name '__pycache__' -prune -exec rm -rf {} +
+
+    local entry dir id name desc
+    for entry in "${_apps[@]}"; do
+        IFS='|' read -r dir id name desc <<<"$entry"
+        [[ -f "$root/applications/$dir/main.py" ]] || { msg2 "ignoré (pas de main.py) : $dir"; continue; }
+
+        install -Dm755 /dev/stdin "$pkgdir/usr/bin/sunflower-$id" <<SH
+#!/bin/sh
+exec /usr/bin/python3 /usr/share/sunflower/applications/$dir/main.py "\$@"
+SH
+        local own="$root/applications/$dir/org.sunflower.$id.desktop"
+        if [[ -f "$own" ]]; then
+            install -Dm644 "$own" "$pkgdir/usr/share/applications/org.sunflower.$id.desktop"
+        else
+            install -Dm644 /dev/stdin "$pkgdir/usr/share/applications/org.sunflower.$id.desktop" <<DESKTOP
+[Desktop Entry]
+Type=Application
+Name=$name
+Comment=$desc
+Exec=sunflower-$id
+Icon=sunflower-$id
+Categories=System;Settings;
+StartupNotify=true
+DESKTOP
+        fi
+    done
+
+    install -Dm644 "$srcdir/org.sunflower.welcome-firstrun.desktop" \
+        "$pkgdir/etc/xdg/autostart/org.sunflower.welcome-firstrun.desktop"
+}

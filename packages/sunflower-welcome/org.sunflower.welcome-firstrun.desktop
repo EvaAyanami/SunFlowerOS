@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Sunflower — Bienvenue (premier démarrage)
+Comment=Ouvre le Welcome Center à la première ouverture de session
+# Pas dans la session live de l'ISO (/run/archiso existe) : l'installateur y démarre.
+# Le Welcome Center gère lui-même son drapeau « afficher au démarrage » (--first-run).
+Exec=sh -c '[ -d /run/archiso ] || exec sunflower-welcome --first-run'
+Icon=sunflower-welcome
+OnlyShowIn=KDE;
+X-KDE-autostart-phase=2
+NoDisplay=true

@@ -1,0 +1,7 @@
+id = "multimedia"
+name = "Multimédia"
+description = "Lecture vidéo/audio, codecs, retouche photo."
+category = "multimedia"
+[packages]
+repo = ["vlc", "gwenview", "okular", "elisa", "ffmpeg", "gst-plugins-good", "gst-plugins-bad", "gst-libav"]
+flatpak = ["org.gimp.GIMP", "com.obsproject.Studio"]

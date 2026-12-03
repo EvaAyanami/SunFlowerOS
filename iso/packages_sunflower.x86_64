@@ -1,0 +1,33 @@
+# FICHIER GÉNÉRÉ par iso/tools/gen_packages.py — ne pas modifier à la main.
+# Paquets Sunflower ajoutés à archiso/packages_desktop.x86_64 (CachyOS-Live-ISO).
+# Modules : base-desktop, sunflower-apps
+
+# --- base-desktop : Bureau Sunflower
+plasma-desktop
+plasma-nm
+plasma-pa
+bluedevil
+powerdevil
+kscreen
+kwin
+krunner
+dolphin
+konsole
+ark
+spectacle
+kde-gtk-config
+breeze-gtk
+xdg-desktop-portal-kde
+flatpak
+inter-font
+ttf-jetbrains-mono
+sunflower-branding
+sunflower-desktop
+sunflower-core
+
+# --- sunflower-apps : Applications Sunflower
+sunflower-welcome
+pyside6
+pciutils
+smartmontools
+lm_sensors

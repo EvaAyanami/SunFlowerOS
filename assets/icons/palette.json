@@ -1,0 +1,29 @@
+{
+  "_comment": "Source unique des couleurs des icônes Sunflower. Les jetons (accent, graphite, light) sont remplacés par assets/branding/tokens.json s'il existe. Une teinte d'app = {\"token\": nom} ou {\"oklch\": [L, C, H]} (L 0-1, C chroma, H degrés). glyph = white | graphite.",
+  "tokens": {
+    "accent": "#F5B700",
+    "graphite": "#16181D",
+    "light": "#F7F5F0",
+    "indigo": "#4F5BD5"
+  },
+  "apps": {
+    "sunflower-welcome":  {"label": "Welcome Center",        "base": {"token": "accent"},          "glyph": "graphite"},
+    "sunflower-system":   {"label": "System Center",         "base": {"oklch": [0.52, 0.035, 255]}, "glyph": "white"},
+    "sunflower-software": {"label": "Software Center",       "base": {"oklch": [0.58, 0.170, 258]}, "glyph": "white"},
+    "sunflower-files":    {"label": "File Center",           "base": {"oklch": [0.68, 0.130, 236]}, "glyph": "white"},
+    "sunflower-network":  {"label": "Network Center",        "base": {"oklch": [0.64, 0.115, 210]}, "glyph": "white"},
+    "sunflower-backup":   {"label": "Backup Center",         "base": {"oklch": [0.60, 0.105, 182]}, "glyph": "white"},
+    "sunflower-security": {"label": "Security Center",       "base": {"oklch": [0.60, 0.150, 150]}, "glyph": "white"},
+    "sunflower-cyberlab": {"label": "Cybersecurity Lab",     "base": {"oklch": [0.40, 0.085, 165]}, "glyph": "white"},
+    "sunflower-learning": {"label": "Learning Lab",          "base": {"oklch": [0.72, 0.160, 62]},  "glyph": "white"},
+    "sunflower-toolbox":  {"label": "Toolbox",               "base": {"oklch": [0.64, 0.170, 42]},  "glyph": "white"},
+    "sunflower-debug":    {"label": "Debug Center",          "base": {"oklch": [0.58, 0.190, 25]},  "glyph": "white"},
+    "sunflower-gaming":   {"label": "Gaming Center",         "base": {"oklch": [0.60, 0.200, 2]},   "glyph": "white"},
+    "sunflower-ailab":    {"label": "AI Lab",                "base": {"oklch": [0.55, 0.200, 330]}, "glyph": "white"},
+    "sunflower-ai":       {"label": "AI Center",             "base": {"oklch": [0.55, 0.190, 300]}, "glyph": "white"},
+    "sunflower-studio":   {"label": "Project Studio",        "base": {"token": "indigo"},          "glyph": "white"},
+    "sunflower-virt":     {"label": "Virtualization Center", "base": {"oklch": [0.42, 0.100, 250]}, "glyph": "white"},
+    "sunflower-windows":  {"label": "Windows Center",        "base": {"oklch": [0.64, 0.120, 282]}, "glyph": "white"},
+    "sunflower-terminal": {"label": "Terminal",              "base": {"token": "graphite"},        "glyph": "white"}
+  }
+}

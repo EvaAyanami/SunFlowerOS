@@ -1,0 +1,7 @@
+00:00.0 "Host bridge [0600]" "Intel Corporation [8086]" "12th Gen Core Processor Host Bridge/DRAM Registers [4621]" -r02 "Dell [1028]" "Device [0b19]"
+00:02.0 "VGA compatible controller [0300]" "Intel Corporation [8086]" "Alder Lake-P GT2 [Iris Xe Graphics] [46a6]" -r0c -p00 "Dell [1028]" "Device [0b19]"
+	Kernel driver in use: i915
+	Kernel modules: i915, xe
+01:00.0 "3D controller [0302]" "NVIDIA Corporation [10de]" "GA107M [GeForce RTX 3050 Mobile] [25a2]" -ra1 "Dell [1028]" "Device [0b19]"
+	Kernel driver in use: nvidia
+	Kernel modules: nouveau, nvidia_drm, nvidia

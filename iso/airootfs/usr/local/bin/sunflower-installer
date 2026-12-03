@@ -1,0 +1,51 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Lance l'installateur (Calamares de CachyOS) avec le branding et les composants Sunflower.
+#
+# Reprend les étapes de /usr/local/bin/calamares-online.sh de CachyOS-Live-ISO
+# (trousseaux, mise à jour de cachyos-calamares, settings_online.conf), puis applique
+# sunflower-calamares-setup avant de démarrer Calamares. À resynchroniser si CachyOS
+# modifie son script (voir installer/README.md).
+set -euo pipefail
+
+log="${HOME}/sunflower-install.log"
+mode="online"
+
+fail() {
+    echo "sunflower-installer : $*" | tee -a "$log" >&2
+    if command -v kdialog >/dev/null 2>&1; then
+        kdialog --title "Installation de Sunflower OS" --error "$*\n\nJournal : $log" || true
+    fi
+    exit 1
+}
+
+[[ -d /run/archiso ]] || fail "à lancer uniquement depuis la session live de l'ISO."
+grep -q '^\[sunflower\]' /etc/pacman.conf ||
+    fail "cette ISO n'a pas de dépôt [sunflower] (construite en mode --live-only) : installation impossible."
+
+{
+    echo "########## sunflower-installer — début (UTC) : $(date -u '+%F %T')"
+    echo "########## ISO : $(cat /etc/version-tag 2>/dev/null || echo inconnue)"
+    [[ -d /sys/firmware/efi ]] && echo "########## Firmware : UEFI" || echo "########## Firmware : BIOS"
+} >> "$log"
+
+# Mêmes précautions que calamares-online.sh : trousseaux à jour, horloge synchronisée.
+sudo rm -rf /etc/pacman.d/gnupg
+sudo pacman -Sy --noconfirm archlinux-keyring cachyos-keyring >> "$log" 2>&1 ||
+    fail "mise à jour des trousseaux impossible (connexion Internet ?)"
+sudo pacman-key --init >> "$log" 2>&1
+sudo pacman-key --populate archlinux cachyos >> "$log" 2>&1
+sudo timedatectl set-ntp true || true
+
+sudo pacman -Sy --noconfirm cachyos-calamares cachyos-installer-libs >> "$log" 2>&1 ||
+    fail "installation de cachyos-calamares impossible"
+command -v inxi >/dev/null 2>&1 && inxi -F >> "$log" 2>&1 || true
+
+sudo cp "/usr/share/calamares/settings_${mode}.conf" /etc/calamares/settings.conf
+sudo /usr/local/bin/sunflower-calamares-setup /etc/calamares/settings.conf >> "$log" 2>&1 ||
+    fail "adaptation de la configuration Calamares impossible (structure inattendue)"
+
+[[ -f /usr/share/calamares/branding/sunflower/branding.desc ]] ||
+    fail "branding Calamares Sunflower absent de l'ISO"
+
+exec pkexec-wrapper calamares -D6 >> "$log" 2>&1

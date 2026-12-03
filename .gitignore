@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+/build/
+/out/
+*.pkg.tar.zst
+.DS_Store

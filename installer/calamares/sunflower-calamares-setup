@@ -1,0 +1,152 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Adapte le settings.conf de Calamares (celui de CachyOS) pour Sunflower OS.
+
+Modifications (texte, sans dépendance YAML ; vérifiées à la fin) :
+  1. branding: <x>               → branding: sunflower
+  2. instances:                  + netinstall@sunflower, shellprocess@sunflowerrepo
+  3. sequence / show             + netinstall@sunflower (après « netinstall », sinon avant
+                                   « users » / « summary »)
+  4. sequence / exec             + shellprocess@sunflowerrepo après shellprocess@before-online
+                                   (sinon avant « pacstrap » / « packages… »)
+
+Idempotent : relancer ne duplique rien. Échoue (code ≠ 0) avec un message clair si la
+structure attendue n'est pas trouvée : mieux vaut ne pas lancer l'installateur que
+d'installer un CachyOS sans Sunflower.
+
+Usage : sunflower-calamares-setup [/etc/calamares/settings.conf]
+"""
+from __future__ import annotations
+
+import re
+import sys
+from pathlib import Path
+
+INSTANCES = [
+    ("sunflower", "netinstall", "netinstall-sunflower.conf"),
+    ("sunflowerrepo", "shellprocess", "shellprocess-sunflowerrepo.conf"),
+]
+SHOW_ITEM = "netinstall@sunflower"
+EXEC_ITEM = "shellprocess@sunflowerrepo"
+
+
+class SetupError(Exception):
+    pass
+
+
+def item_re(name: str) -> re.Pattern[str]:
+    return re.compile(rf"^(\s*)-\s*{re.escape(name)}\s*(#.*)?$")
+
+
+def set_branding(lines: list[str]) -> None:
+    for i, l in enumerate(lines):
+        if re.match(r"^branding\s*:", l):
+            lines[i] = "branding: sunflower"
+            return
+    raise SetupError("clé « branding: » introuvable")
+
+
+def add_instances(lines: list[str]) -> None:
+    text = "\n".join(lines)
+    todo = [inst for inst in INSTANCES if not re.search(
+        rf"^\s*-?\s*id\s*:\s*{inst[0]}\s*$\n\s*module\s*:\s*{inst[1]}\s*$", text, re.M)]
+    if not todo:
+        return
+    idx = next((i for i, l in enumerate(lines) if re.match(r"^instances\s*:", l)), None)
+    if idx is None:
+        # pas de bloc instances : on le crée en tête de fichier (clé de premier niveau)
+        lines.insert(0, "instances:")
+        idx = 0
+        indent = ""
+    else:
+        if re.match(r"^instances\s*:\s*\[\s*\]\s*$", lines[idx]):
+            lines[idx] = "instances:"
+        nxt = next((l for l in lines[idx + 1:] if l.strip() and not l.strip().startswith("#")), "")
+        m = re.match(r"^(\s*)-", nxt)
+        indent = m.group(1) if m else ""
+    block = []
+    for iid, module, config in todo:
+        block += [f"{indent}- id: {iid}", f"{indent}  module: {module}",
+                  f"{indent}  config: {config}"]
+    lines[idx + 1:idx + 1] = block
+
+
+def section_bounds(lines: list[str], key: str) -> tuple[int, int]:
+    """Bornes [début, fin) de la liste sous « - show: » ou « - exec: » dans sequence."""
+    start = next((i for i, l in enumerate(lines) if re.match(rf"^\s*-\s*{key}\s*:\s*$", l)), None)
+    if start is None:
+        raise SetupError(f"section « - {key}: » introuvable dans sequence")
+    base = len(lines[start]) - len(lines[start].lstrip())
+    end = start + 1
+    while end < len(lines):
+        l = lines[end]
+        if l.strip() and not l.strip().startswith("#"):
+            ind = len(l) - len(l.lstrip())
+            if ind <= base:
+                break
+        end += 1
+    return start, end
+
+
+def insert_in(lines: list[str], key: str, item: str, after: list[str], before: list[str]) -> None:
+    start, end = section_bounds(lines, key)
+    body = range(start + 1, end)
+    if any(item_re(item).match(lines[i]) for i in body):
+        return
+    for name in after:
+        for i in body:
+            m = item_re(name).match(lines[i])
+            if m:
+                lines.insert(i + 1, f"{m.group(1)}- {item}")
+                return
+    for name in before:
+        for i in body:
+            m = re.match(rf"^(\s*)-\s*{name}(@\S+)?\s*(#.*)?$", lines[i])
+            if m:
+                lines.insert(i, f"{m.group(1)}- {item}")
+                return
+    raise SetupError(f"impossible de placer « {item} » dans « {key} » "
+                     f"(repères cherchés : {', '.join(after + before)})")
+
+
+def patch(text: str) -> str:
+    lines = text.splitlines()
+    set_branding(lines)
+    add_instances(lines)
+    insert_in(lines, "show", SHOW_ITEM, after=["netinstall"], before=["users", "summary"])
+    # Après la copie du pacman.conf cible (CachyOS : shellprocess@before-online copie
+    # /etc/pacman-more.conf vers ${ROOT}/etc/pacman.conf), avant pacstrap / packages.
+    insert_in(lines, "exec", EXEC_ITEM, after=["shellprocess@before-online"],
+              before=["pacstrap", "packages"])
+    out = "\n".join(lines) + "\n"
+    try:  # vérification syntaxique si PyYAML est disponible
+        import yaml  # type: ignore
+        data = yaml.safe_load(out)
+        if data.get("branding") != "sunflower":
+            raise SetupError("vérification : branding non appliqué")
+    except ImportError:
+        pass
+    return out
+
+
+def main(argv: list[str]) -> int:
+    path = Path(argv[1] if len(argv) > 1 else "/etc/calamares/settings.conf")
+    try:
+        original = path.read_text(encoding="utf-8")
+        patched = patch(original)
+    except (OSError, SetupError) as e:
+        print(f"sunflower-calamares-setup : {path} : {e}", file=sys.stderr)
+        return 1
+    if patched != original:
+        backup = path.with_name(path.name + ".cachyos")
+        if not backup.exists():
+            backup.write_text(original, encoding="utf-8")
+        path.write_text(patched, encoding="utf-8")
+        print(f"{path} adapté pour Sunflower OS (copie d'origine : {backup})")
+    else:
+        print(f"{path} déjà adapté")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))

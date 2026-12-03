@@ -1,0 +1,2 @@
+01:00.0 "VGA compatible controller [0300]" "NVIDIA Corporation [10de]" "GP106 [GeForce GTX 1060 6GB] [1c03]" -ra1 "Micro-Star International Co., Ltd. [MSI] [1462]" "Device [3283]"
+	Kernel driver in use: nouveau

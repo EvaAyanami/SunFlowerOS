@@ -1,0 +1,58 @@
+# Maintainer: Sunflower OS
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
+#   cd packages/sunflower-desktop && makepkg -sf
+# Contenu : Global Themes Plasma (Sunflower, Sunflower Classic), schémas de couleurs,
+# défauts système /etc/xdg (surchargés par la configuration utilisateur), script de
+# premier démarrage de session et outil sunflower-window-buttons.
+
+pkgname=sunflower-desktop
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Sunflower OS : configuration du bureau Plasma 6 (barre supérieure + Dock, KRunner, Overview, couleurs)"
+arch=('any')
+license=('GPL-3.0-or-later' 'CC-BY-SA-4.0')
+depends=('plasma-desktop' 'plasma-workspace' 'kwin' 'krunner' 'dolphin' 'breeze' 'breeze-icons'
+         'kconfig' 'diffutils' 'inter-font' 'ttf-jetbrains-mono' 'sunflower-branding')
+optdepends=('konsole: terminal épinglé dans le Dock'
+            'spectacle: captures d''écran (touche Impr. écran)'
+            'qt6-tools: qdbus6, rechargement immédiat de KWin par sunflower-window-buttons')
+# cachyos-kde-settings dépose des fichiers dans /etc/skel qui masqueraient nos défauts :
+# pas de conflit de fichiers (chemins différents), le script de session
+# /etc/xdg/plasma-workspace/env/sunflower-desktop-defaults.sh neutralise les copies
+# non modifiées. Voir docs/DESKTOP.md.
+checkdepends=('python')
+backup=('etc/xdg/kwinrc' 'etc/xdg/kdeglobals' 'etc/xdg/krunnerrc' 'etc/xdg/dolphinrc')
+
+_reporoot() { realpath "$startdir/../.."; }
+
+check() {
+    local root; root="$(_reporoot)"
+    # Les .colors commités doivent correspondre à tokens.json.
+    python "$root/desktop/tools/gen_colorschemes.py" --check
+}
+
+package() {
+    local root d; root="$(_reporoot)"
+    d="$root/desktop"
+
+    local lnf
+    for lnf in org.sunflower.desktop org.sunflower.desktop.classic; do
+        install -Dm644 "$d/plasma/look-and-feel/$lnf/metadata.json" \
+            "$pkgdir/usr/share/plasma/look-and-feel/$lnf/metadata.json"
+        install -Dm644 "$d/plasma/look-and-feel/$lnf/contents/defaults" \
+            "$pkgdir/usr/share/plasma/look-and-feel/$lnf/contents/defaults"
+        install -Dm644 "$d/plasma/look-and-feel/$lnf/contents/layouts/org.kde.plasma.desktop-layout.js" \
+            "$pkgdir/usr/share/plasma/look-and-feel/$lnf/contents/layouts/org.kde.plasma.desktop-layout.js"
+    done
+
+    install -Dm644 -t "$pkgdir/usr/share/color-schemes" "$d"/plasma/color-schemes/*.colors
+
+    install -Dm644 -t "$pkgdir/etc/xdg" \
+        "$d/config/etc/xdg/kwinrc" "$d/config/etc/xdg/kdeglobals" \
+        "$d/config/etc/xdg/krunnerrc" "$d/config/etc/xdg/dolphinrc"
+    install -Dm644 "$d/config/etc/xdg/plasma-workspace/env/sunflower-desktop-defaults.sh" \
+        "$pkgdir/etc/xdg/plasma-workspace/env/sunflower-desktop-defaults.sh"
+
+    install -Dm755 "$d/bin/sunflower-window-buttons" "$pkgdir/usr/bin/sunflower-window-buttons"
+}

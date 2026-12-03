@@ -1,0 +1,7 @@
+id = "windows-compat"
+name = "Compatibilité Windows"
+description = "Wine, Winetricks, Bottles. Compatibilité variable selon les logiciels."
+category = "compat"
+[packages]
+repo = ["wine", "winetricks", "wine-mono", "wine-gecko"]
+flatpak = ["com.usebottles.bottles"]

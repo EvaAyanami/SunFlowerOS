@@ -1,0 +1,26 @@
+# Sunflower OS — valeurs par défaut KWin (système, /etc/xdg/kwinrc).
+# L'utilisateur peut tout surcharger (Configuration du système → ~/.config/kwinrc).
+# Clés [Plugins] : <id du plugin>Enabled (kwin/src/effect/effectloader.cpp).
+
+[Plugins]
+# Vue d'ensemble (≈ Mission Control). Activée par défaut dans Plasma 6 ; on le rend explicite.
+overviewEnabled=true
+# Flou derrière les panneaux, menus et fenêtres translucides.
+blurEnabled=true
+# Fenêtres « gélatine » : désactivées (distrayantes, coûteuses sur petits GPU).
+wobblywindowsEnabled=false
+
+[Effect-overview]
+# Coin actif : KWin ouvre la Vue d'ensemble en poussant la souris dans le coin supérieur
+# gauche (défaut ElectricTopLeft, overviewconfig.kcfg). Dans la disposition Sunflower, ce
+# coin est occupé par le lanceur d'applications : on le désactive (9 = ElectricNone,
+# kwin/src/effect/globals.h) pour éviter des ouvertures involontaires.
+# Réactiver : Configuration du système → Souris et pavé tactile → Bords de l'écran.
+BorderActivate=9
+
+# Boutons de fenêtre : on garde l'ordre KDE par défaut (à droite), familier aux
+# utilisateurs venant de Windows. Pour les placer à gauche façon macOS :
+#   sunflower-window-buttons left     (retour : sunflower-window-buttons right)
+# Coins arrondis des fenêtres : KWin ne les arrondit pas nativement (la décoration
+# Breeze arrondit seulement le haut). Il faudrait un effet tiers (ex. KDE-Rounded-Corners),
+# non inclus : il casse souvent entre deux versions de KWin.

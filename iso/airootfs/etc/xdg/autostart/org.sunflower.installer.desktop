@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Installer Sunflower OS
+Name[fr]=Installer Sunflower OS
+Comment=Starts the Sunflower OS installer in the live session
+Comment[fr]=Démarre l'installateur de Sunflower OS dans la session live
+# Fichier présent UNIQUEMENT dans l'image live (airootfs) : l'installation en ligne de
+# CachyOS (pacstrap) ne recopie pas airootfs sur le disque cible.
+Exec=sh -c '[ -d /run/archiso ] && exec /usr/local/bin/sunflower-installer'
+Icon=system-software-install
+OnlyShowIn=KDE;
+X-KDE-autostart-phase=2
+NoDisplay=true

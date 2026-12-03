@@ -1,0 +1,19 @@
+# Sunflower OS — valeurs par défaut globales KDE (système, /etc/xdg/kdeglobals).
+# Le schéma de couleurs, les icônes et le style viennent du Global Theme
+# (contents/defaults du look-and-feel), appliqué au démarrage de la session.
+# Polices : format QFont::toString() de Qt 6 (16 champs, poids 400 = normal).
+
+[General]
+font=Inter,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+menuFont=Inter,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+toolBarFont=Inter,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+smallestReadableFont=Inter,8,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+fixed=JetBrains Mono,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+
+[WM]
+activeFont=Inter,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1
+
+[KDE]
+# Global Theme par défaut des nouveaux utilisateurs (Sunflower : barre + Dock).
+# Disposition « Windows » : org.sunflower.desktop.classic.
+LookAndFeelPackage=org.sunflower.desktop

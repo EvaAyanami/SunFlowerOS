@@ -1,0 +1,16 @@
+{
+    "KPackageStructure": "Plasma/LookAndFeel",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Sunflower OS"
+            }
+        ],
+        "Category": "",
+        "Description": "Sunflower Classic : une seule barre des tâches en bas, façon Windows.",
+        "Id": "org.sunflower.desktop.classic",
+        "License": "GPL-3.0-or-later",
+        "Name": "Sunflower Classic",
+        "Version": "0.1.0"
+    }
+}

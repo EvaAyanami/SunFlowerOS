@@ -1,0 +1,16 @@
+{
+    "KPackageStructure": "Plasma/LookAndFeel",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Sunflower OS"
+            }
+        ],
+        "Category": "",
+        "Description": "Sunflower : barre supérieure (menu global, horloge) et Dock flottant centré, façon macOS.",
+        "Id": "org.sunflower.desktop",
+        "License": "GPL-3.0-or-later",
+        "Name": "Sunflower",
+        "Version": "0.1.0"
+    }
+}

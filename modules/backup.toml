@@ -1,0 +1,6 @@
+id = "backup"
+name = "Sauvegardes"
+description = "Restic, Borg, rsync et instantanés Btrfs (snapper)."
+category = "system"
+[packages]
+repo = ["restic", "borg", "rsync", "snapper", "btrfs-progs"]

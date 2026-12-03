@@ -1,0 +1,31 @@
+# Profils d'installation : chaque profil = liste de modules (cf. *.toml).
+# Tous les modules restent installables/supprimables après installation.
+[minimal]
+name = "Minimal"
+description = "Système de base, bureau Sunflower, pilotes, applications essentielles."
+modules = ["base-desktop"]
+
+[standard]
+name = "Standard"
+description = "Minimal + centres Sunflower, outils système, multimédia."
+modules = ["base-desktop", "sunflower-apps", "multimedia", "backup"]
+
+[developer]
+name = "Développeur"
+description = "Standard + compilateurs, Git, débogueurs, Project Studio."
+modules = ["base-desktop", "sunflower-apps", "multimedia", "backup", "development"]
+
+[ai]
+name = "IA"
+description = "Standard + moteurs d'IA locale et AI Center."
+modules = ["base-desktop", "sunflower-apps", "multimedia", "backup", "ai-local"]
+
+[cybersecurity]
+name = "Cybersécurité"
+description = "Standard + outils réseau et laboratoire de sécurité (usage légal uniquement)."
+modules = ["base-desktop", "sunflower-apps", "backup", "network-tools", "cybersecurity", "virtualization"]
+
+[gaming]
+name = "Gaming"
+description = "Standard + Steam, Heroic, Lutris, Bottles, outils de performance."
+modules = ["base-desktop", "sunflower-apps", "multimedia", "backup", "gaming", "windows-compat"]

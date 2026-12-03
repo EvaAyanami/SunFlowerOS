@@ -1,0 +1,98 @@
+# Maintainer: Sunflower OS
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
+#   cd packages/sunflower-branding && makepkg -sf
+#
+# /etc/os-release N'EST PAS modifié : sous CachyOS/Arch, /etc/os-release et
+# /usr/lib/os-release appartiennent au paquet « filesystem » (fourni par CachyOS).
+# Le remplacer créerait un conflit de fichiers pacman, serait écrasé à chaque mise à jour
+# de « filesystem », et ID=arch / ID_LIKE sont utilisés par des outils (chwd, scripts
+# CachyOS, détection de distribution). /etc/lsb-release appartient au paquet
+# « lsb-release » quand il est installé : même raisonnement.
+# À la place, ce paquet installe /etc/sunflower-release (chemin qui nous appartient,
+# sur le modèle de /etc/cachyos-release) ; sunflower-core et les applications le lisent.
+
+pkgname=sunflower-branding
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Sunflower OS : identité visuelle (jetons de design, icônes, fonds d'écran)"
+arch=('any')
+license=('CC-BY-SA-4.0' 'GPL-3.0-or-later')
+depends=('hicolor-icon-theme')
+
+_reporoot() { realpath "$startdir/../.."; }
+
+package() {
+    local root; root="$(_reporoot)"
+    local a="$root/assets"
+    [[ -f "$a/branding/tokens.json" ]] || { error "assets/branding/tokens.json introuvable"; return 1; }
+
+    # --- jetons et fichiers de marque (lus par les applications : /usr/share/sunflower/branding)
+    install -dm755 "$pkgdir/usr/share/sunflower/branding"
+    cp -r --no-preserve=ownership "$a/branding/." "$pkgdir/usr/share/sunflower/branding/"
+    # outils de génération : inutiles sur le système installé
+    rm -rf "$pkgdir/usr/share/sunflower/branding/concepts"   # pistes de logo non retenues
+    find "$pkgdir/usr/share/sunflower/branding" -name '*.py' -delete
+    find "$pkgdir/usr/share/sunflower/branding" -type d -name '__pycache__' -prune -exec rm -rf {} +
+
+    # --- icônes d'applications (SVG) → thème hicolor
+    local svg
+    for svg in "$a"/icons/src/*.svg; do
+        [[ -e "$svg" ]] || continue
+        install -Dm644 "$svg" "$pkgdir/usr/share/icons/hicolor/scalable/apps/${svg##*/}"
+    done
+    # Icône du lanceur (start-here-sunflower) : uniquement si le symbole final existe.
+    # Sans elle, la disposition Plasma garde l'icône par défaut du lanceur.
+    if [[ -f "$a/branding/logo-symbol.svg" ]]; then
+        install -Dm644 "$a/branding/logo-symbol.svg" \
+            "$pkgdir/usr/share/icons/hicolor/scalable/apps/start-here-sunflower.svg"
+        install -Dm644 "$a/branding/logo-symbol.svg" \
+            "$pkgdir/usr/share/icons/hicolor/scalable/apps/sunflower-logo.svg"
+    else
+        warning "assets/branding/logo-symbol.svg absent : pas d'icône start-here-sunflower"
+    fi
+
+    # --- fonds d'écran : paquet KPackage /usr/share/wallpapers/Sunflower
+    # (même structure que Breeze « Next » : metadata.json + contents/images[_dark]/<L>x<H>.png)
+    local w="$pkgdir/usr/share/wallpapers/Sunflower"
+    _wall() { # _wall <fichier source> <images|images_dark>
+        local src="$1" sub="$2" size
+        size="$(grep -oE '[0-9]+x[0-9]+' <<<"${src##*/}" | tail -n1)"
+        [[ -n "$size" ]] || { warning "taille absente du nom : $src"; return 0; }
+        install -Dm644 "$src" "$w/contents/$sub/$size.png"
+    }
+    local f
+    for f in "$a"/wallpapers/sunflower-aube-light-*.png; do [[ -e "$f" ]] && _wall "$f" images; done
+    for f in "$a"/wallpapers/sunflower-minuit-dark-*.png; do [[ -e "$f" ]] && _wall "$f" images_dark; done
+    if [[ -d "$w/contents/images" ]]; then
+        install -Dm644 /dev/stdin "$w/metadata.json" <<'JSON'
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Sunflower OS"
+            }
+        ],
+        "Id": "Sunflower",
+        "License": "CC-BY-SA-4.0",
+        "Name": "Sunflower"
+    }
+}
+JSON
+    else
+        warning "aucun fond d'écran sunflower-aube-light-<L>x<H>.png trouvé dans assets/wallpapers"
+    fi
+    # Autres fonds (ex. « crépuscule ») : disponibles comme images simples.
+    for f in "$a"/wallpapers/*.png; do
+        [[ -e "$f" ]] || continue
+        case "${f##*/}" in sunflower-aube-light-*|sunflower-minuit-dark-*) continue ;; esac
+        install -Dm644 "$f" "$pkgdir/usr/share/wallpapers/Sunflower-extra/${f##*/}"
+    done
+
+    # --- identification de la version Sunflower (sans toucher à os-release)
+    install -Dm644 /dev/stdin "$pkgdir/etc/sunflower-release" <<REL
+SUNFLOWER_NAME="Sunflower OS"
+SUNFLOWER_VERSION="$pkgver"
+SUNFLOWER_BASE="CachyOS"
+REL
+}

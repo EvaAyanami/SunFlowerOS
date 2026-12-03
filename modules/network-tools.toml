@@ -1,0 +1,9 @@
+id = "network-tools"
+name = "Outils réseau"
+description = "Diagnostic et apprentissage réseau. À utiliser sur des réseaux autorisés."
+category = "network"
+[packages]
+repo = ["iproute2", "iputils", "traceroute", "mtr", "bind", "tcpdump", "wireshark-qt", "nmap",
+        "iperf3", "nftables", "wireguard-tools", "openvpn", "networkmanager-openvpn", "iw"]
+[post_install]
+user_groups = ["wireshark"]

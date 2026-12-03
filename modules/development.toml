@@ -1,0 +1,10 @@
+id = "development"
+name = "Développement"
+description = "Compilateurs et outils : C/C++, Rust, Python, Go, Java, Node, Git, débogage."
+category = "development"
+[packages]
+repo = ["base-devel", "git", "git-lfs", "cmake", "ninja", "clang", "gdb", "lldb", "valgrind",
+        "rustup", "python", "python-pip", "python-virtualenv", "go", "jdk-openjdk", "nodejs",
+        "npm", "typescript", "sqlite", "code", "kate", "shellcheck"]
+[post_install]
+notes = ["Exécutez `rustup default stable` pour installer la chaîne Rust."]

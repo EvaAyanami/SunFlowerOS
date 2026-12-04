@@ -101,3 +101,9 @@ seule une ISO `--live-only` (sans installateur) peut être construite.
       chaque changement de ce script chez CachyOS.
 - [ ] Paquets non signés (`SigLevel = Optional TrustAll`) : à remplacer par une clé de
       signature avant toute diffusion publique.
+
+## Bureau verrouillé
+L'installateur n'installe que le bureau Sunflower OS : `sunflower-calamares-setup` retire la page
+« Bureau » de CachyOS et réécrit `/etc/calamares/modules/netinstall.conf` vers une copie filtrée des
+groupes CachyOS (plus aucun autre bureau ; `KDE-Desktop`, base du bureau Sunflower, imposé et caché).
+Test : `python3 -m unittest discover -s installer/tests` (aussi lancé en CI).

@@ -249,6 +249,14 @@ apply_overlay() {
     install -Dm644 "$REPO_ROOT/installer/calamares/netinstall-sunflower.yaml" \
         "$air/usr/share/sunflower/calamares/netinstall-sunflower.yaml"
 
+    # --- menus de démarrage (GRUB, systemd-boot, syslinux) : titres visibles « Sunflower OS ».
+    # Seul le mot exact « CachyOS » change : les id (cachyos) et $CACHYOS_VERSION restent.
+    msg2 "menus de démarrage : titres Sunflower OS"
+    local menus=("$PROFILE"/grub/*.cfg "$PROFILE"/efiboot/loader/entries/*.conf "$PROFILE"/syslinux/*.cfg)
+    ((${#menus[@]} > 0)) || die "aucun menu de démarrage trouvé dans le profil CachyOS"
+    sed -i 's/CachyOS/Sunflower OS/g' "${menus[@]}"
+    grep -q "Sunflower OS" "$PROFILE/grub/grub.cfg" || die "titre GRUB non remplacé"
+
     # --- profiledef.sh : nom, étiquette, éditeur ; permissions de nos scripts
     msg2 "profiledef.sh : nom et étiquette sunfloweros"
     local pd="$PROFILE/profiledef.sh"

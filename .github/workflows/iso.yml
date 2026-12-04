@@ -98,3 +98,27 @@ jobs:
           name: sunfloweros-iso
           path: build/iso/CachyOS-Live-ISO/out/desktop/*
           retention-days: 7
+
+  boot-test:
+    needs: iso
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [uefi, bios]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {name: sunfloweros-iso, path: iso}
+      - name: KVM et QEMU
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          sudo apt-get update -q && sudo apt-get install -yq qemu-system-x86 ovmf imagemagick
+      - name: Démarrer l'ISO (${{ matrix.mode }})
+        run: python3 scripts/ci-boot-test.py iso/*.iso --mode ${{ matrix.mode }} --minutes 8 --out shots
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: boot-shots-${{ matrix.mode }}
+          path: shots/*.png

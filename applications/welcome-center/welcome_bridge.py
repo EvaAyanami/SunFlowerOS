@@ -11,7 +11,7 @@ from sunflower_ui.i18n import tr
 from sunflower_ui.tasks import ActionQueue, run_async
 
 paths.ensure_core()
-from sunflower_core import update  # noqa: E402
+from sunflower_core import guard, update  # noqa: E402
 
 
 def settings_path() -> Path:
@@ -129,3 +129,33 @@ class UpdatesBridge(QObject):
     @Slot()
     def install(self):
         self._actions.propose(tr("updates_install_title"), update.commands(gui=True), lambda ok: self.check())
+
+
+class GuardBridge(QObject):
+    """Carte « Chiffrement du disque » : état, et option d'effacement après N échecs."""
+    changed = Signal()
+
+    def __init__(self, actions: ActionQueue, parent=None):
+        super().__init__(parent)
+        self._actions = actions
+        self._st = guard.status()
+
+    @Property(bool, notify=changed)
+    def available(self):
+        return self._st is not None
+
+    @Property(bool, notify=changed)
+    def encrypted(self):
+        return bool(self._st and self._st["encrypted"])
+
+    @Property(bool, notify=changed)
+    def enabled(self):
+        return bool(self._st and self._st["enabled"])
+
+    @Slot(bool)
+    def setEnabled(self, on: bool):
+        self._actions.propose(tr("guard_title"), [guard.command(on, 5)], lambda ok: self._refresh())
+
+    def _refresh(self):
+        self._st = guard.status()
+        self.changed.emit()

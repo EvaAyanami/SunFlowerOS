@@ -1,0 +1,19 @@
+# Sunflower OS — déverrouillage avec effacement après N échecs (initramfs uniquement).
+[Unit]
+Description=Sunflower : déverrouillage du disque chiffré (effacement après échecs)
+DefaultDependencies=no
+ConditionPathExists=/etc/initrd-release
+ConditionPathExists=/etc/sunflower/luks-guard.conf
+After=systemd-udevd.service systemd-udev-trigger.service plymouth-start.service
+Wants=cryptsetup-pre.target
+Before=cryptsetup-pre.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/lib/sunflower/sunflower-luks-guard
+StandardOutput=journal+console
+StandardError=journal+console
+
+[Install]
+WantedBy=sysinit.target

@@ -155,6 +155,17 @@ SfAppWindow {
             }
         }
         SfCard {
+            title: Tr.guard_title
+            subtitle: guard.encrypted ? Tr.guard_encrypted : Tr.guard_not_encrypted
+            SfSwitch {
+                visible: guard.encrypted
+                text: Tr.guard_switch
+                description: Tr.guard_warning
+                checked: guard.enabled
+                onToggled: { guard.setEnabled(checked); checked = Qt.binding(() => guard.enabled) }
+            }
+        }
+        SfCard {
             title: Tr.privacy_local_title
             SfLabel { text: Tr.privacy_local_text; variant: "muted"; Layout.fillWidth: true }
         }

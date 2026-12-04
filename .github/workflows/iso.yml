@@ -47,8 +47,16 @@ jobs:
           name: sunflower-repo
           path: build/iso/repo/*
 
+  luks-guard:
+    # Effacement après N échecs : testé sur un vrai volume LUKS2 (root, loop device).
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -q && sudo apt-get install -yq cryptsetup-bin
+      - run: sudo core/luks-guard/test-guard.sh
+
   publish:
-    needs: packages
+    needs: [packages, luks-guard]
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:

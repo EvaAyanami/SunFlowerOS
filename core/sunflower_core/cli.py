@@ -7,7 +7,7 @@ import json
 import sys
 from pathlib import Path
 
-from . import __version__, ai, appearance, doctor, drivers, hw, modules, pkg, update
+from . import __version__, ai, appearance, doctor, drivers, hw, modules, pkg, update, guard
 
 
 def _gb(b: int | None) -> str:
@@ -139,6 +139,24 @@ def cmd_update(a):
     return 0
 
 
+def cmd_guard(a):
+    if a.action == "status":
+        st = guard.status()
+        if st is None:
+            print("Outil absent (pas sur Sunflower OS ?)"); return 1
+        print(f"Disque chiffré : {'oui' if st['encrypted'] else 'non'}")
+        print(f"Effacement après échecs : {'activé, ' + str(st['max']) + ' essais' if st['enabled'] else 'désactivé'}")
+        return 0
+    c = guard.command(a.action == "enable", a.max)
+    if a.action == "enable" and not a.yes:
+        print(f"ATTENTION : après {a.max} mots de passe de disque faux d'affilée au démarrage, les clés de\n"
+              "chiffrement seront détruites. TOUTES les données seront perdues, sans retour possible.\n"
+              "Faites des sauvegardes. Relancez avec --yes pour confirmer.")
+        return 0
+    import subprocess
+    return subprocess.call(c.argv)
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="sunflower", description="Outils système de Sunflower OS")
     ap.add_argument("--version", action="version", version=__version__)
@@ -163,6 +181,11 @@ def main(argv=None) -> int:
     s.add_argument("--check", action="store_true", help="lister seulement")
     s.add_argument("--yes", action="store_true", help="sans confirmation pacman")
     s.set_defaults(f=cmd_update)
+    s = sub.add_parser("guard", help="effacement du disque chiffré après N mots de passe faux")
+    s.add_argument("action", choices=["status", "enable", "disable"])
+    s.add_argument("--max", type=int, default=5, help="nombre d'échecs d'affilée (3 à 20)")
+    s.add_argument("--yes", action="store_true", help="confirmer l'activation")
+    s.set_defaults(f=cmd_guard)
     a = ap.parse_args(argv)
     if a.cmd == "modules" and a.action in ("install", "remove") and not a.module:
         ap.error("nom de module requis")

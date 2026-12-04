@@ -183,5 +183,18 @@ class TestUpdate(unittest.TestCase):
             self.assertTrue(update.reboot_required("6.17.0-cachyos", d))
 
 
+class TestGuard(unittest.TestCase):
+    def test_status_and_command(self):
+        from sunflower_core import guard
+        self.assertEqual(guard.parse_status("encrypted=yes\nguard=on\nmax=7\n"),
+                         {"encrypted": True, "enabled": True, "max": 7})
+        self.assertEqual(guard.parse_status("encrypted=no\nguard=off\n"),
+                         {"encrypted": False, "enabled": False, "max": 5})
+        self.assertEqual(guard.command(True, 5).argv[-2:], ["enable", "5"])
+        self.assertEqual(guard.command(False).argv[-1], "disable")
+        with self.assertRaises(ValueError):
+            guard.command(True, 1)
+
+
 if __name__ == "__main__":
     unittest.main()

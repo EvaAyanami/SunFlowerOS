@@ -1,0 +1,24 @@
+#!/bin/bash
+# SPDX-License-Identifier: GPL-3.0-or-later
+# mkinitcpio : hook « sunflower-luks-guard » (à placer avec sd-encrypt ; ajouté par
+# sunflower-luks-guard-setup via /etc/mkinitcpio.conf.d/sunflower-luks-guard.conf).
+
+build() {
+    add_binary bash
+    add_binary cryptsetup
+    add_binary systemd-ask-password
+    add_binary sed
+    add_binary tr
+    add_binary head
+    add_binary seq
+    add_binary sleep
+    add_file /etc/sunflower/luks-guard.conf
+    add_file /usr/lib/sunflower/sunflower-luks-guard
+    add_systemd_unit sunflower-luks-guard.service
+    add_symlink /usr/lib/systemd/system/sysinit.target.wants/sunflower-luks-guard.service \
+        /usr/lib/systemd/system/sunflower-luks-guard.service
+}
+
+help() {
+    echo "Sunflower OS : effacement des clés LUKS après N mots de passe faux d'affilée (option)."
+}

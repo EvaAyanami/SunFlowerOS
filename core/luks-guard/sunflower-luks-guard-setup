@@ -1,0 +1,48 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Active / désactive l'effacement du disque après N mots de passe faux d'affilée (root, via pkexec).
+# Usage : sunflower-luks-guard-setup status | enable [N] | disable
+set -euo pipefail
+CONF=/etc/sunflower/luks-guard.conf
+DROPIN=/etc/mkinitcpio.conf.d/sunflower-luks-guard.conf
+
+root_luks_uuid() {  # UUID du volume LUKS qui porte la racine, ou rien
+    local src parent
+    src=$(findmnt -no SOURCE / | sed 's/\[.*//')
+    parent=$(lsblk -no PKNAME "$src" 2>/dev/null | head -n1) || true
+    [[ -n "$parent" ]] || return 0
+    [[ "$(lsblk -dno FSTYPE "/dev/$parent")" == crypto_LUKS ]] || return 0
+    lsblk -dno UUID "/dev/$parent"
+}
+
+case "${1:-status}" in
+status)
+    uuid=$(root_luks_uuid)
+    echo "encrypted=$([[ -n "$uuid" ]] && echo yes || echo no)"
+    if [[ -f "$CONF" ]]; then . "$CONF"; echo "guard=on"; echo "max=${MAX_FAILURES:-5}"; else echo "guard=off"; fi
+    ;;
+enable)
+    ((EUID == 0)) || { echo "À lancer via pkexec." >&2; exit 1; }
+    max=${2:-5}
+    [[ "$max" =~ ^[0-9]+$ ]] && ((max >= 3 && max <= 20)) || { echo "N doit être entre 3 et 20." >&2; exit 2; }
+    uuid=$(root_luks_uuid)
+    [[ -n "$uuid" ]] || { echo "Le disque système n'est pas chiffré (LUKS) : option impossible." >&2; exit 3; }
+    [[ "$(cryptsetup luksDump "/dev/disk/by-uuid/$uuid" | sed -n 's/^Version:[[:space:]]*//p')" == 2 ]] ||
+        { echo "LUKS2 requis (le compteur est stocké dans l'en-tête)." >&2; exit 3; }
+    grep -Eq '^[[:space:]]*HOOKS=.*\bsd-encrypt\b' /etc/mkinitcpio.conf /etc/mkinitcpio.conf.d/*.conf 2>/dev/null ||
+        { echo "Initramfs systemd (sd-encrypt) requis." >&2; exit 3; }
+    install -Dm600 /dev/stdin "$CONF" <<<"MAX_FAILURES=$max"
+    install -Dm644 /dev/stdin "$DROPIN" <<<'HOOKS+=(sunflower-luks-guard)'
+    mkinitcpio -P
+    echo "Activé : effacement après $max mots de passe faux d'affilée au démarrage."
+    ;;
+disable)
+    ((EUID == 0)) || { echo "À lancer via pkexec." >&2; exit 1; }
+    rm -f "$CONF" "$DROPIN"
+    mkinitcpio -P
+    uuid=$(root_luks_uuid)
+    [[ -z "$uuid" ]] || cryptsetup config --subsystem "" "/dev/disk/by-uuid/$uuid" || true
+    echo "Désactivé."
+    ;;
+*) echo "Usage : $0 status | enable [N] | disable" >&2; exit 2 ;;
+esac

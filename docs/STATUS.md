@@ -28,6 +28,7 @@ Machine de développement : MacBook M1, sans Docker ni QEMU → **aucune ISO con
 | Debug Center | 🧪 | |
 | Toolbox | 🧪 | |
 | Mises à jour sans réinstallation | 🧪 | `sunflower update` + page du Welcome et du System Center ; script root testé en syntaxe, jamais lancé sur CachyOS |
+| Chiffrement + effacement après 5 échecs (options) | 🧪 | chiffrement : installateur CachyOS ; effacement testé en CI sur un vrai volume LUKS2, jamais au démarrage réel |
 | Learning Lab | ⬜ | |
 | Project Studio | ⬜ | |
 | Network Center | ⬜ | module de paquets prêt |

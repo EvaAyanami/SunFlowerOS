@@ -18,3 +18,16 @@
 
 ## Signaler une vulnérabilité
 Ouvrir un *security advisory* privé sur le dépôt GitHub (onglet Security) plutôt qu'une issue publique.
+
+## Chiffrement du disque et effacement après échecs (options)
+- **Chiffrement (LUKS2)** : case « Chiffrer le système » de l'installateur (mode « Effacer le disque »).
+  Désactivé par défaut. Déverrouillage au démarrage par l'initramfs systemd (`sd-encrypt`).
+- **Effacement après N mots de passe faux d'affilée** (désactivé par défaut, disque chiffré requis) :
+  `sunflower guard enable --max 5 --yes`, ou l'interrupteur de la page Confidentialité du Bienvenue.
+  - Au démarrage, `sunflower-luks-guard` (initramfs) demande le mot de passe avant `systemd-cryptsetup`.
+  - Le compteur est dans l'en-tête LUKS2 (champ `subsystem`) : il survit aux redémarrages et il est
+    incrémenté **avant** chaque essai (couper le courant ne le remet pas à zéro) ; 0 après un succès.
+  - Au N-ième échec : `cryptsetup erase` détruit toutes les clés → données **irrécupérables**, puis arrêt.
+  - Limites : protège le mot de passe **du disque**, pas celui de la session ; quelqu'un qui copie le
+    disque avant d'essayer contourne le compteur (le chiffrement, lui, reste) ; un seul volume (la racine).
+  - Désactiver : `sunflower guard disable`. Test réel sur volume LUKS2 : `core/luks-guard/test-guard.sh` (CI).

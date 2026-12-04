@@ -10,7 +10,7 @@ sys.path[:0] = [str(HERE.parent / "shared"), str(HERE)]
 
 from sunflower_ui import app  # noqa: E402
 from sunflower_ui.bridges import AppearanceBridge, HardwareBridge, ModulesBridge  # noqa: E402
-from welcome_bridge import UpdatesBridge, WelcomeBridge, should_start  # noqa: E402
+from welcome_bridge import GuardBridge, UpdatesBridge, WelcomeBridge, should_start  # noqa: E402
 
 APP_ID = "org.sunflower.welcome"
 QML = HERE / "qml" / "Main.qml"
@@ -23,7 +23,7 @@ def build(args, native, actions):
     mods.refresh()
     updates = UpdatesBridge(actions)
     updates.check()
-    return {"updates": updates, "welcome": WelcomeBridge(), "hardware": hardware, "modulesBridge": mods,
+    return {"updates": updates, "guard": GuardBridge(actions), "welcome": WelcomeBridge(), "hardware": hardware, "modulesBridge": mods,
             "appearance": AppearanceBridge(native)}
 
 

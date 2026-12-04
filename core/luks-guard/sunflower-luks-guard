@@ -1,0 +1,73 @@
+#!/bin/bash
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Sunflower OS — déverrouillage du disque chiffré avec effacement après N échecs d'affilée.
+# Lancé dans l'initramfs (systemd) AVANT systemd-cryptsetup, uniquement si l'option a été activée
+# (sunflower-luks-guard-setup enable). Le compteur est stocké dans l'en-tête LUKS2 (champ
+# « subsystem »), lisible et modifiable sans la clé : il survit aux redémarrages.
+# Il est incrémenté AVANT chaque essai (couper le courant ne remet pas le compteur à zéro)
+# et remis à 0 après un déverrouillage réussi.
+# Au N-ième échec : `cryptsetup erase` détruit toutes les clés → données irrécupérables.
+#
+# Variables (tests) : SFG_CONF, SFG_DEVICE, SFG_NAME, SFG_ASK (commande qui écrit le mot de passe),
+# SFG_POWEROFF (commande d'extinction).
+set -uo pipefail
+
+CONF=${SFG_CONF:-/etc/sunflower/luks-guard.conf}
+[[ -r "$CONF" ]] || exit 0
+# shellcheck source=/dev/null
+. "$CONF"                                   # MAX_FAILURES=5
+MAX=${MAX_FAILURES:-5}
+[[ "$MAX" =~ ^[0-9]+$ ]] && ((MAX >= 3)) || { echo "luks-guard : MAX_FAILURES invalide ($MAX)" >&2; exit 0; }
+
+cmdline_value() {  # première valeur de <clé>= dans /proc/cmdline
+    tr ' ' '\n' < /proc/cmdline | sed -n "s/^$1=//p" | head -n1
+}
+
+DEVICE=${SFG_DEVICE:-}
+NAME=${SFG_NAME:-}
+if [[ -z "$DEVICE" ]]; then
+    # shortcut: un seul volume (la racine, rd.luks.uuid / rd.luks.name) ; les autres volumes
+    # (swap…) s'ouvrent par fichier-clé depuis la racine. À étendre si plusieurs mots de passe.
+    named=$(cmdline_value rd.luks.name)         # UUID=nom
+    uuid=${named%%=*}
+    [[ -n "$uuid" ]] || uuid=$(cmdline_value rd.luks.uuid)
+    uuid=${uuid#luks-}
+    [[ -n "$uuid" ]] || exit 0
+    NAME=${named#*=}; [[ -n "$named" && "$NAME" != "$named" ]] || NAME="luks-$uuid"
+    DEVICE=/dev/disk/by-uuid/$uuid
+    for _ in $(seq 60); do [[ -b "$DEVICE" ]] && break; sleep 0.5; done
+fi
+[[ -e "$DEVICE" ]] || { echo "luks-guard : $DEVICE introuvable" >&2; exit 0; }
+[[ -e "/dev/mapper/$NAME" ]] && exit 0      # déjà ouvert
+
+ask() {
+    if [[ -n "${SFG_ASK:-}" ]]; then eval "$SFG_ASK"; return; fi
+    systemd-ask-password --timeout=0 "$1"
+}
+failures() {
+    local s; s=$(cryptsetup luksDump "$DEVICE" | sed -n 's/^Subsystem:[[:space:]]*sunflower-failures=\([0-9]\+\).*/\1/p')
+    echo "${s:-0}"
+}
+set_failures() { cryptsetup config --subsystem "sunflower-failures=$1" "$DEVICE"; }
+
+while true; do
+    n=$(failures)
+    if ((n >= MAX)); then
+        break
+    fi
+    left=$((MAX - n))
+    set_failures $((n + 1)) || { echo "luks-guard : compteur illisible, retour au déverrouillage normal" >&2; exit 0; }
+    pw=$(ask "Mot de passe du disque (essais restants avant effacement : $left)") || pw=""
+    if printf '%s' "$pw" | cryptsetup open --tries 1 --key-file=- "$DEVICE" "$NAME" 2>/dev/null; then
+        set_failures 0
+        exit 0
+    fi
+    echo "Mot de passe incorrect."
+done
+
+echo "luks-guard : $MAX échecs d'affilée — effacement des clés du disque." >&2
+cryptsetup erase -q "$DEVICE"
+set_failures 0 2>/dev/null || true
+echo "Le disque a été effacé (clés de chiffrement détruites). Arrêt." >&2
+${SFG_POWEROFF:-systemctl poweroff --force}
+exit 1

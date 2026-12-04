@@ -72,9 +72,9 @@ class Queue(unittest.TestCase):
         H.qapp()
 
     def test_step_from_core_command(self):
-        s = as_step(pkg.update_command())
+        s = as_step(pkg.service_command("start", "ollama"))
         self.assertTrue(s.privileged)
-        self.assertEqual(s.text, "pkexec pacman -Syu --noconfirm")
+        self.assertEqual(s.text, "pkexec systemctl start ollama")
         self.assertFalse(as_step((["flatpak", "list"], "x")).privileged)
 
     def test_runs_only_after_confirm_and_streams_log(self):

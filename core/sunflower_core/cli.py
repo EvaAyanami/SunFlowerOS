@@ -7,7 +7,7 @@ import json
 import sys
 from pathlib import Path
 
-from . import __version__, ai, appearance, doctor, drivers, hw, modules, pkg
+from . import __version__, ai, appearance, doctor, drivers, hw, modules, pkg, update
 
 
 def _gb(b: int | None) -> str:
@@ -115,6 +115,30 @@ def cmd_appearance(a):
     return 0
 
 
+def cmd_update(a):
+    todo = update.pending()
+    if todo is None:
+        print("Impossible de vérifier (checkupdates absent ou réseau indisponible).")
+    elif not todo:
+        print("Le système est à jour.")
+    else:
+        print(f"{len(todo)} mise(s) à jour disponible(s) :")
+        for name, old, new in todo: print(f"  {name:32} {old} → {new}")
+    if a.check:
+        return 0
+    if todo == [] and not a.yes:
+        return 0
+    import subprocess
+    for c in update.commands(gui=a.yes):
+        print(f"\n# {c.why}\n{c}")
+        code = subprocess.call(c.argv)
+        if code:
+            print(f"✘ échec (code {code})"); return code
+    if update.reboot_required():
+        print("\nRedémarrez pour utiliser le nouveau noyau.")
+    return 0
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="sunflower", description="Outils système de Sunflower OS")
     ap.add_argument("--version", action="version", version=__version__)
@@ -135,6 +159,10 @@ def main(argv=None) -> int:
     s.add_argument("--autohide", action=argparse.BooleanOptionalAction, default=None)
     s.add_argument("--reduce-motion", action=argparse.BooleanOptionalAction, default=None)
     s.set_defaults(f=cmd_appearance)
+    s = sub.add_parser("update", help="mettre à jour le système (sans réinstaller)")
+    s.add_argument("--check", action="store_true", help="lister seulement")
+    s.add_argument("--yes", action="store_true", help="sans confirmation pacman")
+    s.set_defaults(f=cmd_update)
     a = ap.parse_args(argv)
     if a.cmd == "modules" and a.action in ("install", "remove") and not a.module:
         ap.error("nom de module requis")

@@ -8,6 +8,10 @@ from PySide6.QtCore import Property, QObject, Signal, Slot
 
 from sunflower_ui import paths, sysinfo
 from sunflower_ui.i18n import tr
+from sunflower_ui.tasks import ActionQueue, run_async
+
+paths.ensure_core()
+from sunflower_core import update  # noqa: E402
 
 
 def settings_path() -> Path:
@@ -80,3 +84,48 @@ class WelcomeBridge(QObject):
     @Slot(str, result=bool)
     def openApp(self, short: str) -> bool:
         return sysinfo.launch_app(short)
+
+
+class UpdatesBridge(QObject):
+    """Page « Mises à jour » : liste (checkupdates, sans root) puis mise à jour via la file d'actions."""
+    changed = Signal()
+
+    def __init__(self, actions: ActionQueue, parent=None):
+        super().__init__(parent)
+        self._actions = actions
+        self._items: list | None = []
+        self._loading = False
+        self._reboot = update.reboot_required()
+
+    @Property(bool, notify=changed)
+    def loading(self):
+        return self._loading
+
+    @Property(bool, notify=changed)
+    def known(self):
+        return self._items is not None
+
+    @Property("QVariantList", notify=changed)
+    def items(self):
+        return [{"name": n, "old": o, "new": v} for n, o, v in (self._items or [])]
+
+    @Property(bool, notify=changed)
+    def rebootRequired(self):
+        return self._reboot
+
+    @Slot()
+    def check(self):
+        if self._loading:
+            return
+        self._loading = True
+        self.changed.emit()
+        run_async(update.pending, self._done, lambda _msg: self._done(None))
+
+    def _done(self, items):
+        self._items, self._loading = items, False
+        self._reboot = update.reboot_required()
+        self.changed.emit()
+
+    @Slot()
+    def install(self):
+        self._actions.propose(tr("updates_install_title"), update.commands(gui=True), lambda ok: self.check())

@@ -7,13 +7,14 @@
 
 pkgname=sunflower-core
 pkgver=0.1.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Sunflower OS : bibliothèque Python et CLI « sunflower » (matériel, pilotes, modules, diagnostic)"
 arch=('any')
 license=('GPL-3.0-or-later')
-depends=('python' 'pacman' 'polkit' 'pciutils' 'util-linux' 'iproute2')
+depends=('python' 'pacman' 'pacman-contrib' 'polkit' 'pciutils' 'util-linux' 'iproute2')
 makedepends=('python-build' 'python-installer' 'python-setuptools' 'python-wheel')
-optdepends=('chwd: installation des pilotes matériels (CachyOS)'
+optdepends=('snapper: instantané Btrfs avant chaque mise à jour'
+            'chwd: installation des pilotes matériels (CachyOS)'
             'flatpak: modules proposant des applications Flatpak'
             'paru: paquets AUR, uniquement sur consentement explicite'
             'vulkan-tools: diagnostic Vulkan (vulkaninfo)'
@@ -48,4 +49,6 @@ package() {
     cd "$srcdir/core"
     python -m installer --destdir="$pkgdir" dist/*.whl
     install -Dm644 -t "$pkgdir/usr/share/sunflower/modules" "$srcdir"/modules/*.toml
+    install -Dm755 bin/sunflower-system-update "$pkgdir/usr/lib/sunflower/sunflower-system-update"
+    install -Dm644 polkit/org.sunflower.update.policy "$pkgdir/usr/share/polkit-1/actions/org.sunflower.update.policy"
 }

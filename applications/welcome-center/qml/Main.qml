@@ -16,6 +16,7 @@ SfAppWindow {
         { label: Tr.welcome_nav_drivers, glyph: "▣", icon: "video-display" },
         { label: Tr.welcome_nav_modules, glyph: "▤", icon: "package-x-generic" },
         { label: Tr.welcome_nav_privacy, glyph: "⛨", icon: "security-high" },
+        { label: Tr.welcome_nav_updates, glyph: "↻", icon: "system-software-update" },
         { label: Tr.welcome_nav_done, glyph: "✓" }
     ]
 
@@ -160,7 +161,35 @@ SfAppWindow {
         NavRow {}
     }
 
-    // 5 — Terminé -------------------------------------------------------------------------------
+    // 5 — Mises à jour -----------------------------------------------------------------------
+    SfPage {
+        title: Tr.welcome_updates_title
+        subtitle: Tr.welcome_updates_sub
+        SfCard {
+            SfLabel { text: Tr.updates_how; variant: "muted"; Layout.fillWidth: true; wrapMode: Text.WordWrap }
+            SfBanner { visible: updates.rebootRequired; tone: "warning"; text: Tr.updates_reboot; Layout.fillWidth: true }
+            RowLayout {
+                Layout.fillWidth: true
+                SfLabel {
+                    Layout.fillWidth: true
+                    font.weight: Font.DemiBold
+                    text: updates.loading ? Tr.updates_checking
+                        : !updates.known ? Tr.updates_unknown
+                        : updates.items.length === 0 ? Tr.updates_none
+                        : Tr.updates_count.arg(updates.items.length)
+                }
+                SfButton { text: Tr.updates_check; variant: "ghost"; enabled: !updates.loading; onClicked: updates.check() }
+                SfButton { text: Tr.updates_install; variant: "primary"; enabled: !updates.loading && (!updates.known || updates.items.length !== 0); onClicked: updates.install() }
+            }
+            Repeater {
+                model: updates.items.slice(0, 50)
+                SfInfoRow { required property var modelData; label: modelData.name; value: modelData.old + " → " + modelData.new }
+            }
+        }
+        NavRow {}
+    }
+
+    // 6 — Terminé -------------------------------------------------------------------------------
     SfPage {
         ColumnLayout {
             Layout.fillWidth: true

@@ -93,7 +93,7 @@ seule une ISO `--live-only` (sans installateur) peut être construite.
 - [ ] `cachyos-kde-settings` (installé avec le bureau KDE de CachyOS) dépose des fichiers
       dans `/etc/skel` ; `sunflower-desktop` les neutralise au premier login (voir
       `docs/DESKTOP.md`). À observer sur une installation réelle.
-- [ ] `cachyos-hello` démarre peut-être aussi automatiquement dans la session live
+- [x] `cachyos-hello` retiré de l'ISO live (build-iso.sh) : seul le Welcome Sunflower s'ouvre
       (fichier d'autostart non lu) : risque de deux fenêtres au démarrage.
 - [ ] Le diaporama QML utilise un composant en ligne (`component SfSlide: Slide`) : requiert
       Qt ≥ 5.15 (Calamares de CachyOS : Qt 6 attendu, non vérifié).

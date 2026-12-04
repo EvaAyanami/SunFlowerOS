@@ -207,6 +207,9 @@ apply_overlay() {
     } > "$WORKDIR/packages.add"
     cat "$WORKDIR/packages.add" >> "$PROFILE/packages_desktop.x86_64"
     msg2 "$(grep -cv '^#\|^$' "$WORKDIR/packages.add" || true) paquet(s) ajouté(s)"
+    # Le Welcome Sunflower remplace CachyOS Hello (sinon les deux s'ouvrent au démarrage du live).
+    sed -i -E '/^[[:space:]]*cachyos-hello[[:space:]]*$/d' "$PROFILE/packages_desktop.x86_64"
+    ! grep -Eq '^[[:space:]]*cachyos-hello[[:space:]]*$' "$PROFILE/packages_desktop.x86_64" || die "cachyos-hello toujours présent"
 
     # --- dépôt [sunflower], toujours APRÈS les dépôts CachyOS / Arch (fin de fichier)
     msg2 "pacman.conf de construction : [sunflower] → file://$LOCAL_REPO"

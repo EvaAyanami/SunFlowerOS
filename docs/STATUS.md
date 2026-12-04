@@ -27,6 +27,7 @@ Machine de développement : MacBook M1, sans Docker ni QEMU → **aucune ISO con
 | AI Center | 🧪 | client Ollama testé contre un faux serveur |
 | Debug Center | 🧪 | |
 | Toolbox | 🧪 | |
+| Mises à jour sans réinstallation | 🧪 | `sunflower update` + page du Welcome et du System Center ; script root testé en syntaxe, jamais lancé sur CachyOS |
 | Learning Lab | ⬜ | |
 | Project Studio | ⬜ | |
 | Network Center | ⬜ | module de paquets prêt |
@@ -45,7 +46,7 @@ Machine de développement : MacBook M1, sans Docker ni QEMU → **aucune ISO con
 | Scripts de build | ✅ | build-iso.sh a produit l'ISO en CI |
 | Paquets (PKGBUILD) | ✅ | makepkg réussi sur Arch Linux en CI (GitHub Actions) |
 | Dépôt pacman `[sunflower]` publié | ✅ | release « repo » du dépôt GitHub, mise à jour à chaque push (paquets non signés) |
-| Tests automatisés | ✅ | 25 (core, aussi lancés sur Arch en CI) + 64 (applications) |
+| Tests automatisés | ✅ | 27 (core, aussi lancés sur Arch en CI) + 64 (applications) |
 | Documentation | ✅ | |
 | Roadmap | ✅ | |
 | Rapport de compatibilité | 🧪 | écrit, aucun résultat matériel |
@@ -53,6 +54,6 @@ Machine de développement : MacBook M1, sans Docker ni QEMU → **aucune ISO con
 
 ## Non vérifié (aucun résultat n'est revendiqué)
 Boot BIOS/UEFI, Live, installation, Wayland/XWayland, pilotes sur matériel réel, audio, Wi-Fi,
-Bluetooth, performances, mises à jour. Prochaine étape : un hôte CachyOS x86_64 (`docs/BUILD_ISO.md`).
+Bluetooth, performances, exécution réelle des mises à jour. Prochaine étape : un hôte CachyOS x86_64 (`docs/BUILD_ISO.md`).
 
 Captures (macOS, hors écran) : [docs/screenshots/](screenshots/).

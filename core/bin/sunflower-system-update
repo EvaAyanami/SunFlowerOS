@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Mise à jour complète de Sunflower OS, sans réinstallation (lancé en root via pkexec).
+#   1. clés de signature d'abord (méthode recommandée par Arch quand elles ont vieilli) ;
+#   2. instantané Btrfs « avant mise à jour » si snapper est configuré (retour arrière) ;
+#   3. mise à jour complète (jamais partielle) : CachyOS, Arch et dépôt [sunflower] ;
+#   4. liste des .pacnew à fusionner et indication de redémarrage.
+# Usage : sunflower-system-update [--noconfirm]   (--noconfirm : depuis l'interface graphique)
+set -euo pipefail
+((EUID == 0)) || { echo "À lancer via pkexec (droits administrateur)." >&2; exit 1; }
+confirm=()
+[[ "${1:-}" == --noconfirm ]] && confirm=(--noconfirm)
+
+echo "==> Vérification : aucune autre installation en cours"
+[[ ! -e /var/lib/pacman/db.lck ]] || { echo "pacman est déjà utilisé (/var/lib/pacman/db.lck)." >&2; exit 1; }
+
+echo "==> Clés de signature"
+keyrings=(archlinux-keyring)
+pacman -Qq cachyos-keyring &>/dev/null && keyrings+=(cachyos-keyring)
+pacman -Sy --needed "${confirm[@]}" "${keyrings[@]}"
+
+if command -v snapper &>/dev/null && snapper list-configs 2>/dev/null | grep -q '^root '; then
+    echo "==> Instantané Btrfs avant mise à jour"
+    snapper -c root create -c number -d "Avant mise à jour Sunflower"
+else
+    echo "==> Pas d'instantané (snapper non configuré) : la mise à jour ne pourra pas être annulée d'un clic"
+fi
+
+echo "==> Mise à jour des paquets"
+pacman -Su "${confirm[@]}"
+
+pacnew=$(find /etc -name '*.pacnew' 2>/dev/null || true)
+if [[ -n "$pacnew" ]]; then
+    echo "==> Fichiers de configuration à fusionner (pacdiff) :"
+    echo "$pacnew"
+fi
+if [[ ! -d "/usr/lib/modules/$(uname -r)" ]]; then
+    echo "==> REDÉMARRAGE NÉCESSAIRE : le noyau a été mis à jour"
+fi
+echo "==> Mise à jour terminée"

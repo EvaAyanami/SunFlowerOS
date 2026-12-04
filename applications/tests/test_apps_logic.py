@@ -77,7 +77,7 @@ class System(unittest.TestCase):
         q = ActionQueue()
         system_bridge.SystemBridge(q).update()
         self.assertEqual(q.state, "pending")
-        self.assertEqual(q.commands[0]["text"], "pkexec pacman -Syu --noconfirm")
+        self.assertEqual(q.commands[0]["text"], "pkexec /usr/lib/sunflower/sunflower-system-update --noconfirm")
 
 
 class Software(unittest.TestCase):

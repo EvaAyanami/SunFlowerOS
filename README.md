@@ -11,7 +11,7 @@ recherche globale (KRunner), et une suite d'applications Sunflower qui configure
 <!-- progress:start -->
 **Avancement : 49 %** `█████████░░░░░░░░░░░`
 
-✅ 11 livrables testés · 🧪 16 écrits mais non testés sur Linux · ⬜ 12 à faire — détail dans [docs/STATUS.md](docs/STATUS.md)
+✅ 11 livrables testés · 🧪 17 écrits mais non testés sur Linux · ⬜ 12 à faire — détail dans [docs/STATUS.md](docs/STATUS.md)
 <!-- progress:end -->
 
 ![Logo](assets/branding/png/logo-horizontal-light-1024.png)

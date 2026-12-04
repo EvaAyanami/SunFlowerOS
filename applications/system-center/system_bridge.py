@@ -14,7 +14,7 @@ from sunflower_ui.tasks import ActionQueue, run_async
 
 paths.ensure_core()
 import sunflower_core  # noqa: E402
-from sunflower_core import kcm, pkg  # noqa: E402
+from sunflower_core import kcm, pkg, update  # noqa: E402
 
 # Ordre d'affichage + glyphes de repli ; libellés dans strings_fr (kcm_<id>, kcm_<id>_desc).
 KCM_ORDER = [("wifi", "◠", "network-wireless"), ("bluetooth", "ᛒ", "preferences-system-bluetooth"),
@@ -154,7 +154,7 @@ class SystemBridge(QObject):
 
     @Property(str, constant=True)
     def updateCommand(self):
-        return str(pkg.update_command())
+        return "\n".join(str(c) for c in update.commands(gui=True))
 
     @Slot()
     def checkUpdates(self):
@@ -174,7 +174,7 @@ class SystemBridge(QObject):
 
     @Slot()
     def update(self):
-        self._actions.propose(tr("updates_title"), [pkg.update_command()], lambda ok: self.checkUpdates())
+        self._actions.propose(tr("updates_title"), update.commands(gui=True), lambda ok: self.checkUpdates())
 
     @Slot()
     def refreshInfo(self):

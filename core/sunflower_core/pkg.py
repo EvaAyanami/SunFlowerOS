@@ -203,12 +203,6 @@ def package_remove_command(name: str, kind: str = "pacman") -> Command:
                    f"Supprimer {name} et ses dépendances devenues inutiles", True)
 
 
-def update_command() -> Command:
-    """Mise à jour complète du système (jamais de mise à jour partielle sur Arch/CachyOS).
-    --noconfirm : la confirmation a lieu dans l'interface, avant pkexec (pas de terminal)."""
-    return Command(["pkexec", "pacman", "-Syu", "--noconfirm"], "Mettre à jour tout le système", True)
-
-
 def service_command(action: str, service: str) -> Command:
     """`pkexec systemctl <start|stop|restart|enable --now|disable --now> <service>`."""
     actions = {"start": ["start"], "stop": ["stop"], "restart": ["restart"],

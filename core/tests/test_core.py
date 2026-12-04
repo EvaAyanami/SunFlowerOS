@@ -167,5 +167,21 @@ class TestAppearance(unittest.TestCase):
                 appearance.commands(**kw)
 
 
+class TestUpdate(unittest.TestCase):
+    def test_commands(self):
+        from sunflower_core import update
+        sys_cmd = update.commands(gui=True)[0]
+        self.assertEqual(sys_cmd.argv, ["pkexec", update.HELPER, "--noconfirm"])
+        self.assertNotIn("--noconfirm", update.commands(gui=False)[0].argv)
+
+    def test_reboot_required(self):
+        import tempfile, os
+        from sunflower_core import update
+        with tempfile.TemporaryDirectory() as d:
+            os.mkdir(os.path.join(d, "6.18.1-cachyos"))
+            self.assertFalse(update.reboot_required("6.18.1-cachyos", d))
+            self.assertTrue(update.reboot_required("6.17.0-cachyos", d))
+
+
 if __name__ == "__main__":
     unittest.main()

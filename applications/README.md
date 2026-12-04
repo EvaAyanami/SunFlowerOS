@@ -74,7 +74,7 @@ applications/
   Le QML les lit via le singleton `Tr` (`Tr.welcome_title`), le Python via `i18n.tr()`.
   Traduire = ajouter `strings_<langue>.py`. Un test vérifie que chaque clé utilisée existe.
 * **Actions système** : un pont appelle `sunflower_core` pour *construire* les commandes
-  (`pkg.install_commands`, `pkg.update_command`, `drivers.plan().command`…), puis
+  (`pkg.install_commands`, `update.commands`, `drivers.plan().command`…), puis
   `ActionQueue.propose()` ; `SfCommandPreview` affiche la commande exacte, signale les lignes
   `pkexec` et les programmes absents (bouton désactivé), et n'exécute (QProcess, journal en
   direct, arrêt à la première erreur) qu'après confirmation. Aucune commande n'est lancée en
@@ -145,7 +145,7 @@ vitesse, durée), QR code **seulement si** le module `qrcode` est importable (si
 
 * `pkg.py` : `SearchResult`, `parse_pacman_ss`, `parse_flatpak_search` (+
   `FLATPAK_SEARCH_COLUMNS`), `parse_checkupdates`, `package_install_command`,
-  `package_remove_command`, `update_command`, `service_command`.
+  `package_remove_command`, `service_command` ; `update.commands` (mises à jour).
 * `hw.py` : `detect_vram_bytes()` (sysfs amdgpu `mem_info_vram_total`, puis `nvidia-smi`).
 * `doctor.py` : `collect(on_progress=None)` — paramètre optionnel, appel sans argument inchangé.
 * `kcm.py` (nouveau) : table des KCM Plasma 6, `is_installed`, `open_command`.

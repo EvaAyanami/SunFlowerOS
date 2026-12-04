@@ -41,7 +41,6 @@ class PkgParsers(unittest.TestCase):
             pkg.package_install_command("a;rm -rf")
 
     def test_update_and_service(self):
-        self.assertEqual(pkg.update_command().argv, ["pkexec", "pacman", "-Syu", "--noconfirm"])
         self.assertEqual(pkg.service_command("start", "ollama").argv, ["pkexec", "systemctl", "start", "ollama"])
         with self.assertRaises(ValueError):
             pkg.service_command("mask", "ollama")

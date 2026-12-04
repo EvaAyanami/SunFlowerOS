@@ -11,7 +11,7 @@
 
 pkgname=sunflower-welcome
 pkgver=0.1.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Sunflower OS : Welcome Center et centres Sunflower (Qt 6 / QML, PySide6)"
 arch=('any')
 license=('GPL-3.0-or-later')

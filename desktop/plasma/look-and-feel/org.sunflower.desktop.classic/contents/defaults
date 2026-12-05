@@ -1,3 +1,7 @@
+# Valeurs écrites dans ~/.config/kdedefaults/ par KLookAndFeelManager
+# (plasma-workspace, libklookandfeel/klookandfeelmanager.cpp) à l'application du thème
+# et au démarrage de session ; l'utilisateur garde la main via Configuration du système.
+
 [kdeglobals][KDE]
 widgetStyle=Breeze
 
@@ -7,8 +11,9 @@ ColorScheme=SunflowerDark
 [kdeglobals][Icons]
 Theme=breeze
 
+# Style Plasma Sunflower : panneaux, Dock, menus et infobulles translucides et arrondis.
 [plasmarc][Theme]
-name=default
+name=Sunflower
 
 [Wallpaper]
 Image=Sunflower
@@ -16,9 +21,15 @@ Image=Sunflower
 [kcminputrc][Mouse]
 cursorTheme=breeze_cursors
 
+# Décoration Aurorae « Sunflower » (moteur SVG v2 ; KWin migre aussi l'ancien
+# identifiant org.kde.kwin.aurorae, kwin/src/decorations/decorationbridge.cpp).
+# Variante claire : theme=__aurorae__svg__Sunflower.
 [kwinrc][org.kde.kdecoration2]
-library=org.kde.breeze
-theme=Breeze
+library=org.kde.kwin.aurorae.v2
+theme=__aurorae__svg__Sunflower-Dark
+NoPlugin=false
+BorderSize=None
 
+# Écran de démarrage de session : logo seul (contents/splash/Splash.qml du thème principal).
 [ksplashrc][KSplash]
-Theme=org.kde.breeze.desktop
+Theme=org.sunflower.desktop

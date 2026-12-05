@@ -18,9 +18,20 @@ wobblywindowsEnabled=false
 # Réactiver : Configuration du système → Souris et pavé tactile → Bords de l'écran.
 BorderActivate=9
 
-# Boutons de fenêtre : on garde l'ordre KDE par défaut (à droite), familier aux
-# utilisateurs venant de Windows. Pour les placer à gauche façon macOS :
-#   sunflower-window-buttons left     (retour : sunflower-window-buttons right)
-# Coins arrondis des fenêtres : KWin ne les arrondit pas nativement (la décoration
-# Breeze arrondit seulement le haut). Il faudrait un effet tiers (ex. KDE-Rounded-Corners),
-# non inclus : il casse souvent entre deux versions de KWin.
+# Décoration des fenêtres : thème Aurorae « Sunflower » (desktop/plasma/aurorae), barre de
+# titre fine de la couleur de la fenêtre, titre centré, trois pastilles à gauche, coins
+# hauts arrondis et ombre douce. Le Global Theme écrit les mêmes valeurs dans
+# ~/.config/kdedefaults ; celles-ci servent de repli (thème global changé, session neuve).
+# Clés : kwin/src/decorations/settings.cpp ; .v2 = moteur SVG d'Aurorae (Plasma 6.8).
+#   BorderSize=None : pas de bordure visible ; Aurorae garde des zones de redimensionnement
+#   invisibles sur les côtés et en bas (aurorae/src/v2/decoration.cpp, updateResizeOnlyBorders).
+#   Boutons : X=fermer, I=réduire, A=agrandir, _=espace. Retour à droite :
+#   sunflower-window-buttons right   (retour à gauche : sunflower-window-buttons left)
+# Coins bas : Aurorae ne les arrondit pas ; il faudrait un effet tiers, non inclus (il casse
+# souvent entre deux versions de KWin).
+[org.kde.kdecoration2]
+library=org.kde.kwin.aurorae.v2
+theme=__aurorae__svg__Sunflower-Dark
+BorderSize=None
+ButtonsOnLeft=XIA
+ButtonsOnRight=_

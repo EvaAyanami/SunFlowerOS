@@ -50,3 +50,14 @@ Chaque décision : options comparées, choix, raison. Licences vérifiées le 20
 - Typographie : **Inter** (OFL-1.1) pour l'UI, **JetBrains Mono** (OFL-1.1) pour le code.
   Le logo est dessiné en formes SVG (pas de police embarquée). Aucun asset Apple, Zorin ou
   CachyOS n'est copié.
+
+## D9 — Apparence : thèmes maison sur les moteurs KDE, icônes Breeze conservées
+- Décoration **Aurorae** (SVG, moteur de KWin) et **style Plasma** dessinés pour Sunflower,
+  générés depuis `tokens.json` (`desktop/tools/gen_themes.py`) : aucune copie de WhiteSur,
+  de macOS ni d'asset Apple. Pas de décoration compilée (Klassy, etc.) : elle casse à chaque
+  version de KWin.
+- Icônes : **Breeze** conservées. Complètes, maintenues par KDE, déjà installées, et leurs
+  dossiers prennent la couleur d'accent (or Sunflower). Papirus (GPL-3.0) a une identité
+  propre très reconnaissable et ajoute plusieurs centaines de Mo ; un thème d'icônes maison
+  complet est hors de portée.
+- Démarrage : Plymouth `two-step` (module fourni par plymouth) plutôt qu'un script Plymouth.

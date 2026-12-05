@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- FICHIER GÉNÉRÉ par desktop/tools/gen_themes.py depuis tokens.json — ne pas modifier. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="20" height="22" viewBox="0 0 20 22"><defs></defs>
+<rect x="3" y="9" width="14" height="11" rx="3" fill="#F5B700"/><path d="M6,9 V6.5 a4,4 0 0 1 8,0 V9" fill="none" stroke="#F5B700" stroke-width="2"/>
+</svg>

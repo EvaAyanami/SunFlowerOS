@@ -25,6 +25,8 @@ ttf-jetbrains-mono
 sunflower-branding
 sunflower-desktop
 sunflower-core
+plymouth
+sunflower-boot
 
 # --- sunflower-apps : Applications Sunflower
 sunflower-welcome

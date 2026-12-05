@@ -1,0 +1,6 @@
+# Disposition des boutons de barre de titre (lue uniquement depuis layouts/defaults,
+# KLookAndFeelManager::save → setTitlebarLayout). Lettres : I=réduire, A=agrandir,
+# X=fermer, _=espace. Disposition « Windows » : boutons à droite.
+[kwinrc][org.kde.kdecoration2]
+ButtonsOnLeft=_
+ButtonsOnRight=IAX

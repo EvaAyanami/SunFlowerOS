@@ -1,0 +1,5 @@
+# Sunflower OS — écran de démarrage de session (repli si le Global Theme ne l'écrit pas).
+# Clés : plasma-workspace/ksplash (SplashApp) et libklookandfeel (setSplashScreen).
+[KSplash]
+Engine=KSplashQML
+Theme=org.sunflower.desktop

@@ -1,0 +1,6 @@
+# Disposition des boutons de barre de titre (lue uniquement depuis layouts/defaults,
+# KLookAndFeelManager::save → setTitlebarLayout). Lettres : X=fermer, I=réduire,
+# A=agrandir, _=espace. Façon macOS : trois pastilles à gauche, rien à droite.
+[kwinrc][org.kde.kdecoration2]
+ButtonsOnLeft=XIA
+ButtonsOnRight=_

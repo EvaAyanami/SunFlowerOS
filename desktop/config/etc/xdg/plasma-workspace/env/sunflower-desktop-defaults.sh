@@ -15,7 +15,9 @@
 #    (kdeglobals, kwinrc, kcminputrc, plasma-org.kde.plasma.desktop-appletsrc,
 #    plasmashellrc, kdedefaults/*) qui masqueraient le Global Theme Sunflower et
 #    /etc/xdg. On supprime UNIQUEMENT les copies restées identiques à /etc/skel
-#    (jamais modifiées par l'utilisateur) ; Plasma applique alors nos défauts.
+#    (jamais modifiées par l'utilisateur), plus la disposition de panneaux CachyOS ;
+#    Plasma applique alors nos défauts. Filet de sécurité si, malgré tout, la session
+#    démarre sans aucun panneau : /usr/lib/sunflower/sunflower-ensure-panels (autostart).
 #
 # Drapeau : ~/.local/state/sunflower/desktop-defaults-v1 (supprimez-le pour rejouer).
 
@@ -34,6 +36,18 @@ _sunflower_desktop_defaults() {
             rm -f "$_sf_cfg/$_sf_f"
         fi
     done
+    # Disposition CachyOS reconnaissable (lanceur org.cachyos.hello) mais pas identique à
+    # /etc/skel (paquet mis à jour depuis la copie, copie retouchée par un outil…) : au
+    # premier démarrage seulement, on la retire aussi, avec plasmashellrc (épaisseurs de ses
+    # panneaux « Panel N », qui s'appliqueraient sinon aux nouveaux panneaux de même numéro).
+    # Sans fichier de disposition, plasmashell exécute celle du Global Theme Sunflower
+    # (ShellCorona::load → loadDefaultLayout, si aucun conteneur n'est chargé).
+    _sf_lay="$_sf_cfg/plasma-org.kde.plasma.desktop-appletsrc"
+    if [ -f "$_sf_lay" ] && grep -q 'org\.cachyos\.hello' "$_sf_lay" 2>/dev/null; then
+        rm -f "$_sf_lay" "$_sf_cfg/plasmashellrc"
+    elif [ ! -f "$_sf_lay" ]; then
+        rm -f "$_sf_cfg/plasmashellrc"
+    fi
     # Sans fichier kdedefaults/package, startplasma réapplique le Global Theme par défaut.
     if [ ! -f "$_sf_cfg/kdedefaults/package" ]; then
         rm -f "$_sf_cfg/kdedefaults/kdeglobals" "$_sf_cfg/kdedefaults/kwinrc" 2>/dev/null
@@ -61,4 +75,4 @@ _sunflower_desktop_defaults() {
 
 _sunflower_desktop_defaults || true
 unset -f _sunflower_desktop_defaults
-unset _sf_state _sf_flag _sf_cfg _sf_f
+unset _sf_state _sf_flag _sf_cfg _sf_f _sf_lay

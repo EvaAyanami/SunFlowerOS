@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Place les boutons de fenêtre (fermer / réduire / agrandir) à gauche (façon macOS)
-# ou à droite (défaut KDE, façon Windows), pour l'utilisateur courant.
+# Place les boutons de fenêtre (fermer / réduire / agrandir) à gauche (défaut Sunflower,
+# façon macOS) ou à droite (façon Windows), pour l'utilisateur courant.
 #
 # Clés : kwinrc [org.kde.kdecoration2] ButtonsOnLeft / ButtonsOnRight
 # (kwin/src/decorations/settings.cpp). Lettres : M=menu, S=sur tous les bureaux,
@@ -24,19 +24,19 @@ grp=(--file kwinrc --group org.kde.kdecoration2)
 
 case "${1:-}" in
     left)
-        # Ordre macOS : fermer, réduire, agrandir à gauche ; menu de fenêtre à droite.
+        # Façon macOS (défaut Sunflower) : fermer, réduire, agrandir à gauche ; « _ » = espace.
         kwriteconfig6 "${grp[@]}" --key ButtonsOnLeft "XIA"
-        kwriteconfig6 "${grp[@]}" --key ButtonsOnRight "M"
+        kwriteconfig6 "${grp[@]}" --key ButtonsOnRight "_"
         ;;
     right)
-        # Retour aux valeurs par défaut de KWin.
-        kwriteconfig6 "${grp[@]}" --key ButtonsOnLeft --delete
-        kwriteconfig6 "${grp[@]}" --key ButtonsOnRight --delete
+        # Façon Windows : réduire, agrandir, fermer à droite ; rien à gauche.
+        kwriteconfig6 "${grp[@]}" --key ButtonsOnLeft "_"
+        kwriteconfig6 "${grp[@]}" --key ButtonsOnRight "IAX"
         ;;
     status)
         left=$(kreadconfig6 "${grp[@]}" --key ButtonsOnLeft)
         right=$(kreadconfig6 "${grp[@]}" --key ButtonsOnRight)
-        echo "gauche : ${left:-(défaut KDE)}  droite : ${right:-(défaut KDE)}"
+        echo "gauche : ${left:-(défaut)}  droite : ${right:-(défaut)}"
         exit 0
         ;;
     *) usage ;;

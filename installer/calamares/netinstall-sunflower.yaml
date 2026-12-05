@@ -31,6 +31,8 @@
     - "sunflower-branding"
     - "sunflower-desktop"
     - "sunflower-core"
+    - "plymouth"
+    - "sunflower-boot"
 - name: "Applications Sunflower"
   description: "Welcome Center, System Center, Software Center, Debug Center, Toolbox. Profils : Standard, Développeur, IA, Cybersécurité, Gaming."
   selected: true

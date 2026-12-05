@@ -24,6 +24,28 @@ function existingLaunchers(candidates) {
     return out;
 }
 
+// Ajoute un widget ; renvoie null (au lieu d'une erreur qui interromprait tout le script et
+// laisserait le bureau sans barre) si le plasmoïde n'est pas installé.
+function add(panel, plugin) {
+    var w = panel.addWidget(plugin);
+    if (!w || typeof w.writeConfig !== "function") {
+        print("Sunflower : widget absent, ignoré : " + plugin);
+        return null;
+    }
+    return w;
+}
+
+// Écrit des clés dans un groupe de configuration d'un widget (ignoré si le widget manque).
+function configure(widget, group, values) {
+    if (!widget) {
+        return;
+    }
+    widget.currentConfigGroup = [group];
+    for (var key in values) {
+        widget.writeConfig(key, values[key]);
+    }
+}
+
 var SUNFLOWER_ICON = "start-here-sunflower";
 var hasSunflowerIcon =
     fileExists("/usr/share/icons/hicolor/scalable/apps/" + SUNFLOWER_ICON + ".svg") ||
@@ -70,33 +92,26 @@ var MENU_FAVORITES = existingLaunchers([
     "applications:org.sunflower.toolbox.desktop"
 ]).map(function (l) { return l.replace(/^applications:/, ""); });
 
-var kickoff = panel.addWidget("org.kde.plasma.kickoff");
-kickoff.currentConfigGroup = ["General"];
-kickoff.writeConfig("favorites", MENU_FAVORITES);
-kickoff.writeConfig("favoritesPortedToKAstats", false);
+var kickoff = add(panel, "org.kde.plasma.kickoff");
+configure(kickoff, "General", { favorites: MENU_FAVORITES, favoritesPortedToKAstats: false });
 if (hasSunflowerIcon) {
-    kickoff.currentConfigGroup = ["General"];
-    kickoff.writeConfig("icon", SUNFLOWER_ICON);
+    configure(kickoff, "General", { icon: SUNFLOWER_ICON });
 }
 
-var tasks = panel.addWidget("org.kde.plasma.icontasks");
-tasks.currentConfigGroup = ["General"];
-tasks.writeConfig("launchers", LAUNCHERS);
+configure(add(panel, "org.kde.plasma.icontasks"), "General", { launchers: LAUNCHERS });
 
-panel.addWidget("org.kde.plasma.marginsseparator");
+add(panel, "org.kde.plasma.marginsseparator");
 
 var imeLangs = ["as", "bn", "bo", "brx", "doi", "gu", "hi", "ja", "kn", "ko", "kok", "ks", "lep",
                 "mai", "ml", "mni", "mr", "ne", "or", "pa", "sa", "sat", "sd", "si", "ta", "te",
                 "th", "ur", "vi", "zh_CN", "zh_TW"];
 if (imeLangs.indexOf(languageId) !== -1) {
-    panel.addWidget("org.kde.plasma.kimpanel");
+    add(panel, "org.kde.plasma.kimpanel");
 }
 
-panel.addWidget("org.kde.plasma.systemtray");
+add(panel, "org.kde.plasma.systemtray");
 
-var clock = panel.addWidget("org.kde.plasma.digitalclock");
-clock.currentConfigGroup = ["Appearance"];
-clock.writeConfig("showDate", true);
-clock.writeConfig("dateFormat", "shortDate");
+configure(add(panel, "org.kde.plasma.digitalclock"), "Appearance",
+          { showDate: true, dateFormat: "shortDate" });
 
-panel.addWidget("org.kde.plasma.showdesktop");
+add(panel, "org.kde.plasma.showdesktop");

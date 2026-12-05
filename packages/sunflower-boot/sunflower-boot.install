@@ -1,0 +1,17 @@
+# Thème par défaut à la première installation seulement : une mise à jour ne revient pas
+# sur un choix fait depuis (plymouth-set-default-theme <autre>).
+# Pas de -R (reconstruction immédiate de l'initramfs) : à la construction de l'ISO,
+# mkarchiso refait l'initramfs ensuite ; sur un système installé par Calamares, le module
+# initcpio passe après plymouthcfg. Ailleurs, on indique la commande à lancer.
+
+post_install() {
+    plymouth-set-default-theme sunflower 2>/dev/null || true
+    echo "  -> Thème Plymouth « sunflower » actif au prochain initramfs (sudo mkinitcpio -P)."
+    echo "     Le hook « plymouth » et les options noyau « quiet splash » sont nécessaires."
+}
+
+post_remove() {
+    if [ "$(plymouth-set-default-theme 2>/dev/null)" = sunflower ]; then
+        plymouth-set-default-theme -r 2>/dev/null || true
+    fi
+}

@@ -1,0 +1,38 @@
+# Maintainer: Sunflower OS
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
+#   cd packages/sunflower-boot && makepkg -sf
+# Démarrage silencieux : thème Plymouth « sunflower » (symbole centré sur fond minuit,
+# graines qui tournent ; saisie de la phrase de passe LUKS comprise).
+# Sources : desktop/boot/plymouth/sunflower (généré par desktop/tools/gen_themes.py,
+# PNG rendus par desktop/tools/render_previews.py).
+#
+# Le thème n'est visible que si le noyau reçoit « quiet splash » et si l'initramfs
+# contient le hook plymouth :
+#   - ISO live : scripts/build-iso.sh (apply_overlay) ;
+#   - système installé : Calamares (CachyOS) ajoute « splash » et le hook plymouth dès que
+#     plymouth est installé dans la cible, puis applique plymouthcfg.conf (plymouth_theme).
+
+pkgname=sunflower-boot
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Sunflower OS : écran de démarrage Plymouth"
+arch=('any')
+license=('GPL-3.0-or-later' 'CC-BY-SA-4.0')
+depends=('plymouth')
+checkdepends=('python')
+install=sunflower-boot.install
+
+_reporoot() { realpath "$startdir/../.."; }
+
+check() {
+    local root; root="$(_reporoot)"
+    python "$root/desktop/tools/gen_themes.py" --check
+}
+
+package() {
+    local src; src="$(_reporoot)/desktop/boot/plymouth/sunflower"
+    local dst="$pkgdir/usr/share/plymouth/themes/sunflower"
+    install -Dm644 "$src/sunflower.plymouth" "$dst/sunflower.plymouth"
+    install -Dm644 -t "$dst" "$src"/*.png
+}

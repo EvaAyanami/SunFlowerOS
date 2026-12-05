@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Sunflower OS — filet de sécurité de la première session : si plasmashell a démarré
+# sans AUCUN panneau (disposition d'un autre profil restée dans ~/.config, script de
+# disposition interrompu…), applique la disposition du Global Theme Sunflower actif.
+#
+# Lancé par /etc/xdg/autostart/org.sunflower.ensure-panels.desktop. Ne fait rien si un
+# panneau existe déjà, et s'arrête définitivement après le premier contrôle réussi
+# (drapeau ~/.local/state/sunflower/panels-v1) : un utilisateur qui retire ensuite tous
+# ses panneaux n'est pas contredit.
+#
+# API : D-Bus org.kde.PlasmaShell.evaluateScript (plasma-workspace, ShellCorona) ; même
+# moteur de scripts que la disposition par défaut (desktops(), panels()).
+set -u
+
+flag="${XDG_STATE_HOME:-$HOME/.local/state}/sunflower/panels-v1"
+[[ -e $flag ]] && exit 0
+
+lnf=$(kreadconfig6 --file kdeglobals --group KDE --key LookAndFeelPackage 2>/dev/null)
+lnf=${lnf:-org.sunflower.desktop}
+[[ $lnf == org.sunflower.desktop* ]] || exit 0     # autre thème choisi : on n'y touche pas
+layout="/usr/share/plasma/look-and-feel/$lnf/contents/layouts/org.kde.plasma.desktop-layout.js"
+[[ -r $layout ]] || exit 0
+
+shell_eval() {
+    busctl --user call org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell evaluateScript s "$1"
+}
+
+# Attend que plasmashell ait fini de charger : les bureaux (un par écran) existent une fois
+# ShellCorona::load() terminé — disposition par défaut comprise, exécutée dans le même appel.
+state=""
+for _ in $(seq 90); do
+    state=$(shell_eval 'print("d=" + desktops().length + " p=" + panels().length)' 2>/dev/null) &&
+        [[ $state =~ d=[1-9] ]] && break
+    state=""
+    sleep 1
+done
+[[ -n $state ]] || exit 0    # plasmashell absent (autre session) : on réessaiera à la prochaine
+
+if [[ $state == *" p=0"* ]]; then
+    shell_eval "$(<"$layout")" >/dev/null || exit 1
+fi
+mkdir -p "${flag%/*}" && : > "$flag"

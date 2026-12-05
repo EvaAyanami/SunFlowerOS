@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Sunflower : barre supérieure et Dock
+Comment=Rétablit la disposition Sunflower si la session démarre sans panneau
+Exec=/usr/lib/sunflower/sunflower-ensure-panels
+OnlyShowIn=KDE;
+NoDisplay=true
+X-KDE-StartupNotify=false

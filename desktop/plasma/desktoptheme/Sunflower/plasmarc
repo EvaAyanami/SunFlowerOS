@@ -1,0 +1,12 @@
+# FICHIER GÉNÉRÉ par desktop/tools/gen_themes.py — ne pas modifier.
+# Clés lues par libplasma src/plasma/private/theme_p.cpp.
+
+[Wallpaper]
+# Fond par défaut si ni l'utilisateur ni le Global Theme n'en fixent un.
+defaultWallpaperTheme=Sunflower
+defaultFileSuffix=.png
+defaultWidth=3840
+defaultHeight=2160
+
+[AdaptiveTransparency]
+enabled=true

@@ -31,6 +31,28 @@ function existingLaunchers(candidates) {
     return out;
 }
 
+// Ajoute un widget ; renvoie null (au lieu d'une erreur qui interromprait tout le script et
+// laisserait le bureau sans barre) si le plasmoïde n'est pas installé.
+function add(panel, plugin) {
+    var w = panel.addWidget(plugin);
+    if (!w || typeof w.writeConfig !== "function") {
+        print("Sunflower : widget absent, ignoré : " + plugin);
+        return null;
+    }
+    return w;
+}
+
+// Écrit des clés dans un groupe de configuration d'un widget (ignoré si le widget manque).
+function configure(widget, group, values) {
+    if (!widget) {
+        return;
+    }
+    widget.currentConfigGroup = [group];
+    for (var key in values) {
+        widget.writeConfig(key, values[key]);
+    }
+}
+
 var SUNFLOWER_ICON = "start-here-sunflower";
 // Icône fournie par sunflower-branding ; à défaut, on garde l'icône par défaut du lanceur.
 var hasSunflowerIcon =
@@ -50,9 +72,10 @@ var DOCK_LAUNCHERS = existingLaunchers([
 // ---------------------------------------------------------------- barre supérieure
 var topBar = new Panel;
 topBar.location = "top";
-topBar.height = 2 * Math.ceil(gridUnit * 1.6 / 2);   // hauteur paire
+topBar.height = 2 * Math.ceil(gridUnit * 1.5 / 2);   // fine, hauteur paire (≈ 26 px)
 topBar.floating = false;
 topBar.hiding = "none";
+topBar.opacity = "translucent";   // toujours translucide (flou derrière), même fenêtre agrandie
 
 // Favoris du menu (Plasma les migre vers KActivitiesStats au premier chargement si
 // favoritesPortedToKAstats=false — cf. plasma-desktop applets/kickoff/main.qml).
@@ -67,33 +90,32 @@ var MENU_FAVORITES = existingLaunchers([
     "applications:org.sunflower.toolbox.desktop"
 ]).map(function (l) { return l.replace(/^applications:/, ""); });
 
-var kickoff = topBar.addWidget("org.kde.plasma.kickoff");
-kickoff.currentConfigGroup = ["General"];
-kickoff.writeConfig("favorites", MENU_FAVORITES);
-kickoff.writeConfig("favoritesPortedToKAstats", false);
+var kickoff = add(topBar, "org.kde.plasma.kickoff");
+configure(kickoff, "General", { favorites: MENU_FAVORITES, favoritesPortedToKAstats: false });
 if (hasSunflowerIcon) {
-    kickoff.currentConfigGroup = ["General"];
-    kickoff.writeConfig("icon", SUNFLOWER_ICON);
+    configure(kickoff, "General", { icon: SUNFLOWER_ICON });
 }
 
-topBar.addWidget("org.kde.plasma.appmenu");      // menu global (applications Qt/KDE, GTK partiel)
-topBar.addWidget("org.kde.plasma.panelspacer");
+add(topBar, "org.kde.plasma.appmenu");      // menu global (applications Qt/KDE, GTK partiel)
+add(topBar, "org.kde.plasma.panelspacer");
 
 // Méthode de saisie pour les langues qui en ont besoin (même liste que le panneau par défaut KDE).
 var imeLangs = ["as", "bn", "bo", "brx", "doi", "gu", "hi", "ja", "kn", "ko", "kok", "ks", "lep",
                 "mai", "ml", "mni", "mr", "ne", "or", "pa", "sa", "sat", "sd", "si", "ta", "te",
                 "th", "ur", "vi", "zh_CN", "zh_TW"];
 if (imeLangs.indexOf(languageId) !== -1) {
-    topBar.addWidget("org.kde.plasma.kimpanel");
+    add(topBar, "org.kde.plasma.kimpanel");
 }
 
-topBar.addWidget("org.kde.plasma.systemtray");
+add(topBar, "org.kde.plasma.systemtray");
 
-var clock = topBar.addWidget("org.kde.plasma.digitalclock");
-clock.currentConfigGroup = ["Appearance"];
-clock.writeConfig("showDate", true);
-clock.writeConfig("dateFormat", "shortDate");
-clock.writeConfig("dateDisplayFormat", 1);   // 1 = BesideTime (date à côté de l'heure)
+// Horloge : « jeu. 4 déc. 09:41 » (format QLocale, traduit selon la langue).
+configure(add(topBar, "org.kde.plasma.digitalclock"), "Appearance", {
+    showDate: true,
+    dateFormat: "custom",
+    customDateFormat: "ddd d MMM",
+    dateDisplayFormat: 1          // 1 = BesideTime (date à côté de l'heure)
+});
 
 // ---------------------------------------------------------------- Dock
 var dock = new Panel;
@@ -103,15 +125,11 @@ dock.alignment = "center";
 dock.lengthMode = "fit";      // largeur = contenu
 dock.floating = true;
 dock.hiding = "none";         // visible en permanence : plus simple pour débuter
+dock.opacity = "translucent";
 
 // Grille plein écran des applications (façon Launchpad), en tête du Dock — kdeplasma-addons.
-var dash = dock.addWidget("org.kde.plasma.kickerdash");
-dash.currentConfigGroup = ["General"];
-dash.writeConfig("icon", "view-grid");
-dash.writeConfig("favoriteApps", MENU_FAVORITES);
-dash.writeConfig("favoritesPortedToKAstats", false);
+configure(add(dock, "org.kde.plasma.kickerdash"), "General",
+          { icon: "view-grid", favoriteApps: MENU_FAVORITES, favoritesPortedToKAstats: false });
 
-var tasks = dock.addWidget("org.kde.plasma.icontasks");
-tasks.currentConfigGroup = ["General"];
-tasks.writeConfig("launchers", DOCK_LAUNCHERS);
-tasks.writeConfig("fill", false);
+configure(add(dock, "org.kde.plasma.icontasks"), "General",
+          { launchers: DOCK_LAUNCHERS, fill: false });

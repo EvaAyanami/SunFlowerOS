@@ -1,0 +1,38 @@
+# FICHIER GÉNÉRÉ par desktop/tools/gen_themes.py — ne pas modifier.
+# Clés lues par plasma/aurorae v2/decorationtheme.cpp.
+
+[General]
+ActiveTextColor=243,241,236
+InactiveTextColor=164,168,177
+TitleAlignment=Center
+TitleVerticalAlignment=Center
+# Survol du groupe : les symboles apparaissent sur les trois pastilles à la fois.
+ButtonGroupHover=true
+
+[Layout]
+BorderLeft=0
+BorderRight=0
+BorderBottom=0
+BorderTop=0
+TitleEdgeTop=4
+TitleEdgeBottom=4
+TitleEdgeLeft=12
+TitleEdgeRight=12
+TitleEdgeTopMaximized=4
+TitleEdgeBottomMaximized=4
+TitleEdgeLeftMaximized=12
+TitleEdgeRightMaximized=12
+TitleBorderLeft=12
+TitleBorderRight=12
+TitleHeight=24
+ButtonWidth=12
+ButtonHeight=24
+ButtonSpacing=8
+ButtonMarginTop=0
+# Espaceur « _ » = largeur du groupe de pastilles : placé de l'autre côté, il centre
+# exactement le titre (ButtonsOnRight=_ dans kwinrc).
+ExplicitButtonSpacer=52
+PaddingLeft=24
+PaddingRight=24
+PaddingTop=18
+PaddingBottom=30

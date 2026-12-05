@@ -2,18 +2,20 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
 #   cd packages/sunflower-desktop && makepkg -sf
-# Contenu : Global Themes Plasma (Sunflower, Sunflower Classic), schémas de couleurs,
+# Contenu : Global Themes Plasma (Sunflower, Sunflower Classic) avec écran de démarrage,
+# décoration de fenêtres Aurorae et style Plasma « Sunflower », schémas de couleurs,
 # défauts système /etc/xdg (surchargés par la configuration utilisateur), script de
-# premier démarrage de session et outil sunflower-window-buttons.
+# premier démarrage de session, filet de sécurité des panneaux et sunflower-window-buttons.
+# Les thèmes (SVG) sont générés par desktop/tools/gen_themes.py et commités.
 
 pkgname=sunflower-desktop
 pkgver=0.1.0
-pkgrel=2
+pkgrel=3
 pkgdesc="Sunflower OS : configuration du bureau Plasma 6 (barre supérieure + Dock, KRunner, Overview, couleurs)"
 arch=('any')
 license=('GPL-3.0-or-later' 'CC-BY-SA-4.0')
-depends=('plasma-desktop' 'plasma-workspace' 'kwin' 'krunner' 'kdeplasma-addons' 'dolphin' 'breeze' 'breeze-icons'
-         'kconfig' 'diffutils' 'inter-font' 'ttf-jetbrains-mono' 'sunflower-branding')
+depends=('plasma-desktop' 'plasma-workspace' 'kwin' 'aurorae' 'krunner' 'kdeplasma-addons' 'dolphin' 'breeze' 'breeze-icons'
+         'kconfig' 'diffutils' 'grep' 'systemd' 'inter-font' 'ttf-jetbrains-mono' 'sunflower-branding')
 optdepends=('konsole: terminal épinglé dans le Dock'
             'spectacle: captures d''écran (touche Impr. écran)'
             'qt6-tools: qdbus6, rechargement immédiat de KWin par sunflower-window-buttons')
@@ -22,7 +24,8 @@ optdepends=('konsole: terminal épinglé dans le Dock'
 # /etc/xdg/plasma-workspace/env/sunflower-desktop-defaults.sh neutralise les copies
 # non modifiées. Voir docs/DESKTOP.md.
 checkdepends=('python')
-backup=('etc/xdg/kwinrc' 'etc/xdg/kdeglobals' 'etc/xdg/krunnerrc' 'etc/xdg/dolphinrc')
+backup=('etc/xdg/kwinrc' 'etc/xdg/kdeglobals' 'etc/xdg/krunnerrc' 'etc/xdg/dolphinrc'
+        'etc/xdg/ksplashrc' 'etc/xdg/kcm-about-distrorc')
 
 _reporoot() { realpath "$startdir/../.."; }
 
@@ -30,6 +33,8 @@ check() {
     local root; root="$(_reporoot)"
     # Les .colors commités doivent correspondre à tokens.json.
     python "$root/desktop/tools/gen_colorschemes.py" --check
+    # Les thèmes Aurorae / Plasma / Plymouth commités doivent correspondre au générateur.
+    python "$root/desktop/tools/gen_themes.py" --check
 }
 
 package() {
@@ -44,15 +49,35 @@ package() {
             "$pkgdir/usr/share/plasma/look-and-feel/$lnf/contents/defaults"
         install -Dm644 "$d/plasma/look-and-feel/$lnf/contents/layouts/org.kde.plasma.desktop-layout.js" \
             "$pkgdir/usr/share/plasma/look-and-feel/$lnf/contents/layouts/org.kde.plasma.desktop-layout.js"
+        install -Dm644 "$d/plasma/look-and-feel/$lnf/contents/layouts/defaults" \
+            "$pkgdir/usr/share/plasma/look-and-feel/$lnf/contents/layouts/defaults"
     done
+    # Écran de démarrage de session (logo seul) : uniquement dans le thème principal ; le
+    # thème Classic le désigne par son nom (ksplashrc Theme=org.sunflower.desktop).
+    local splash="$pkgdir/usr/share/plasma/look-and-feel/org.sunflower.desktop/contents/splash"
+    install -Dm644 "$d/plasma/look-and-feel/org.sunflower.desktop/contents/splash/Splash.qml" "$splash/Splash.qml"
+    install -Dm644 "$root/assets/branding/logo-symbol-on-dark.svg" "$splash/images/logo.svg"
+
+    # Décoration de fenêtres Aurorae (clair / sombre) et style Plasma.
+    local t
+    for t in Sunflower Sunflower-Dark; do
+        install -Dm644 -t "$pkgdir/usr/share/aurorae/themes/$t" "$d/plasma/aurorae/$t"/*
+    done
+    (cd "$d/plasma/desktoptheme" && find Sunflower -type f -exec \
+        install -Dm644 {} "$pkgdir/usr/share/plasma/desktoptheme/{}" \;)
 
     install -Dm644 -t "$pkgdir/usr/share/color-schemes" "$d"/plasma/color-schemes/*.colors
 
     install -Dm644 -t "$pkgdir/etc/xdg" \
         "$d/config/etc/xdg/kwinrc" "$d/config/etc/xdg/kdeglobals" \
-        "$d/config/etc/xdg/krunnerrc" "$d/config/etc/xdg/dolphinrc"
+        "$d/config/etc/xdg/krunnerrc" "$d/config/etc/xdg/dolphinrc" \
+        "$d/config/etc/xdg/ksplashrc" "$d/config/etc/xdg/kcm-about-distrorc"
     install -Dm644 "$d/config/etc/xdg/plasma-workspace/env/sunflower-desktop-defaults.sh" \
         "$pkgdir/etc/xdg/plasma-workspace/env/sunflower-desktop-defaults.sh"
+
+    install -Dm644 "$d/config/etc/xdg/autostart/org.sunflower.ensure-panels.desktop" \
+        "$pkgdir/etc/xdg/autostart/org.sunflower.ensure-panels.desktop"
+    install -Dm755 "$d/bin/sunflower-ensure-panels" "$pkgdir/usr/lib/sunflower/sunflower-ensure-panels"
 
     install -Dm755 "$d/bin/sunflower-window-buttons" "$pkgdir/usr/bin/sunflower-window-buttons"
 }

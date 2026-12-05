@@ -1,0 +1,50 @@
+# FICHIER GÉNÉRÉ par desktop/tools/gen_themes.py — ne pas modifier.
+# Module two-step (plymouth/src/plugins/splash/two-step/plugin.c) : il gère aussi la saisie
+# de la phrase de passe LUKS (lock.png, entry.png, bullet.png).
+[Plymouth Theme]
+Name=Sunflower
+Description=Sunflower OS : symbole centré sur fond minuit, graines qui tournent
+ModuleName=two-step
+
+[two-step]
+Font=Inter 11
+TitleFont=Inter Light 20
+ImageDir=/usr/share/plymouth/themes/sunflower
+DialogHorizontalAlignment=.5
+DialogVerticalAlignment=.75
+TitleHorizontalAlignment=.5
+TitleVerticalAlignment=.382
+HorizontalAlignment=.5
+VerticalAlignment=.75
+WatermarkHorizontalAlignment=.5
+WatermarkVerticalAlignment=.5
+Transition=none
+TransitionDuration=0.0
+BackgroundStartColor=0x0E1116
+BackgroundEndColor=0x0E1116
+ProgressBarBackgroundColor=0x2F343E
+ProgressBarForegroundColor=0xF5B700
+MessageBelowAnimation=true
+
+[boot-up]
+UseEndAnimation=false
+
+[shutdown]
+UseEndAnimation=false
+
+[reboot]
+UseEndAnimation=false
+
+[updates]
+SuppressMessages=true
+ProgressBarShowPercentComplete=true
+UseProgressBar=true
+Title=Installation des mises à jour…
+SubTitle=N'éteignez pas l'ordinateur
+
+[system-upgrade]
+SuppressMessages=true
+ProgressBarShowPercentComplete=true
+UseProgressBar=true
+Title=Mise à niveau du système…
+SubTitle=N'éteignez pas l'ordinateur

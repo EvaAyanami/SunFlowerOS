@@ -175,6 +175,9 @@ def write_locked_netinstall(modules_dir: Path) -> None:
         f"groupsUrl:\n  - file://{modules_dir / 'netinstall-cachyos-locked.yaml'}\n"
         "required: true\nlabel:\n  sidebar: \"Packages\"\n  sidebar[fr]: \"Paquets\"\n",
         encoding="utf-8")
+    # Écran de démarrage du système installé : thème Plymouth de sunflower-boot.
+    (modules_dir / "plymouthcfg.conf").write_text(
+        "---\nplymouth_theme: sunflower\nplymouth_simpledrm: true\n", encoding="utf-8")
 
 
 def patch(text: str) -> str:

@@ -76,6 +76,7 @@ class DesktopLock(unittest.TestCase):
             self.assertIn("  hidden: true", kde)
             self.assertIn("  selected: true", kde)
             self.assertIn("netinstall-cachyos-locked.yaml", (d / "modules" / "netinstall.conf").read_text())
+            self.assertIn("plymouth_theme: sunflower", (d / "modules" / "plymouthcfg.conf").read_text())
 
     def test_missing_kde_group_refuses(self):
         with self.assertRaises(S.SetupError):

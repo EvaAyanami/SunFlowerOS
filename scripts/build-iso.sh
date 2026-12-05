@@ -122,7 +122,7 @@ build_packages() {
 
     rm -rf "$LOCAL_REPO"
     mkdir -p "$LOCAL_REPO"
-    local order=(sunflower-branding sunflower-core sunflower-desktop sunflower-welcome) p
+    local order=(sunflower-branding sunflower-boot sunflower-core sunflower-desktop sunflower-welcome) p
     for p in "${order[@]}"; do
         [[ -f "$REPO_ROOT/packages/$p/PKGBUILD" ]] || die "packages/$p/PKGBUILD introuvable"
         msg2 "makepkg : $p"
@@ -258,6 +258,18 @@ apply_overlay() {
     ((${#menus[@]} > 0)) || die "aucun menu de démarrage trouvé dans le profil CachyOS"
     sed -i 's/CachyOS/Sunflower OS/g' "${menus[@]}"
     grep -q "Sunflower OS" "$PROFILE/grub/grub.cfg" || die "titre GRUB non remplacé"
+
+    # --- démarrage silencieux (Plymouth « sunflower », paquet sunflower-boot) : « quiet splash »
+    # sur les entrées live, sauf les entrées de secours « nomodeset » (texte, pour dépanner).
+    if grep -Eq '^[[:space:]]*plymouth[[:space:]]*$' "$PROFILE/packages_desktop.x86_64"; then
+        msg2 "démarrage : quiet splash + hook plymouth"
+        sed -i '/archisobasedir=/{/nomodeset/!{/ splash\b/!s/[[:space:]]*$/ quiet splash/}}' "${menus[@]}"
+        grep -q 'archisobasedir=.* quiet splash' "$PROFILE/grub/grub.cfg" || die "options quiet splash non ajoutées"
+        replace_or_die "$air/etc/mkinitcpio.conf.d/archiso.conf" '^HOOKS=\(base udev ' \
+            '/[( ]plymouth[ )]/!s/^HOOKS=\(base udev /HOOKS=(base udev plymouth /'
+    else
+        warn "plymouth absent de la liste de paquets : démarrage en mode texte"
+    fi
 
     # --- profiledef.sh : nom, étiquette, éditeur ; permissions de nos scripts
     msg2 "profiledef.sh : nom et étiquette sunfloweros"

@@ -1,0 +1,7 @@
+# Sunflower OS — page « À propos de ce système » (Centre d'informations / Configuration du
+# système). Clés : kinfocenter/kcms/about-distro/src/main.cpp. Sans ces valeurs, la page
+# reprendrait /etc/os-release (CachyOS, laissé intact pour la compatibilité des outils).
+[General]
+Name=Sunflower OS
+LogoPath=sunflower-logo
+Website=https://github.com/EvaAyanami/SunFlowerOS

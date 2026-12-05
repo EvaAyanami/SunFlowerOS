@@ -52,6 +52,12 @@ def commands(theme: str | None = None, dock_edge: str | None = None, dock_size: 
         cmds.append(["kwriteconfig6", "--file", "kwinrc", "--group", "Plugins",
                      "--key", "blurEnabled", "false" if reduce_motion else "true"])
         cmds.append(["qdbus6", "org.kde.KWin", "/KWin", "reconfigure"])
+    if theme:
+        # Décoration de fenêtre assortie (thèmes Aurorae de sunflower-desktop).
+        deco = "Sunflower-Dark" if theme == "dark" else "Sunflower"
+        cmds.append(["kwriteconfig6", "--file", "kwinrc", "--group", "org.kde.kdecoration2",
+                     "--key", "theme", f"__aurorae__svg__{deco}"])
+        cmds.append(["qdbus6", "org.kde.KWin", "/KWin", "reconfigure"])
     return cmds
 
 

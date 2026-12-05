@@ -160,6 +160,7 @@ class TestAppearance(unittest.TestCase):
         self.assertEqual(cmds[0], ["plasma-apply-colorscheme", "SunflowerDark"])
         self.assertIn("p.location = 'left';", cmds[1][-1])
         self.assertTrue(any("AnimationDurationFactor" in c for c in cmds))
+        self.assertIn("__aurorae__svg__Sunflower-Dark", cmds[-2])
 
     def test_validation(self):
         for kw in ({"theme": "pink"}, {"dock_edge": "top"}, {"dock_size": 9}, {"accent": "red"}):

@@ -1,0 +1,17 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Sunflower OS"
+            }
+        ],
+        "Category": "",
+        "Description": "Sunflower : panneaux translucides et arrondis, suit le schéma de couleurs",
+        "EnabledByDefault": true,
+        "Id": "Sunflower",
+        "License": "GPL-3.0-or-later",
+        "Name": "Sunflower",
+        "Version": "1.0"
+    },
+    "X-Plasma-API": "5.0"
+}

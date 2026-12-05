@@ -57,6 +57,7 @@ jobs:
 
   publish:
     needs: [packages, luks-guard]
+    concurrency: {group: publish-repo, cancel-in-progress: false}  # deux --clobber simultanés → 404
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:

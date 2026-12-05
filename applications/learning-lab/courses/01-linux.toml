@@ -1,0 +1,177 @@
+# Cours Learning Lab — schéma décrit dans learning_bridge.py (validate_course).
+# Les exercices « terminal » ne sont JAMAIS exécutés : la saisie est comparée aux motifs
+# `accept` (expressions régulières, correspondance complète) et la sortie affichée est simulée.
+id = "linux"
+title = "Linux et le terminal"
+description = "Se repérer, lister, créer, lire des fichiers et comprendre les droits."
+glyph = "›_"
+
+[[lessons]]
+id = "pwd"
+title = "Où suis-je ?"
+explanation = """Le terminal travaille toujours dans un dossier : le dossier courant. \
+La commande pwd (print working directory) l'affiche. Votre dossier personnel s'écrit aussi ~ \
+(tilde) : c'est là que s'ouvre un nouveau terminal."""
+example = """$ pwd
+/home/eleve"""
+[lessons.exercise]
+kind = "terminal"
+prompt = "Affichez le chemin du dossier courant."
+hint = "Trois lettres : print working directory."
+solution = 'pwd'
+[[lessons.exercise.accept]]
+pattern = 'pwd'
+output = "/home/eleve"
+explain = "pwd affiche le chemin absolu du dossier courant, en partant de la racine /."
+[[lessons.exercise.mistakes]]
+pattern = 'cd'
+explain = "cd sans argument revient au dossier personnel, mais n'affiche rien. Utilisez pwd pour savoir où vous êtes."
+[[lessons.quiz]]
+question = "Que représente ~ dans un chemin ?"
+choices = ["La racine du système", "Votre dossier personnel", "Le dossier précédent"]
+answer = 1
+explanation = "~ est un raccourci du shell pour votre dossier personnel, par exemple /home/eleve."
+[[lessons.quiz]]
+question = "Un chemin qui commence par / est…"
+choices = ["absolu", "relatif", "caché"]
+answer = 0
+explanation = "Un chemin absolu part de la racine /. Un chemin relatif part du dossier courant."
+
+[[lessons]]
+id = "ls"
+title = "Lister un dossier"
+explanation = """ls liste le contenu d'un dossier. L'option -l affiche les détails (droits, \
+propriétaire, taille, date) et -a montre aussi les fichiers cachés, dont le nom commence par un \
+point. Les options se combinent : ls -la."""
+example = """$ ls -la
+drwxr-xr-x  eleve eleve  4096 .
+-rw-r--r--  eleve eleve   220 .bashrc
+drwxr-xr-x  eleve eleve  4096 Documents"""
+[lessons.exercise]
+kind = "terminal"
+prompt = "Listez TOUS les fichiers du dossier courant, cachés compris, avec les détails."
+hint = "Combinez l'option des détails et celle des fichiers cachés."
+solution = 'ls -la'
+[[lessons.exercise.accept]]
+pattern = 'ls (-la|-al|-l -a|-a -l)'
+output = """drwxr-xr-x  eleve eleve  4096 .
+drwxr-xr-x  root  root   4096 ..
+-rw-r--r--  eleve eleve   220 .bashrc
+drwxr-xr-x  eleve eleve  4096 Documents
+-rw-r--r--  eleve eleve    42 notes.txt"""
+explain = "-l donne le format long, -a inclut les fichiers cachés (. et .. sont le dossier lui-même et son parent)."
+[[lessons.exercise.mistakes]]
+pattern = 'ls( -l)?'
+explain = "Presque : il manque l'option -a pour voir les fichiers cachés (.bashrc…)."
+[[lessons.quiz]]
+question = "Pourquoi .bashrc n'apparaît-il pas avec un simple ls ?"
+choices = ["Il est vide", "Son nom commence par un point", "Il appartient à root"]
+answer = 1
+explanation = "Par convention, les noms commençant par un point sont cachés ; ls -a les affiche."
+[[lessons.quiz]]
+question = "Dans « drwxr-xr-x », que signifie le d initial ?"
+choices = ["Un fichier supprimé", "Un dossier (directory)", "Un fichier de données"]
+answer = 1
+explanation = "Le premier caractère donne le type : d pour dossier, - pour fichier ordinaire, l pour lien."
+
+[[lessons]]
+id = "mkdir"
+title = "Créer et se déplacer"
+explanation = """mkdir crée un dossier, cd s'y déplace. Avec -p, mkdir crée aussi les dossiers \
+parents manquants et ne se plaint pas si le dossier existe déjà. cd .. remonte d'un niveau."""
+example = """$ mkdir -p projets/site
+$ cd projets/site
+$ pwd
+/home/eleve/projets/site"""
+[lessons.exercise]
+kind = "terminal"
+prompt = "Créez en une seule commande le dossier cours/linux (cours n'existe pas encore)."
+hint = "Une option de mkdir crée les parents manquants."
+solution = 'mkdir -p cours/linux'
+[[lessons.exercise.accept]]
+pattern = 'mkdir -p (\./)?cours/linux/?'
+output = ""
+explain = "mkdir -p a créé cours puis cours/linux. Pas de message : sous Unix, « pas de nouvelle, bonne nouvelle »."
+[[lessons.exercise.mistakes]]
+pattern = 'mkdir (\./)?cours/linux/?'
+explain = "Sans -p : « mkdir: impossible de créer le répertoire « cours/linux »: Aucun fichier ou dossier de ce type », car cours n'existe pas."
+[[lessons.quiz]]
+question = "Que fait cd .. ?"
+choices = ["Remonte au dossier parent", "Revient au dossier précédent", "Va à la racine"]
+answer = 0
+explanation = ".. désigne le dossier parent. Pour revenir au dossier précédent, c'est cd -."
+[[lessons.quiz]]
+question = "mkdir -p sur un dossier déjà existant…"
+choices = ["efface son contenu", "renvoie une erreur", "ne fait rien, sans erreur"]
+answer = 2
+explanation = "-p rend la commande idempotente : elle réussit si le dossier existe déjà."
+
+[[lessons]]
+id = "lire"
+title = "Lire un fichier"
+explanation = """cat affiche un fichier entier, head ses premières lignes (10 par défaut, -n pour \
+choisir), tail les dernières, et less permet de le parcourir page par page (q pour quitter). \
+Pour les journaux qui grossissent, tail -f suit les nouvelles lignes."""
+example = """$ head -n 2 /etc/os-release
+NAME="Sunflower OS"
+ID=sunflower"""
+[lessons.exercise]
+kind = "terminal"
+prompt = "Affichez uniquement les 3 premières lignes du fichier notes.txt."
+hint = "head accepte -n suivi d'un nombre."
+solution = 'head -n 3 notes.txt'
+[[lessons.exercise.accept]]
+pattern = 'head (-n ?3|-3) (\./)?notes\.txt'
+output = """Acheter des graines
+Arroser le tournesol
+Réviser Linux"""
+explain = "head -n 3 n'affiche que les trois premières lignes, utile pour jeter un œil à un gros fichier."
+[[lessons.exercise.mistakes]]
+pattern = 'cat (\./)?notes\.txt'
+explain = "cat affiche tout le fichier. Ici on ne veut que le début : regardez du côté de head."
+[[lessons.quiz]]
+question = "Quelle commande suit en direct les nouvelles lignes d'un journal ?"
+choices = ["cat -f", "tail -f", "less -n"]
+answer = 1
+explanation = "tail -f (follow) reste ouvert et affiche les lignes ajoutées ; Ctrl+C pour arrêter."
+[[lessons.quiz]]
+question = "Comment quitter less ?"
+choices = ["Ctrl+Q", "Échap", "q"]
+answer = 2
+explanation = "Dans less (et dans man), la touche q quitte."
+
+[[lessons]]
+id = "droits"
+title = "Les droits d'accès"
+explanation = """Chaque fichier a des droits pour son propriétaire (u), son groupe (g) et les autres \
+(o) : lecture r, écriture w, exécution x. chmod les modifie : chmod +x script.sh rend un script \
+exécutable. En notation octale, r=4, w=2, x=1 : 755 = rwxr-xr-x. Évitez chmod 777, qui donne \
+tous les droits à tout le monde."""
+example = """$ chmod +x sauvegarde.sh
+$ ls -l sauvegarde.sh
+-rwxr-xr-x 1 eleve eleve 120 sauvegarde.sh"""
+[lessons.exercise]
+kind = "terminal"
+prompt = "Rendez le fichier script.sh exécutable."
+hint = "chmod avec + et la lettre de l'exécution."
+solution = 'chmod +x script.sh'
+[[lessons.exercise.accept]]
+pattern = 'chmod (\+x|u\+x|a\+x|755|744|700) (\./)?script\.sh'
+output = ""
+explain = "Le bit x est posé : ./script.sh peut maintenant être lancé."
+[[lessons.exercise.mistakes]]
+pattern = 'chmod (-R )?777 .*'
+explain = "777 donne lecture, écriture et exécution à tout le monde : un risque de sécurité. +x suffit."
+[[lessons.exercise.mistakes]]
+pattern = 'sudo .*'
+explain = "Inutile d'être administrateur : vous êtes propriétaire du fichier. N'utilisez sudo que lorsque c'est nécessaire."
+[[lessons.quiz]]
+question = "Que vaut 644 ?"
+choices = ["rw-r--r--", "rwxr--r--", "rw-rw-rw-"]
+answer = 0
+explanation = "6 = 4+2 = rw-, 4 = r-- : le propriétaire lit et écrit, les autres lisent seulement."
+[[lessons.quiz]]
+question = "Pourquoi éviter chmod 777 ?"
+choices = ["C'est plus lent", "Tout le monde peut modifier et exécuter le fichier", "Le fichier devient caché"]
+answer = 1
+explanation = "777 retire toute protection : n'importe quel utilisateur ou programme peut le modifier."

@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Version=1.5
+Name=Project Studio
+GenericName=Gestionnaire de projets
+Comment=Créer, compiler, tester et comprendre vos projets de code
+Exec=sunflower-studio
+Icon=sunflower-studio
+Terminal=false
+StartupNotify=true
+Categories=Development;
+Keywords=projet;code;git;cargo;python;compiler;

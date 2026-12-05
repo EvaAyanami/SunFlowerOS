@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Version=1.5
+Name=AI Lab
+GenericName=Banc d'essai IA locale
+Comment=Matériel, compatibilité des modèles et mesure réelle du débit avec Ollama
+Exec=sunflower-ailab
+Icon=sunflower-ailab
+Terminal=false
+StartupNotify=true
+Categories=Science;ArtificialIntelligence;
+Keywords=ia;ollama;benchmark;cuda;rocm;vulkan;

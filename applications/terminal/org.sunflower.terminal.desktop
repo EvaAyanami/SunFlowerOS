@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Version=1.5
+Name=Terminal Sunflower
+GenericName=Profils Konsole et SSH
+Comment=Profils et thèmes Konsole, connexions SSH, explication de commandes
+Exec=sunflower-terminal
+Icon=sunflower-terminal
+Terminal=false
+StartupNotify=true
+Categories=System;Utility;
+Keywords=terminal;konsole;ssh;profil;commande;man;

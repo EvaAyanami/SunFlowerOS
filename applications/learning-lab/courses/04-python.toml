@@ -1,0 +1,179 @@
+# Cours Learning Lab : bases de Python. Le code saisi n'est JAMAIS exécuté : il est comparé
+# à des motifs et la sortie est simulée.
+id = "python"
+title = "Python, les bases"
+description = "Afficher, calculer, choisir, répéter et créer ses fonctions."
+glyph = "π"
+
+[[lessons]]
+id = "print"
+title = "Afficher du texte"
+explanation = """print() affiche une valeur. Le texte (une chaîne) s'écrit entre guillemets simples \
+ou doubles. Lancez l'interpréteur interactif avec python3 dans un terminal : les lignes \
+commençant par >>> sont tapées par vous."""
+example = """>>> print("Bonjour")
+Bonjour"""
+[lessons.exercise]
+kind = "python"
+prompt = "Affichez le texte Tournesol."
+hint = "print, des parenthèses et des guillemets."
+solution = 'print("Tournesol")'
+[[lessons.exercise.accept]]
+pattern = '''print\((["'])Tournesol\1\)'''
+output = "Tournesol"
+explain = "print a reçu une chaîne et l'a affichée, sans les guillemets."
+[[lessons.exercise.mistakes]]
+pattern = 'print\(Tournesol\)'
+explain = "Sans guillemets, Python cherche une variable nommée Tournesol : NameError: name 'Tournesol' is not defined."
+[[lessons.exercise.mistakes]]
+pattern = '''print ["']Tournesol["']'''
+explain = "C'est la syntaxe de Python 2. En Python 3, print est une fonction : print(\"Tournesol\")."
+[[lessons.quiz]]
+question = "Que produit print(2 + 3) ?"
+choices = ["2 + 3", "5", "23"]
+answer = 1
+explanation = "Sans guillemets, 2 + 3 est une expression calculée avant l'affichage."
+[[lessons.quiz]]
+question = "Que produit print(\"2\" + \"3\") ?"
+choices = ["5", "23", "une erreur"]
+answer = 1
+explanation = "Entre guillemets ce sont des chaînes : + les concatène."
+
+[[lessons]]
+id = "variables"
+title = "Variables et types"
+explanation = """Une variable est un nom attaché à une valeur : age = 12. Les types de base sont \
+int (entier), float (décimal), str (texte) et bool (True/False). type(x) donne le type, \
+len(texte) la longueur d'une chaîne."""
+example = """>>> nom = "Ada"
+>>> len(nom)
+3"""
+[lessons.exercise]
+kind = "python"
+prompt = "Calculez la longueur de la chaîne \"tournesol\"."
+hint = "Une fonction de trois lettres."
+solution = 'len("tournesol")'
+[[lessons.exercise.accept]]
+pattern = '''len\((["'])tournesol\1\)|print\(len\((["'])tournesol\2\)\)'''
+output = "9"
+explain = "len compte les caractères : t-o-u-r-n-e-s-o-l, soit 9."
+[[lessons.exercise.mistakes]]
+pattern = '''(["'])tournesol\1\.len\(\)|(["'])tournesol\2\.length'''
+explain = "En Python, la longueur ne s'obtient pas par une méthode mais par la fonction len(…)."
+[[lessons.quiz]]
+question = "Quel est le type de 3.5 ?"
+choices = ["int", "float", "str"]
+answer = 1
+explanation = "Un nombre avec une partie décimale est un float."
+[[lessons.quiz]]
+question = "Après x = 5 puis x = x + 1, que vaut x ?"
+choices = ["5", "6", "une erreur"]
+answer = 1
+explanation = "La partie droite est évaluée (5 + 1) puis rattachée au nom x."
+
+[[lessons]]
+id = "conditions"
+title = "Conditions"
+explanation = """if exécute un bloc seulement si une condition est vraie ; elif et else gèrent les \
+autres cas. Le bloc est délimité par l'indentation (4 espaces) et la ligne if se termine par \
+deux-points. == compare, = affecte."""
+example = """note = 14
+if note >= 10:
+    print("Reçu")
+else:
+    print("Recalé")"""
+[lessons.exercise]
+kind = "python"
+prompt = "La variable age vaut 20. Écrivez la condition (une seule ligne) qui affiche Majeur si age est supérieur ou égal à 18."
+hint = "if, la comparaison >=, deux-points, puis print sur la même ligne."
+solution = 'if age >= 18: print("Majeur")'
+[[lessons.exercise.accept]]
+pattern = '''if \(?age >= ?18\)?: ?print\((["'])Majeur\1\)'''
+output = "Majeur"
+explain = "20 >= 18 est vrai (True), donc le bloc s'exécute."
+[[lessons.exercise.mistakes]]
+pattern = '''if \(?age >= ?18\)? print.*'''
+explain = "Il manque les deux-points après la condition : SyntaxError: expected ':'."
+[[lessons.exercise.mistakes]]
+pattern = '''if \(?age => ?18\)?:.*'''
+explain = "L'opérateur s'écrit >= (plus grand, puis égal), pas =>."
+[[lessons.quiz]]
+question = "Quelle est la différence entre = et == ?"
+choices = ["Aucune", "= affecte une valeur, == compare", "== affecte, = compare"]
+answer = 1
+explanation = "x = 3 range 3 dans x ; x == 3 vaut True ou False."
+[[lessons.quiz]]
+question = "Comment Python délimite-t-il un bloc ?"
+choices = ["Avec des accolades", "Par l'indentation", "Avec end"]
+answer = 1
+explanation = "L'indentation fait partie de la syntaxe : 4 espaces par niveau par convention."
+
+[[lessons]]
+id = "listes"
+title = "Listes et boucles"
+explanation = """Une liste regroupe des valeurs : fleurs = ["rose", "lys"]. append ajoute à la fin, \
+fleurs[0] donne le premier élément (on compte à partir de 0). for parcourt une liste ou un \
+range : for i in range(3) donne 0, 1, 2."""
+example = """>>> fleurs = ["rose", "lys"]
+>>> fleurs.append("tournesol")
+>>> fleurs
+['rose', 'lys', 'tournesol']"""
+[lessons.exercise]
+kind = "python"
+prompt = "Écrivez sur une ligne une boucle qui affiche les nombres 0, 1 et 2."
+hint = "for i in range(…): print(i)"
+solution = 'for i in range(3): print(i)'
+[[lessons.exercise.accept]]
+pattern = 'for (\w+) in range\((0, ?)?3\): ?print\(\1\)'
+output = """0
+1
+2"""
+explain = "range(3) produit 0, 1, 2 : la borne de fin est exclue."
+[[lessons.exercise.mistakes]]
+pattern = 'for (\w+) in range\((1, ?)?(3|4)\): ?print\(\1\)'
+explain = "Vérifiez les bornes : range(3) commence à 0 et s'arrête avant 3."
+[[lessons.quiz]]
+question = "Avec fleurs = [\"rose\", \"lys\"], que vaut fleurs[1] ?"
+choices = ["\"rose\"", "\"lys\"", "une erreur"]
+answer = 1
+explanation = "Les indices commencent à 0 : fleurs[0] est rose, fleurs[1] est lys."
+[[lessons.quiz]]
+question = "Combien de tours fait for i in range(5) ?"
+choices = ["4", "5", "6"]
+answer = 1
+explanation = "range(5) produit 0, 1, 2, 3, 4 : cinq valeurs."
+
+[[lessons]]
+id = "fonctions"
+title = "Fonctions"
+explanation = """def définit une fonction réutilisable : ses paramètres entre parenthèses, puis un \
+bloc indenté. return renvoie le résultat à l'appelant. Une fonction sans return renvoie None."""
+example = """def double(x):
+    return x * 2
+
+print(double(21))   # 42"""
+[lessons.exercise]
+kind = "python"
+prompt = "Définissez sur une ligne une fonction carre(x) qui renvoie x au carré."
+hint = "def carre(x): return …"
+solution = 'def carre(x): return x * x'
+[[lessons.exercise.accept]]
+pattern = 'def carre\((\w+)\): ?return (\1 ?\* ?\1|\1 ?\*\* ?2|pow\(\1, ?2\))'
+output = ""
+explain = "La fonction est définie (rien ne s'affiche). carre(4) renverrait 16."
+[[lessons.exercise.mistakes]]
+pattern = 'def carre\((\w+)\): ?print\(.*\)'
+explain = "print affiche mais ne renvoie rien : carre(4) vaudrait None. Utilisez return."
+[[lessons.exercise.mistakes]]
+pattern = 'def carre\((\w+)\): ?return \1 ?\^ ?2'
+explain = "En Python, ^ est le « ou exclusif » bit à bit. La puissance s'écrit ** : x ** 2."
+[[lessons.quiz]]
+question = "Que renvoie une fonction sans return ?"
+choices = ["0", "None", "une erreur"]
+answer = 1
+explanation = "Python renvoie implicitement None."
+[[lessons.quiz]]
+question = "Que vaut 2 ** 3 ?"
+choices = ["6", "8", "1"]
+answer = 1
+explanation = "** est la puissance : 2 × 2 × 2 = 8."

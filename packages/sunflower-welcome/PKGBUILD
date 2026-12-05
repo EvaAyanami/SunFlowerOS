@@ -11,7 +11,7 @@
 
 pkgname=sunflower-welcome
 pkgver=0.1.0
-pkgrel=3
+pkgrel=4
 pkgdesc="Sunflower OS : Welcome Center et centres Sunflower (Qt 6 / QML, PySide6)"
 arch=('any')
 license=('GPL-3.0-or-later')
@@ -36,6 +36,12 @@ _apps=(
     "gaming-center|gaming|Jeux|Lanceurs, performances et pilotes"
     "windows-center|windows|Compatibilité Windows|Préfixes Wine et Bottles"
     "virtualization-center|virt|Virtualisation|Machines virtuelles KVM / libvirt"
+    "learning-lab|learning|Learning Lab|Cours Linux, Git, réseau et Python"
+    "project-studio|studio|Project Studio|Créer, construire et comprendre vos projets"
+    "ai-lab|ailab|AI Lab|Compatibilité et mesures d'IA locale"
+    "cybersecurity-lab|cyberlab|Cybersecurity Lab|Labos éthiques sur réseau local"
+    "file-center|files|Fichiers|Accès rapide, récents et aperçus"
+    "terminal|terminal|Terminal Sunflower|Profils Konsole, SSH et mode explication"
 )
 
 package() {

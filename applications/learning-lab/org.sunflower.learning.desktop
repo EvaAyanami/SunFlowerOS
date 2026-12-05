@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Version=1.5
+Name=Learning Lab
+GenericName=Cours interactifs
+Comment=Leçons Linux, Git, réseau et Python avec exercices simulés, quiz et badges
+Exec=sunflower-learning
+Icon=sunflower-learning
+Terminal=false
+StartupNotify=true
+Categories=Education;ComputerScience;
+Keywords=cours;apprendre;linux;git;réseau;python;quiz;

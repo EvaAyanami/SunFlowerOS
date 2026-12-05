@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Version=1.5
+Name=Cybersecurity Lab
+GenericName=Ateliers de sécurité
+Comment=Ateliers éducatifs sur cibles locales : nmap, John the Ripper, YARA, binwalk
+Exec=sunflower-cyberlab
+Icon=sunflower-cyberlab
+Terminal=false
+StartupNotify=true
+Categories=Education;System;Security;
+Keywords=sécurité;nmap;john;yara;binwalk;éthique;

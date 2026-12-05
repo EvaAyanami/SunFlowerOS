@@ -1,0 +1,178 @@
+# Cours Learning Lab : réseau TCP/IP. Commandes simulées, jamais exécutées (aucun paquet envoyé).
+id = "reseau"
+title = "Réseau TCP/IP"
+description = "Adresses IP, ping, ports, DNS et routes : comprendre ce qui se passe sur le réseau."
+glyph = "⇄"
+
+[[lessons]]
+id = "ip"
+title = "Mon adresse IP"
+explanation = """Chaque interface réseau a une adresse IP. 127.0.0.1 (localhost) est l'interface \
+de bouclage : la machine elle-même. Les adresses 192.168.x.x, 10.x.x.x et 172.16 à 172.31 sont \
+privées : elles ne sont pas routées sur Internet. ip addr (ou ip a) liste les interfaces."""
+example = """$ ip -brief addr
+lo      UNKNOWN  127.0.0.1/8
+wlan0   UP       192.168.1.42/24"""
+[lessons.exercise]
+kind = "terminal"
+prompt = "Affichez les adresses IP des interfaces de la machine."
+hint = "La commande ip, avec l'objet « addr » (abrégeable en a)."
+solution = 'ip addr'
+[[lessons.exercise.accept]]
+pattern = 'ip (-br(ief)? )?(a|addr|address)( show)?'
+output = """1: lo: <LOOPBACK,UP> mtu 65536
+    inet 127.0.0.1/8 scope host lo
+2: wlan0: <BROADCAST,MULTICAST,UP> mtu 1500
+    inet 192.168.1.42/24 brd 192.168.1.255 scope global dynamic wlan0"""
+explain = "/24 est le masque : les 24 premiers bits désignent le réseau (192.168.1), le reste la machine (42)."
+[[lessons.exercise.mistakes]]
+pattern = 'ifconfig.*'
+explain = "ifconfig est l'ancien outil (paquet net-tools), souvent absent. Préférez ip addr."
+[[lessons.quiz]]
+question = "Que désigne 127.0.0.1 ?"
+choices = ["Le routeur", "La machine elle-même", "Le serveur DNS"]
+answer = 1
+explanation = "C'est l'adresse de bouclage (loopback) : un paquet envoyé là ne quitte pas la machine."
+[[lessons.quiz]]
+question = "Laquelle est une adresse privée ?"
+choices = ["8.8.8.8", "192.168.0.10", "1.1.1.1"]
+answer = 1
+explanation = "192.168.0.0/16 fait partie des plages privées (RFC 1918), comme 10.0.0.0/8 et 172.16.0.0/12."
+
+[[lessons]]
+id = "ping"
+title = "Tester une connexion"
+explanation = """ping envoie des paquets ICMP « echo » et mesure le temps de réponse. Sous Linux, \
+ping tourne sans fin : -c fixe le nombre d'envois. Une absence de réponse ne prouve pas que la \
+machine est éteinte : un pare-feu peut bloquer ICMP."""
+example = """$ ping -c 2 127.0.0.1
+64 octets de 127.0.0.1 : icmp_seq=1 ttl=64 temps=0.04 ms"""
+[lessons.exercise]
+kind = "terminal"
+prompt = "Envoyez exactement 4 pings à votre propre machine (127.0.0.1)."
+hint = "ping, l'option du nombre de paquets, puis l'adresse."
+solution = 'ping -c 4 127.0.0.1'
+[[lessons.exercise.accept]]
+pattern = 'ping -c ?4 (127\.0\.0\.1|localhost)'
+output = """PING 127.0.0.1 (127.0.0.1) 56(84) octets de données.
+64 octets de 127.0.0.1 : icmp_seq=1 ttl=64 temps=0.041 ms
+64 octets de 127.0.0.1 : icmp_seq=2 ttl=64 temps=0.052 ms
+64 octets de 127.0.0.1 : icmp_seq=3 ttl=64 temps=0.049 ms
+64 octets de 127.0.0.1 : icmp_seq=4 ttl=64 temps=0.050 ms
+--- statistiques ping 127.0.0.1 ---
+4 paquets transmis, 4 reçus, 0 % paquets perdus"""
+explain = "4 envoyés, 4 reçus : la pile réseau locale fonctionne. Le temps (ms) est l'aller-retour."
+[[lessons.exercise.mistakes]]
+pattern = 'ping (127\.0\.0\.1|localhost)'
+explain = "Sans -c, ping ne s'arrête jamais (Ctrl+C pour l'interrompre). Ajoutez -c 4."
+[[lessons.quiz]]
+question = "Un hôte ne répond pas au ping. On peut conclure…"
+choices = ["qu'il est éteint", "rien de certain : ICMP peut être filtré", "que le DNS est en panne"]
+answer = 1
+explanation = "Beaucoup de pare-feu bloquent ICMP. Un service web peut répondre même si ping échoue."
+[[lessons.quiz]]
+question = "Que mesure le temps affiché par ping ?"
+choices = ["Le débit", "L'aller-retour d'un paquet", "La durée de la connexion"]
+answer = 1
+explanation = "C'est le RTT (round-trip time) : aller jusqu'à l'hôte et retour."
+
+[[lessons]]
+id = "ports"
+title = "Ports et services"
+explanation = """Une adresse IP désigne une machine, un port désigne un service sur cette machine : \
+22 pour SSH, 80 pour HTTP, 443 pour HTTPS. TCP établit une connexion fiable, UDP envoie sans \
+garantie. ss -tln liste les ports TCP (t) en écoute (l), en numérique (n)."""
+example = """$ ss -tln
+State   Local Address:Port
+LISTEN  127.0.0.1:11434"""
+[lessons.exercise]
+kind = "terminal"
+prompt = "Listez les ports TCP en écoute sur la machine, en affichage numérique."
+hint = "ss avec les options t, l et n."
+solution = 'ss -tln'
+[[lessons.exercise.accept]]
+pattern = 'ss -(tln|tnl|ltn|lnt|ntl|nlt)p?'
+output = """State   Recv-Q  Send-Q  Local Address:Port   Peer Address:Port
+LISTEN  0       128     127.0.0.1:631        0.0.0.0:*
+LISTEN  0       4096    127.0.0.1:11434      0.0.0.0:*"""
+explain = "Deux services n'écoutent que sur 127.0.0.1 (impression CUPS, Ollama) : ils sont invisibles depuis le réseau."
+[[lessons.exercise.mistakes]]
+pattern = 'netstat.*'
+explain = "netstat est l'ancien outil (net-tools). ss le remplace avec les mêmes options."
+[[lessons.quiz]]
+question = "Quel port utilise HTTPS par défaut ?"
+choices = ["80", "443", "22"]
+answer = 1
+explanation = "443 pour HTTPS, 80 pour HTTP en clair, 22 pour SSH."
+[[lessons.quiz]]
+question = "Un service qui écoute sur 127.0.0.1 est joignable…"
+choices = ["depuis Internet", "seulement depuis la machine elle-même", "depuis le réseau local"]
+answer = 1
+explanation = "Il n'écoute que sur l'interface de bouclage. 0.0.0.0 signifierait « toutes les interfaces »."
+
+[[lessons]]
+id = "dns"
+title = "Le DNS"
+explanation = """Le DNS traduit un nom (sunflower.example) en adresse IP. La machine interroge un \
+résolveur (souvent la box ou celui du FAI). dig ou resolvectl query permettent de voir la \
+réponse, et le fichier /etc/hosts peut forcer une correspondance locale."""
+example = """$ dig +short example.org
+93.184.215.14"""
+[lessons.exercise]
+kind = "terminal"
+prompt = "Demandez l'adresse IP de example.org avec dig, en réponse courte."
+hint = "dig accepte une option +short."
+solution = 'dig +short example.org'
+[[lessons.exercise.accept]]
+pattern = 'dig (\+short example\.org|example\.org \+short)'
+output = "93.184.215.14"
+explain = "Le résolveur a renvoyé l'enregistrement A (IPv4) de example.org. (Réponse simulée : aucune requête n'a été envoyée.)"
+[[lessons.exercise.mistakes]]
+pattern = 'dig example\.org'
+explain = "Juste : la réponse complète contient la section ANSWER. Ajoutez +short pour n'avoir que l'adresse."
+[[lessons.exercise.mistakes]]
+pattern = '(nslookup|host) example\.org'
+explain = "Cela fonctionne aussi, mais l'exercice demande dig +short."
+[[lessons.quiz]]
+question = "À quoi sert /etc/hosts ?"
+choices = ["Lister les utilisateurs", "Associer localement des noms à des IP", "Configurer le Wi-Fi"]
+answer = 1
+explanation = "Il est consulté avant le DNS : pratique pour tester, mais il ne concerne que votre machine."
+[[lessons.quiz]]
+question = "Un enregistrement DNS de type A contient…"
+choices = ["une adresse IPv4", "une adresse IPv6", "un serveur de courriel"]
+answer = 0
+explanation = "A = IPv4, AAAA = IPv6, MX = serveur de courriel."
+
+[[lessons]]
+id = "routes"
+title = "Routes et passerelle"
+explanation = """Pour joindre une adresse hors de votre réseau local, la machine passe par la \
+passerelle par défaut (souvent la box). ip route l'affiche (ligne default via…). tracepath \
+ou traceroute montrent les routeurs traversés jusqu'à une destination."""
+example = """$ ip route
+default via 192.168.1.1 dev wlan0
+192.168.1.0/24 dev wlan0 scope link"""
+[lessons.exercise]
+kind = "terminal"
+prompt = "Affichez la table de routage."
+hint = "La commande ip avec l'objet route."
+solution = 'ip route'
+[[lessons.exercise.accept]]
+pattern = 'ip (r|route|ro)( show)?'
+output = """default via 192.168.1.1 dev wlan0 proto dhcp metric 600
+192.168.1.0/24 dev wlan0 proto kernel scope link src 192.168.1.42"""
+explain = "Tout ce qui n'est pas dans 192.168.1.0/24 part vers 192.168.1.1, la passerelle."
+[[lessons.exercise.mistakes]]
+pattern = 'route( -n)?'
+explain = "route est l'ancien outil (net-tools). Utilisez ip route."
+[[lessons.quiz]]
+question = "Que signifie « default via 192.168.1.1 » ?"
+choices = ["Le DNS est 192.168.1.1", "Le trafic non local passe par 192.168.1.1", "Votre IP est 192.168.1.1"]
+answer = 1
+explanation = "C'est la route par défaut : la passerelle qui relaie vers les autres réseaux."
+[[lessons.quiz]]
+question = "Quel outil montre les routeurs intermédiaires vers une destination ?"
+choices = ["tracepath", "ss", "dig"]
+answer = 0
+explanation = "tracepath (ou traceroute) joue sur le TTL pour révéler chaque saut."

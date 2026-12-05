@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Version=1.5
+Name=File Center
+GenericName=Accès rapide aux fichiers
+Comment=Fichiers récents, dossiers favoris, aperçu rapide et espace disque ; ouvre Dolphin
+Exec=sunflower-files
+Icon=sunflower-files
+Terminal=false
+StartupNotify=true
+Categories=Utility;
+Keywords=fichiers;récents;aperçu;disque;dolphin;

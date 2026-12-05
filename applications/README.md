@@ -169,6 +169,41 @@ Les sorties analysées sont lues avec `LC_ALL=C` ; chaque action passe par l'ape
   snapshot-list / snapshot-create-as), `virt-install --boot uefi` depuis une ISO choisie, virt-manager,
   module `virtualization`.
 
+### Learning Lab, Project Studio, AI Lab, Cybersecurity Lab, File Center, Terminal
+
+Lanceurs `sunflower-learning`, `-studio`, `-ailab`, `-cyberlab`, `-files`, `-terminal` ; chaînes dans
+`<app>/strings_fr.py` ; tests `tests/test_{learning,studio,ailab,cyberlab,files,terminal}.py` et
+`tests/test_qml_smoke_labs.py`. Aucune réimplémentation d'outil existant :
+
+* **Learning Lab** (`learning-lab`) : cours en données (`courses/*.toml`, schéma validé par
+  `learning_bridge.validate_course` : Linux/terminal, Git, réseau TCP/IP, Python — 4 × 5 leçons avec
+  explication, exemple, exercice, solution, quiz corrigé). **Exercices simulés : la saisie n'est jamais
+  exécutée** ; elle est comparée à des expressions régulières (`accept` → sortie écrite dans le cours,
+  `mistakes` → explication de l'erreur) et les commandes dangereuses (`rm -rf /`, `dd of=/dev/…`,
+  `curl | sh`…) sont expliquées, pas lancées. Progression, XP et badges (calculés à partir des faits
+  enregistrés) dans `~/.local/share/sunflower/learning.json`. « Demander à l'IA » : client Ollama de
+  l'AI Center, local uniquement, si le service répond.
+* **Project Studio** (`project-studio`) : pas un IDE. Ouvre/crée un dossier (`cargo new`,
+  `python3 -m venv`, `meson init`, `npm create vite`), détecte le type, lance compilation/tests via
+  l'aperçu de commandes (projet désigné explicitement : `--manifest-path`, `make -C`, `git -C`…),
+  `git status/log/commit` par le CLI, ouvre dans code/codium/kate/kwrite, Konsole, Dolphin.
+  « Comprendre » : résumé local ; explication facultative par Ollama local (structure + README, jamais le code).
+* **AI Lab** (`ai-lab`) : `core.hw`, CUDA (`nvidia-smi`), ROCm (`rocminfo`), Vulkan (`vulkaninfo --summary`) ;
+  table `core.ai` marquée « estimation » ; banc d'essai réel `/api/generate` → jetons/s =
+  `eval_count / eval_duration` d'Ollama (refus si les compteurs manquent), résultats
+  `~/.local/share/sunflower/ailab/benchmarks.json`, export CSV.
+* **Cybersecurity Lab** (`cybersecurity-lab`) : bandeau légal + acceptation obligatoire ; modules
+  `cybersecurity` et `network-tools` via `SfModulesPanel` ; ateliers nmap (cible validée : boucle locale ou
+  réseau privé ≤ 256 adresses, pas de nom d'hôte), John (empreintes MD5 d'entraînement, pot isolé), YARA
+  (règle éditable, échantillons générés), file/strings/binwalk. Outils réels, sans privilège, après aperçu.
+* **File Center** (`file-center`) : **Dolphin reste le gestionnaire de fichiers** ; ceci est un compagnon :
+  dossiers standard + favoris, récents (`recently-used.xbel`), aperçu image/texte/PDF (QtPdf si présent),
+  occupation des volumes (`QStorageInfo`, même source statfs que `df`, sans analyse de texte).
+* **Terminal** (`terminal`) : pas d'émulateur ; profils Konsole (`~/.local/share/konsole/*.profile`,
+  défaut dans `konsolerc`), thèmes `Sunflower-Sombre/Clair.colorscheme` générés depuis `tokens.json`, hôtes de
+  `~/.ssh/config` ouverts par `konsole -e ssh <alias>`, mode pédagogique : man, tldr et `help` de bash sur le
+  **nom** de la commande — la commande elle-même (ni son `--help`) n'est jamais lancée.
+
 ## Ajouts faits dans sunflower-core (rétrocompatibles)
 
 * `pkg.py` : `SearchResult`, `parse_pacman_ss`, `parse_flatpak_search` (+

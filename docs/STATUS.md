@@ -29,25 +29,25 @@ Machine de développement : MacBook M1, sans Docker ni QEMU → **aucune ISO con
 | Toolbox | 🧪 | |
 | Mises à jour sans réinstallation | 🧪 | `sunflower update` + page du Welcome et du System Center ; script root testé en syntaxe, jamais lancé sur CachyOS |
 | Chiffrement + effacement après 5 échecs (options) | 🧪 | chiffrement : installateur CachyOS ; effacement **testé en CI sur un vrai volume LUKS2** (2 scénarios OK), jamais au démarrage réel |
-| Learning Lab | ⬜ | |
-| Project Studio | ⬜ | |
+| Learning Lab | 🧪 | 4 cours × 5 leçons, exercices simulés (jamais exécutés) ; tests |
+| Project Studio | 🧪 | modèles via les vrais outils, build/test/git ; tests |
 | Network Center | 🧪 | Réseau : ip, nmcli, diagnostics ; tests sur sorties écrites à la main |
-| Cybersecurity Lab | ⬜ | module de paquets prêt |
+| Cybersecurity Lab | 🧪 | labos limités aux réseaux privés, avertissement légal ; tests |
 | Windows Center | 🧪 | préfixes Wine, Bottles ; tests sur fixtures |
 | Virtualization Center | 🧪 | KVM / libvirt / virt-install ; tests sur fixtures |
-| AI Lab | ⬜ | |
+| AI Lab | 🧪 | compatibilité (estimation) + vraie mesure tokens/s via Ollama ; testé contre un faux serveur |
 | Gaming Center | 🧪 | lanceurs, profils d'énergie, MangoHud ; tests sur fixtures |
 | Security Center | 🧪 | pare-feu, ports, services, lynis/clamav ; tests sur fixtures |
 | Backup Center | 🧪 | restic (+ check systématique), snapper ; tests sur fixtures |
-| File Center | ⬜ | Dolphin configuré, pas d'appli Sunflower |
-| Terminal | ⬜ | Konsole par défaut |
+| File Center | 🧪 | compagnon de Dolphin : favoris, récents, aperçus ; tests |
+| Terminal | 🧪 | profils et couleurs Konsole, SSH, mode explication ; tests |
 | Installateur (Calamares + profils) | 🧪 | moteur CachyOS, interface Sunflower, bureau imposé ; jamais lancé jusqu'au bout |
 | Image Live | 🧪 | construite en CI (GitHub Actions), jamais démarrée |
 | ISO installable | 🧪 | construite en CI avec le dépôt `[sunflower]` ; démarrage et installation non testés |
 | Scripts de build | ✅ | build-iso.sh a produit l'ISO en CI |
 | Paquets (PKGBUILD) | ✅ | makepkg réussi sur Arch Linux en CI (GitHub Actions) |
 | Dépôt pacman `[sunflower]` publié | ✅ | release « repo » du dépôt GitHub, mise à jour à chaque push (paquets non signés) |
-| Tests automatisés | ✅ | 27 (core, aussi lancés sur Arch en CI) + 64 (applications) |
+| Tests automatisés | ✅ | 27 (core, aussi lancés sur Arch en CI) + 122 (applications) |
 | Documentation | ✅ | |
 | Roadmap | ✅ | |
 | Rapport de compatibilité | 🧪 | écrit, aucun résultat matériel |

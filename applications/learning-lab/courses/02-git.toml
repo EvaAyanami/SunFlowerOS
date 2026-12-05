@@ -1,0 +1,171 @@
+# Cours Learning Lab : Git. Commandes simulées, jamais exécutées.
+id = "git"
+title = "Git, l'historique de vos projets"
+description = "Créer un dépôt, enregistrer des versions, lire l'historique, travailler en branches."
+glyph = "⑂"
+
+[[lessons]]
+id = "init"
+title = "Créer un dépôt"
+explanation = """Git enregistre l'historique d'un dossier. git init transforme le dossier courant \
+en dépôt : il crée un sous-dossier caché .git qui contient tout l'historique. Avant le premier \
+enregistrement, indiquez votre identité avec git config --global user.name et user.email."""
+example = """$ git init
+Dépôt Git vide initialisé dans /home/eleve/site/.git/"""
+[lessons.exercise]
+kind = "terminal"
+prompt = "Transformez le dossier courant en dépôt Git."
+hint = "Deux mots : git et le verbe « initialiser » en anglais, abrégé."
+solution = 'git init'
+[[lessons.exercise.accept]]
+pattern = 'git init( \.)?'
+output = "Dépôt Git vide initialisé dans /home/eleve/site/.git/"
+explain = "Le dossier .git contient désormais la base de l'historique. Supprimer .git supprime l'historique."
+[[lessons.exercise.mistakes]]
+pattern = 'git (start|new|create).*'
+explain = "Cette sous-commande n'existe pas. La bonne est git init."
+[[lessons.quiz]]
+question = "Où Git stocke-t-il l'historique d'un projet ?"
+choices = ["Sur un serveur obligatoirement", "Dans le dossier caché .git", "Dans ~/.gitconfig"]
+answer = 1
+explanation = "Git est décentralisé : tout l'historique est local, dans .git. Un serveur (remote) est facultatif."
+[[lessons.quiz]]
+question = "À quoi sert git config --global user.email ?"
+choices = ["Recevoir des notifications", "Signer chaque commit avec votre adresse", "Créer un compte GitHub"]
+answer = 1
+explanation = "Chaque commit enregistre un auteur (nom + adresse). Aucun compte en ligne n'est créé."
+
+[[lessons]]
+id = "status"
+title = "Voir l'état"
+explanation = """git status est la commande à lancer en cas de doute : elle indique la branche \
+courante, les fichiers modifiés, ceux qui sont prêts à être enregistrés (indexés) et les \
+fichiers non suivis."""
+example = """$ git status
+Sur la branche main
+Fichiers non suivis:
+  index.html"""
+[lessons.exercise]
+kind = "terminal"
+prompt = "Affichez l'état du dépôt."
+hint = "git suivi du mot anglais pour « état »."
+solution = 'git status'
+[[lessons.exercise.accept]]
+pattern = 'git status( -s| --short)?'
+output = """Sur la branche main
+Fichiers non suivis:
+  (utilisez "git add <fichier>..." pour inclure dans ce qui sera validé)
+	index.html
+	style.css"""
+explain = "Deux fichiers ne sont pas encore suivis par Git : il faudra les ajouter avec git add."
+[[lessons.quiz]]
+question = "Un fichier « non suivi » est un fichier…"
+choices = ["que Git ignore définitivement", "que Git voit mais n'a jamais enregistré", "supprimé"]
+answer = 1
+explanation = "Il existe dans le dossier mais n'a jamais été ajouté. Pour l'ignorer vraiment : .gitignore."
+[[lessons.quiz]]
+question = "Que montre git status -s ?"
+choices = ["Un résumé court, une ligne par fichier", "Seulement les fichiers supprimés", "La taille du dépôt"]
+answer = 0
+explanation = "-s (short) affiche des codes à deux lettres, par exemple ?? pour non suivi, M pour modifié."
+
+[[lessons]]
+id = "commit"
+title = "Enregistrer une version"
+explanation = """Enregistrer se fait en deux temps : git add choisit les changements (l'index), \
+puis git commit -m "message" crée la version. Un bon message dit pourquoi, au présent : \
+« Ajoute la page d'accueil »."""
+example = """$ git add index.html
+$ git commit -m "Ajoute la page d'accueil"
+[main (commit racine) 3f2a1c9] Ajoute la page d'accueil
+ 1 file changed, 12 insertions(+)"""
+[lessons.exercise]
+kind = "terminal"
+prompt = "Les fichiers sont déjà ajoutés. Créez un commit avec le message « Premier jet »."
+hint = "git commit et l'option du message, avec des guillemets."
+solution = 'git commit -m "Premier jet"'
+[[lessons.exercise.accept]]
+pattern = '''git commit -m ["']Premier jet["']'''
+output = """[main (commit racine) 3f2a1c9] Premier jet
+ 2 files changed, 30 insertions(+)"""
+explain = "La version est enregistrée avec l'identifiant 3f2a1c9 (un extrait de son empreinte SHA)."
+[[lessons.exercise.mistakes]]
+pattern = 'git commit'
+explain = "Sans -m, Git ouvre un éditeur pour écrire le message. Ici, donnez-le directement avec -m \"Premier jet\"."
+[[lessons.exercise.mistakes]]
+pattern = '''git commit -m Premier jet'''
+explain = "Sans guillemets, le shell coupe le message en deux mots : Git verrait « jet » comme un fichier."
+[[lessons.quiz]]
+question = "Que fait git add ?"
+choices = ["Envoie sur le serveur", "Prépare des changements pour le prochain commit", "Crée une branche"]
+answer = 1
+explanation = "git add place les changements dans l'index ; git commit les enregistre ; git push les envoie."
+[[lessons.quiz]]
+question = "Lequel est le meilleur message de commit ?"
+choices = ["modifs", "Corrige le calcul de la TVA arrondie", "aaa"]
+answer = 1
+explanation = "Un message précis aide à retrouver pourquoi un changement a été fait."
+
+[[lessons]]
+id = "log"
+title = "Lire l'historique"
+explanation = """git log liste les commits, du plus récent au plus ancien. --oneline les résume \
+sur une ligne, --graph dessine les branches. git show <id> détaille un commit, git diff montre \
+les changements pas encore enregistrés."""
+example = """$ git log --oneline
+a41c2e0 Ajoute le style
+3f2a1c9 Premier jet"""
+[lessons.exercise]
+kind = "terminal"
+prompt = "Affichez l'historique, un commit par ligne."
+hint = "git log avec une option qui signifie « une ligne »."
+solution = 'git log --oneline'
+[[lessons.exercise.accept]]
+pattern = 'git log --oneline( --graph)?( -n ?\d+)?'
+output = """a41c2e0 (HEAD -> main) Ajoute le style
+3f2a1c9 Premier jet"""
+explain = "HEAD -> main indique où vous êtes : sur la branche main, au commit a41c2e0."
+[[lessons.exercise.mistakes]]
+pattern = 'git log'
+explain = "Ça marche, mais l'affichage est long. Essayez l'option --oneline."
+[[lessons.quiz]]
+question = "Que désigne HEAD ?"
+choices = ["Le premier commit", "Le commit (ou la branche) où vous êtes", "Le serveur distant"]
+answer = 1
+explanation = "HEAD pointe vers la position actuelle, en général la dernière version de la branche courante."
+[[lessons.quiz]]
+question = "Quelle commande montre les changements non encore indexés ?"
+choices = ["git diff", "git log", "git show"]
+answer = 0
+explanation = "git diff compare le dossier de travail à l'index ; git diff --staged compare l'index au dernier commit."
+
+[[lessons]]
+id = "branches"
+title = "Les branches"
+explanation = """Une branche est une ligne de travail indépendante. git switch -c idee crée la \
+branche idee et s'y place ; git switch main revient sur main ; git merge idee intègre ensuite \
+les changements. (L'ancienne syntaxe est git checkout -b idee.)"""
+example = """$ git switch -c menu
+Basculement sur la nouvelle branche 'menu'"""
+[lessons.exercise]
+kind = "terminal"
+prompt = "Créez une branche nommée contact et placez-vous dessus, en une commande."
+hint = "git switch avec l'option de création (ou l'ancienne forme avec checkout)."
+solution = 'git switch -c contact'
+[[lessons.exercise.accept]]
+pattern = 'git (switch -c|switch --create|checkout -b) contact'
+output = "Basculement sur la nouvelle branche 'contact'"
+explain = "Vos prochains commits iront sur contact ; main reste intacte jusqu'à la fusion."
+[[lessons.exercise.mistakes]]
+pattern = 'git branch contact'
+explain = "La branche est créée, mais vous êtes resté sur main. Ajoutez git switch contact, ou utilisez git switch -c."
+[[lessons.quiz]]
+question = "Pourquoi travailler dans une branche ?"
+choices = ["Pour aller plus vite", "Pour essayer sans toucher à la version principale", "C'est obligatoire"]
+answer = 1
+explanation = "La branche isole un travail en cours ; on la fusionne quand il est prêt, ou on l'abandonne."
+[[lessons.quiz]]
+question = "Quelle commande intègre la branche idee dans la branche courante ?"
+choices = ["git merge idee", "git add idee", "git push idee"]
+answer = 0
+explanation = "git merge combine l'historique de idee avec celui de la branche courante."

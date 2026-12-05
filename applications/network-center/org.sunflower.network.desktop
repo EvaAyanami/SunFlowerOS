@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Version=1.5
+Name=Réseau Sunflower
+GenericName=Centre réseau
+Comment=Interfaces, DNS, Wi-Fi, VPN et diagnostics réseau
+Exec=sunflower-network
+Icon=sunflower-network
+Terminal=false
+StartupNotify=true
+Categories=System;Network;
+Keywords=réseau;wifi;dns;ip;ping;vpn;diagnostic;

@@ -45,7 +45,9 @@ def session() -> dict[str, str]:
 
 
 APPS = {"welcome": "welcome-center", "system": "system-center", "software": "software-center",
-        "debug": "debug-center", "ai": "ai-center", "toolbox": "toolbox"}
+        "debug": "debug-center", "ai": "ai-center", "toolbox": "toolbox",
+        "network": "network-center", "backup": "backup-center", "security": "security-center",
+        "gaming": "gaming-center", "windows": "windows-center", "virt": "virtualization-center"}
 
 
 def launch_app(short: str) -> bool:

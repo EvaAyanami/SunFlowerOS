@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Version=1.5
+Name=Sécurité Sunflower
+GenericName=Centre de sécurité
+Comment=État de sécurité du système, audit Lynis et analyse ClamAV
+Exec=sunflower-security
+Icon=sunflower-security
+Terminal=false
+StartupNotify=true
+Categories=System;Security;
+Keywords=sécurité;pare-feu;ports;audit;lynis;clamav;antivirus;

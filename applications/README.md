@@ -141,6 +141,34 @@ arrière-plan ; vérification en temps constant), générateur de mots de passe 
 entropie affichée), convertisseur d'unités (longueur, masse, température, données SI/IEC,
 vitesse, durée), QR code **seulement si** le module `qrcode` est importable (sinon message).
 
+### Centres Réseau, Sauvegardes, Sécurité, Jeux, Windows, Virtualisation
+Même structure (`main.py`, `<x>_bridge.py`, `qml/Main.qml`, `org.sunflower.<x>.desktop`, lanceur
+`bin/sunflower-<x>`) ; leurs chaînes sont dans `<app>/strings_fr.py`, fusionnées dans `Tr` par `main.py`.
+Les sorties analysées sont lues avec `LC_ALL=C` ; chaque action passe par l'aperçu de commande.
+
+* **Réseau** (`network-center`, `sunflower-network`) : `ip -j addr/route`, `resolvectl dns` (repli
+  `/etc/resolv.conf`), Wi-Fi et VPN via `nmcli -t`, diagnostics `ping` / `traceroute` (repli `mtr`) /
+  `dig` / `iperf3` vers un hôte saisi (aucun serveur par défaut), connexion VPN `nmcli connection up|down`,
+  édition dans le KCM `kcm_networkmanagement`.
+* **Sauvegardes** (`backup-center`, `sunflower-backup`) : restic sur un dossier choisi (`init`,
+  `backup` **toujours suivi de** `check`, `snapshots --json`, `restore --verify`), mot de passe jamais en
+  ligne de commande (fichier 0600 temporaire / `RESTIC_PASSWORD`), mémorisé seulement via `keyring` ;
+  `snapper list` (ou `pkexec snapper list`). Réglages : `~/.config/sunflower/backup.json`.
+* **Sécurité** (`security-center`, `sunflower-security`) : `checkupdates`, pare-feu détecté (ufw /
+  firewalld / nftables + `systemctl is-active`), `systemctl --failed`, `ss -tulpnH`, `getent group wheel`,
+  `lsblk` (volumes `crypt`), `last` ; `pkexec lynis audit system`, `clamscan -r -i`, `pkexec freshclam` ;
+  installation via le module `cybersecurity`.
+* **Jeux** (`gaming-center`, `sunflower-gaming`) : Steam / Lutris / Heroic / Bottles (natif ou Flatpak),
+  module `gaming`, `powerprofilesctl`, `gamemoded -s`, MangoHud (option Steam à copier, ou `MANGOHUD=1`
+  dans `~/.config/environment.d/sunflower-mangohud.conf`), carte graphique via `SfDriversPanel`.
+* **Windows** (`windows-center`, `sunflower-windows`) : préfixes `~/.wine` et
+  `$XDG_DATA_HOME/wineprefixes/*`, création `wineboot --init`, lancement `.exe`/`.msi`, `winecfg`,
+  `winetricks -q`, mise à la **corbeille** d'un préfixe (après confirmation), ouverture de Bottles.
+* **Virtualisation** (`virtualization-center`, `sunflower-virt`) : `/dev/kvm`, drapeaux `vmx`/`svm`,
+  `systemd-detect-virt`, `virsh -c qemu:///system` (list, start, shutdown, destroy confirmé,
+  snapshot-list / snapshot-create-as), `virt-install --boot uefi` depuis une ISO choisie, virt-manager,
+  module `virtualization`.
+
 ## Ajouts faits dans sunflower-core (rétrocompatibles)
 
 * `pkg.py` : `SearchResult`, `parse_pacman_ss`, `parse_flatpak_search` (+

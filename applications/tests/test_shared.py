@@ -1,6 +1,7 @@
 """sunflower_ui : jetons, chaînes, file de commandes, ponts partagés."""
 import json
 import re
+import runpy
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -50,6 +51,8 @@ class Strings(unittest.TestCase):
 
     def test_every_key_used_exists(self):
         keys = set(strings_fr.STRINGS)
+        for f in H.APPS.glob("*/strings_fr.py"):          # chaînes propres à une application
+            keys |= set(runpy.run_path(str(f))["STRINGS"])
         missing = set()
         for f in H.APPS.rglob("*.qml"):
             missing |= {k for k in re.findall(r"\bTr\.([A-Za-z0-9_]+)", f.read_text()) if k not in keys}

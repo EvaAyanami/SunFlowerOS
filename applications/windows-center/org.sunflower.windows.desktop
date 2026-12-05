@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Version=1.5
+Name=Compatibilité Windows Sunflower
+GenericName=Préfixes Wine
+Comment=Préfixes Wine, programmes Windows et Winetricks
+Exec=sunflower-windows
+Icon=sunflower-windows
+Terminal=false
+StartupNotify=true
+Categories=System;Emulator;
+Keywords=windows;wine;winetricks;exe;msi;bottles;préfixe;

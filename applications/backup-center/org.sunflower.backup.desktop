@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Version=1.5
+Name=Sauvegardes Sunflower
+GenericName=Centre de sauvegarde
+Comment=Sauvegardes restic vérifiées et instantanés Btrfs
+Exec=sunflower-backup
+Icon=sunflower-backup
+Terminal=false
+StartupNotify=true
+Categories=System;Archiving;
+Keywords=sauvegarde;backup;restic;restauration;snapper;btrfs;

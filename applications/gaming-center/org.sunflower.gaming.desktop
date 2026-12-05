@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Version=1.5
+Name=Jeux Sunflower
+GenericName=Centre de jeu
+Comment=Lanceurs de jeux, profils de performance, GameMode et MangoHud
+Exec=sunflower-gaming
+Icon=sunflower-gaming
+Terminal=false
+StartupNotify=true
+Categories=Game;Settings;
+Keywords=jeux;gaming;steam;lutris;heroic;gamemode;mangohud;performance;

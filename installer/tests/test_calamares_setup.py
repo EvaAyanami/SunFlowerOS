@@ -71,6 +71,7 @@ class DesktopLock(unittest.TestCase):
             self.assertNotIn("GNOME", groups)
             self.assertNotIn("Hyprland", groups)
             self.assertIn("Printing-Support", groups)
+            self.assertNotIn("CachyOS", groups)
             kde = groups.split('- name: "KDE-Desktop"')[1].split("- name:")[0]
             self.assertIn("  hidden: true", kde)
             self.assertIn("  selected: true", kde)

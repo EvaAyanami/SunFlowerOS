@@ -148,7 +148,9 @@ def lock_groups(netinstall_yaml: str, desktops: set[str]) -> str:
             b = [re.sub(r"^  (hidden|selected):\s*false\s*$", r"  \1: true", l) for l in b]
             if "  hidden: true" not in b or "  selected: true" not in b:
                 raise SetupError(f"groupe {KEPT_DESKTOP} : clés hidden/selected introuvables")
-        out += b
+        # Libellés visibles uniquement (les paquets restent ceux de CachyOS).
+        out += [l.replace("CachyOS", "Sunflower OS") if re.match(r"^(- name|  description)\s*:", l) else l
+                for l in b]
     if not kept:
         raise SetupError(f"groupe netinstall {KEPT_DESKTOP} introuvable")
     return "\n".join(out) + "\n"

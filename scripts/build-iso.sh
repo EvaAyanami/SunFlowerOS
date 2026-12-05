@@ -235,8 +235,7 @@ apply_overlay() {
     msg2 "Calamares : branding « sunflower »"
     local brand="$air/usr/share/calamares/branding/sunflower"
     install -d "$brand"
-    install -m644 "$REPO_ROOT/installer/calamares/branding/sunflower/branding.desc" \
-        "$REPO_ROOT/installer/calamares/branding/sunflower/show.qml" "$brand/"
+    install -m644 "$REPO_ROOT"/installer/calamares/branding/sunflower/{branding.desc,show.qml,stylesheet.qss,calamares-sidebar.qml,calamares-navigation.qml} "$brand/"
     local logo welcome
     logo="$(first_existing "$REPO_ROOT/assets/branding/logo-symbol.svg" \
                            "$REPO_ROOT/assets/icons/src/sunflower-welcome.svg")" ||

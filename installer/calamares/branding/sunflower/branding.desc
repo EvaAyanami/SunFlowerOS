@@ -11,11 +11,13 @@ welcomeStyleCalamares: false
 welcomeExpandingLogo: true
 
 windowExpanding: normal
-windowSize: 1024px,620px
+windowSize: 1080px,680px
 windowPlacement: center
 
-sidebar: widget
-navigation: widget
+# Barre latérale et boutons en QML (calamares-sidebar.qml / calamares-navigation.qml), pages
+# « widgets » habillées par stylesheet.qss : l'installateur a l'apparence de Sunflower OS.
+sidebar: qml,left
+navigation: qml,bottom
 
 strings:
     productName: "Sunflower OS"
@@ -42,8 +44,8 @@ slideshowAPI: 2
 
 # Couleurs : assets/branding/tokens.json (graphite / or / texte clair).
 style:
-    SidebarBackground: "#16181D"
-    SidebarText: "#F3F1EC"
+    SidebarBackground: "#EFECE5"
+    SidebarText: "#5B5F68"
     SidebarTextCurrent: "#16181D"
     SidebarBackgroundCurrent: "#F5B700"
 

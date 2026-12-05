@@ -7,7 +7,7 @@ dans le README à partir de ce tableau : ✅ = 1 point, 🧪 = ½ point, ⬜ = 0
 - 🧪 écrit, mais testé seulement hors Linux (macOS) ou par validation de syntaxe : **jamais exécuté sur CachyOS**
 - ⬜ pas commencé (ou seulement préparé)
 
-Machine de développement : MacBook M1, sans Docker ni QEMU → **aucune ISO construite, aucun démarrage testé.**
+ISO construite en CI (GitHub Actions) et démarrée dans QEMU (UEFI + BIOS) avec captures ; installation complète et matériel réel **non testés**.
 
 | Livrable | État | Détail |
 |---|---|---|
@@ -18,8 +18,8 @@ Machine de développement : MacBook M1, sans Docker ni QEMU → **aucune ISO con
 | Icônes des applications | ✅ | 18 icônes, 16 → 512 px |
 | Fonds d'écran | ✅ | 3 fonds |
 | Bureau Plasma (layouts, couleurs, raccourcis) | 🧪 | layouts exécutés contre une API Plasma simulée |
-| Dock | 🧪 | panneau Plasma configuré + réglages via System Center |
-| Barre supérieure | 🧪 | |
+| Dock | ✅ | visible au démarrage réel de l'ISO (QEMU, CI) : [capture](screenshots/live-desktop.png) |
+| Barre supérieure | ✅ | visible au démarrage réel de l'ISO (QEMU, CI) |
 | Centre de contrôle | 🧪 | zone de notification Plasma (native), non personnalisée |
 | Welcome Center | 🧪 | tests + captures ; commandes système jamais exécutées |
 | System Center | 🧪 | |
@@ -42,7 +42,7 @@ Machine de développement : MacBook M1, sans Docker ni QEMU → **aucune ISO con
 | File Center | 🧪 | compagnon de Dolphin : favoris, récents, aperçus ; tests |
 | Terminal | 🧪 | profils et couleurs Konsole, SSH, mode explication ; tests |
 | Installateur (Calamares + profils) | 🧪 | moteur CachyOS, interface Sunflower, bureau imposé ; jamais lancé jusqu'au bout |
-| Image Live | 🧪 | construite en CI (GitHub Actions), jamais démarrée |
+| Image Live | ✅ | démarre en UEFI et BIOS (QEMU, CI) jusqu'au bureau Sunflower ; écran Plymouth : [capture](screenshots/live-boot-plymouth.png) |
 | ISO installable | 🧪 | construite en CI avec le dépôt `[sunflower]` ; démarrage et installation non testés |
 | Scripts de build | ✅ | build-iso.sh a produit l'ISO en CI |
 | Paquets (PKGBUILD) | ✅ | makepkg réussi sur Arch Linux en CI (GitHub Actions) |

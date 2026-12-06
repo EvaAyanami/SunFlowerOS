@@ -33,6 +33,24 @@ def qmp(sock_path: str, cmd: dict) -> dict:
         return r
 
 
+KEYS = {" ": "spc", "-": "minus", "/": "slash", ">": "shift-dot", ";": "semicolon", "\n": "ret"}
+
+
+def type_text(sock: str, text: str) -> None:
+    for ch in text:
+        key = KEYS.get(ch) or (f"shift-{ch.lower()}" if ch.isupper() else ch)
+        qmp(sock, {"execute": "human-monitor-command", "arguments": {"command-line": f"sendkey {key}"}})
+        time.sleep(0.15)
+
+
+def dump_journal(sock: str) -> None:
+    """Pas de bureau : dans la console de secours, envoie le journal vers le port série (serial.log)."""
+    type_text(sock, "\n")
+    time.sleep(5)
+    type_text(sock, "systemctl --failed --no-pager >/dev/ttyS0; journalctl -b --no-pager >/dev/ttyS0\n")
+    time.sleep(45)
+
+
 def distinct_colors(ppm: Path) -> int:
     """Nombre de couleurs distinctes (échantillonnées) d'une image PPM P6."""
     data = ppm.read_bytes()
@@ -61,6 +79,7 @@ def main() -> int:
     sock = str(out / "qmp.sock")
     args = ["qemu-system-x86_64", "-m", "6144", "-smp", "4", "-cdrom", a.iso, "-boot", "d",
             "-device", "virtio-vga", "-display", "none", "-qmp", f"unix:{sock},server,nowait",
+            "-serial", f"file:{out / 'serial.log'}",
             "-device", "virtio-net-pci,netdev=n0", "-netdev", "user,id=n0"]
     if os.path.exists("/dev/kvm"):
         args += ["-enable-kvm", "-cpu", "host"]
@@ -80,6 +99,8 @@ def main() -> int:
             qmp(sock, {"execute": "screendump", "arguments": {"filename": str(shot.resolve())}})
             colors = distinct_colors(shot)
             print(f"minute {minute} : capture {shot.name}, {colors} couleurs", flush=True)
+        if colors < 8:
+            dump_journal(sock)
     finally:
         vm.kill()
     if shutil.which("convert"):

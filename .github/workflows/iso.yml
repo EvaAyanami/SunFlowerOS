@@ -130,4 +130,6 @@ jobs:
         if: always()
         with:
           name: boot-shots-${{ matrix.mode }}
-          path: shots/*.png
+          path: |
+            shots/*.png
+            shots/*.log

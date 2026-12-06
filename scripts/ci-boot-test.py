@@ -77,7 +77,11 @@ def main() -> int:
     a = ap.parse_args()
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
     sock = str(out / "qmp.sock")
+    disk = out / "disk.raw"              # disque vide (fichier creux) : l'installateur en exige un
+    with disk.open("wb") as f:
+        f.truncate(40 * 1024**3)
     args = ["qemu-system-x86_64", "-m", "6144", "-smp", "4", "-cdrom", a.iso, "-boot", "d",
+            "-drive", f"file={disk},format=raw,if=virtio",
             "-device", "virtio-vga", "-display", "none", "-qmp", f"unix:{sock},server,nowait",
             "-serial", f"file:{out / 'serial.log'}",
             "-device", "virtio-net-pci,netdev=n0", "-netdev", "user,id=n0"]
@@ -102,7 +106,8 @@ def main() -> int:
         if colors < 8:
             dump_journal(sock)
     finally:
-        vm.kill()
+        vm.kill(); vm.wait()
+        disk.unlink()
     if shutil.which("convert"):
         for p in out.glob("*.ppm"):
             subprocess.run(["convert", str(p), str(p.with_suffix(".png"))], check=False)

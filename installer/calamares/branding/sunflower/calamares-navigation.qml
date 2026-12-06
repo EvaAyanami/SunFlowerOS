@@ -21,7 +21,7 @@ Rectangle {
         font.pixelSize: 14
         font.weight: primary ? Font.DemiBold : Font.Normal
         contentItem: Text {
-            text: b.text; font: b.font
+            text: b.text.replace("&", ""); font: b.font
             color: !b.enabled ? "#A4A8B1" : b.primary ? "#16181D" : "#16181D"
             horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter
         }

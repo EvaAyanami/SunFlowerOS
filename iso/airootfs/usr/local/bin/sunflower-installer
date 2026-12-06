@@ -43,6 +43,7 @@ grep -q '^\[sunflower\]' /etc/pacman.conf ||
 } >> "$log"
 
 bar=$(kdialog --title "Installation de Sunflower OS" --progressbar "Préparation de l'installation…" 5) || bar=""
+bar_call showCancelButton false  # le bouton ne fermerait que la fenêtre, pas la préparation
 
 step "Connexion à Internet…"
 nm-online -q -t 60 ||

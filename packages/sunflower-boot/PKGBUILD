@@ -15,8 +15,8 @@
 
 pkgname=sunflower-boot
 pkgver=0.1.0
-pkgrel=1
-pkgdesc="Sunflower OS : écran de démarrage Plymouth"
+pkgrel=2
+pkgdesc="Sunflower OS : écran de démarrage Plymouth et correctif de démarrage en VM"
 arch=('any')
 license=('GPL-3.0-or-later' 'CC-BY-SA-4.0')
 depends=('plymouth')
@@ -35,4 +35,5 @@ package() {
     local dst="$pkgdir/usr/share/plymouth/themes/sunflower"
     install -Dm644 "$src/sunflower.plymouth" "$dst/sunflower.plymouth"
     install -Dm644 -t "$dst" "$src"/*.png
+    install -Dm644 -t "$pkgdir/usr/lib/udev/rules.d" "$startdir/31-sunflower-virtio-gpu.rules"
 }

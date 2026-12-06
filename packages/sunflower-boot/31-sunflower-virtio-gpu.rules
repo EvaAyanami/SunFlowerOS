@@ -1,0 +1,4 @@
+# cachyos-drm-awaiter 15 attend sys-module-virtio_pci.device si la carte graphique est virtio (VM),
+# mais virtio_pci est intégré au noyau (pas d'état « live ») : délai dépassé, puis mode de secours.
+# À retirer quand cachyos-drm-awaiter ignorera les modules intégrés.
+ACTION=="add", SUBSYSTEM=="module", KERNEL=="virtio_pci", TAG+="systemd"

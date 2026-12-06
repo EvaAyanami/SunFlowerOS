@@ -41,7 +41,7 @@ ISO construite en CI (GitHub Actions) et démarrée dans QEMU (UEFI + BIOS) avec
 | Backup Center | 🧪 | restic (+ check systématique), snapper ; tests sur fixtures |
 | File Center | 🧪 | compagnon de Dolphin : favoris, récents, aperçus ; tests |
 | Terminal | 🧪 | profils et couleurs Konsole, SSH, mode explication ; tests |
-| Installateur (Calamares + profils) | 🧪 | moteur CachyOS, interface Sunflower, bureau imposé ; jamais lancé jusqu'au bout |
+| Installateur (Calamares + profils) | 🧪 | moteur CachyOS, interface Sunflower, bureau imposé ; blocage du lanceur au démarrage corrigé (ISO 261205), à revérifier sur la prochaine ISO ; jamais lancé jusqu'au bout |
 | Image Live | ✅ | démarre en UEFI et BIOS (QEMU, CI) jusqu'au bureau Sunflower ; écran Plymouth : [capture](screenshots/live-boot-plymouth.png) |
 | ISO installable | 🧪 | construite en CI avec le dépôt `[sunflower]` ; démarrage et installation non testés |
 | Scripts de build | ✅ | build-iso.sh a produit l'ISO en CI |

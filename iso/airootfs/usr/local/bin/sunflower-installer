@@ -11,12 +11,25 @@ set -euo pipefail
 log="${HOME}/sunflower-install.log"
 mode="online"
 
+bar=""
+bar_call() { [[ -z "$bar" ]] || qdbus6 $bar "$@" >/dev/null 2>&1 || true; }  # $bar = service + chemin
+
 fail() {
+    trap - ERR
+    bar_call close
     echo "sunflower-installer : $*" | tee -a "$log" >&2
-    if command -v kdialog >/dev/null 2>&1; then
-        kdialog --title "Installation de Sunflower OS" --error "$*\n\nJournal : $log" || true
-    fi
+    kdialog --title "Installation de Sunflower OS" --error "$*\n\nJournal : $log" || true
     exit 1
+}
+# Lancé sans terminal : sans ce piège, « set -e » arrêterait le script sans aucun message.
+trap 'fail "arrêt inattendu (ligne $LINENO) : $BASH_COMMAND"' ERR
+
+n=0
+step() {
+    echo "==> $(date -u '+%T') $*" >> "$log"
+    n=$((n + 1))
+    bar_call setLabelText "$*"
+    bar_call Set "" value "$n"
 }
 
 [[ -d /run/archiso ]] || fail "à lancer uniquement depuis la session live de l'ISO."
@@ -29,18 +42,27 @@ grep -q '^\[sunflower\]' /etc/pacman.conf ||
     [[ -d /sys/firmware/efi ]] && echo "########## Firmware : UEFI" || echo "########## Firmware : BIOS"
 } >> "$log"
 
-# Mêmes précautions que calamares-online.sh : trousseaux à jour, horloge synchronisée.
-sudo rm -rf /etc/pacman.d/gnupg
-sudo pacman -Sy --noconfirm archlinux-keyring cachyos-keyring >> "$log" 2>&1 ||
-    fail "mise à jour des trousseaux impossible (connexion Internet ?)"
-sudo pacman-key --init >> "$log" 2>&1
-sudo pacman-key --populate archlinux cachyos >> "$log" 2>&1
+bar=$(kdialog --title "Installation de Sunflower OS" --progressbar "Préparation de l'installation…" 5) || bar=""
+
+step "Connexion à Internet…"
+nm-online -q -t 60 ||
+    fail "pas de connexion Internet. Connectez-vous, puis relancez « Installer Sunflower OS » depuis le menu."
 sudo timedatectl set-ntp true || true
 
+# Ne pas supprimer /etc/pacman.d/gnupg comme calamares-online.sh : c'est un point de montage
+# (tmpfs), rm échoue toujours. pacman-init.service le remplit au démarrage ; start attend sa fin.
+step "Vérification des clés de signature…"
+sudo systemctl start pacman-init.service >> "$log" 2>&1
+sudo pacman -Sy --noconfirm archlinux-keyring cachyos-keyring >> "$log" 2>&1 ||
+    fail "mise à jour des trousseaux impossible"
+sudo pacman-key --populate archlinux cachyos >> "$log" 2>&1
+
+step "Téléchargement de l'installateur…"
 sudo pacman -Sy --noconfirm cachyos-calamares cachyos-installer-libs >> "$log" 2>&1 ||
     fail "installation de cachyos-calamares impossible"
 command -v inxi >/dev/null 2>&1 && inxi -F >> "$log" 2>&1 || true
 
+step "Configuration de l'installateur…"
 sudo cp "/usr/share/calamares/settings_${mode}.conf" /etc/calamares/settings.conf
 sudo /usr/local/bin/sunflower-calamares-setup /etc/calamares/settings.conf >> "$log" 2>&1 ||
     fail "adaptation de la configuration Calamares impossible (structure inattendue)"
@@ -48,4 +70,6 @@ sudo /usr/local/bin/sunflower-calamares-setup /etc/calamares/settings.conf >> "$
 [[ -f /usr/share/calamares/branding/sunflower/branding.desc ]] ||
     fail "branding Calamares Sunflower absent de l'ISO"
 
-exec pkexec-wrapper calamares -D6 >> "$log" 2>&1
+step "Ouverture de l'installateur…"
+bar_call close
+pkexec-wrapper calamares -D6 >> "$log" 2>&1 || fail "l'installateur s'est arrêté avec une erreur"

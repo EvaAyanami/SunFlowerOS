@@ -20,6 +20,7 @@
     - "kdeplasma-addons"
     - "dolphin"
     - "konsole"
+    - "kdialog"
     - "ark"
     - "spectacle"
     - "kde-gtk-config"

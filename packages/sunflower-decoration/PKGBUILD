@@ -9,7 +9,7 @@
 
 pkgname=sunflower-decoration
 pkgver=6.8.4
-pkgrel=1
+pkgrel=2
 pkgdesc="Sunflower OS : décoration de fenêtres aux quatre coins arrondis (Aurorae modifié)"
 arch=('x86_64')
 url="https://invent.kde.org/plasma/aurorae"
@@ -27,9 +27,23 @@ prepare() {
 }
 
 build() {
+    # Le makepkg.conf de CachyOS impose -march=native : compilé sur un serveur AVX-512, le module
+    # faisait planter KWin (SIGILL, écran noir) sur les autres PC. Le dernier -march l'emporte.
+    CFLAGS+=" -march=x86-64 -mtune=generic"
+    CXXFLAGS+=" -march=x86-64 -mtune=generic"
     cmake -B build -S "aurorae-$pkgver" -G Ninja -Wno-dev \
         -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF
     cmake --build build --target aurorae_v2
+}
+
+check() {
+    # Les instructions AVX/AVX-512 commencent toutes par « v » : aucune ne doit rester.
+    local so; so=$(find build -name 'org.sunflower.decoration.so' -print -quit)
+    objdump -d --no-show-raw-insn "$so" > disasm.txt
+    if grep -qP '\tv[a-z]' disasm.txt; then
+        echo "instructions AVX dans $so : le module planterait sur certains PC" >&2
+        return 1
+    fi
 }
 
 package() {

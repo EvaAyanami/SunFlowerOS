@@ -43,7 +43,7 @@ ISO construite en CI (GitHub Actions) et démarrée dans QEMU (UEFI + BIOS) avec
 | Terminal | 🧪 | profils et couleurs Konsole, SSH, mode explication ; tests |
 | Installateur (Calamares + profils) | 🧪 | moteur CachyOS, interface Sunflower, bureau imposé ; s'ouvre seul dans le live en UEFI et BIOS (QEMU, CI) : [capture](screenshots/live-installer.png) ; installation jamais menée jusqu'au bout |
 | Image Live | ✅ | démarre en UEFI et BIOS (QEMU, CI) jusqu'au bureau Sunflower ; écran Plymouth : [capture](screenshots/live-boot-plymouth.png) |
-| ISO installable | 🧪 | construite en CI avec le dépôt `[sunflower]` ; démarrage vérifié, installation complète non testée |
+| ISO installable | 🧪 | construite en CI avec le dépôt `[sunflower]` ; démarrage vérifié en CI, installation complète non testée. **ISO 261207 : écran noir sur les PC sans AVX-512** (module de décoration compilé pour le processeur du serveur, constaté dans UTM) ; corrigé dans sunflower-decoration 6.8.4-2, nouvelle ISO à vérifier |
 | Scripts de build | ✅ | build-iso.sh a produit l'ISO en CI |
 | Paquets (PKGBUILD) | ✅ | makepkg réussi sur Arch Linux en CI (GitHub Actions) |
 | Dépôt pacman `[sunflower]` publié | ✅ | release « repo » du dépôt GitHub, mise à jour à chaque push (paquets non signés) |

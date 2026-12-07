@@ -86,7 +86,8 @@ def main() -> int:
             "-serial", f"file:{out / 'serial.log'}",
             "-device", "virtio-net-pci,netdev=n0", "-netdev", "user,id=n0"]
     if os.path.exists("/dev/kvm"):
-        args += ["-enable-kvm", "-cpu", "host"]
+        # Pas « host » : un binaire compilé en -march=native y passerait et planterait ailleurs (SIGILL).
+        args += ["-enable-kvm", "-cpu", "qemu64,+ssse3,+sse4.1,+sse4.2,+popcnt"]
     if a.mode == "uefi":
         code = next((p for p in OVMF if os.path.exists(p)), None)
         if not code:

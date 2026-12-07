@@ -1,9 +1,13 @@
 # Le bureau Sunflower (KDE Plasma 6)
 
-> **Non testé sur matériel ni en machine virtuelle.** Les noms de clés, d'applets et de
-> raccourcis ci-dessous ont été vérifiés dans le code source de KDE (branches `master` de
-> kwin, plasma-workspace, plasma-desktop, kglobalacceld, kscreenlocker, dolphin au
-> 2026-12-03) ; le rendu réel reste à valider (`scripts/test-iso-qemu.sh`).
+> **Vérifié à l'écran le 2026-12-07** dans une vraie session Plasma 6.8 sans écran physique
+> (banc `.github/workflows/desktop-shots.yml`, rendu logiciel) : îlots, Dock, lanceur, Fichiers,
+> Réglages, Terminal, recherche, thèmes clair et sombre. **Pas encore vérifié** : matériel réel,
+> disposition Classic, gestes, plusieurs écrans, mise à l'échelle.
+
+![Bureau sombre](screenshots/desktop-dark.png)
+![Lanceur](screenshots/desktop-launcher.png)
+![Thème clair](screenshots/desktop-light.png)
 
 Tout ce qui est décrit ici est livré par le paquet **`sunflower-desktop`**
 (sources : `desktop/`). Ce ne sont que des **valeurs par défaut** : l'utilisateur peut tout
@@ -13,21 +17,23 @@ changer dans la Configuration du système, ses réglages (`~/.config`) l'emporte
 
 | Global Theme | Disposition | Pour qui |
 |---|---|---|
-| `org.sunflower.desktop` — **Sunflower** (défaut) | Barre supérieure fine + **Dock** flottant centré en bas | habitués de macOS, écrans larges |
+| `org.sunflower.desktop` — **Sunflower** (défaut) | Deux **îlots** flottants en haut + **Dock** flottant centré en bas | habitués de macOS, écrans larges |
 | `org.sunflower.desktop.classic` — **Sunflower Classic** | Une barre des tâches unique en bas, pleine largeur | habitués de Windows |
 
-**Barre supérieure** (Sunflower) : lanceur d'applications (Kickoff, icône
-`start-here-sunflower` si fournie par `sunflower-branding`, sinon icône KDE) · **menu
-global** de l'application active (`org.kde.plasma.appmenu`) · espace · zone de notification ·
-horloge « jeu. 4 déc. 09:41 » (`dateFormat=custom`, `customDateFormat=ddd d MMM`). Barre fine
-(1,5 `gridUnit`) et toujours translucide (`opacity = "translucent"`, flou derrière).
+**Îlots du haut** : à gauche, le lanceur (`org.sunflower.launcher`), le nom de l'application
+active (`org.sunflower.appname`) et son menu (`org.kde.plasma.appmenu`) ; à droite, l'état du
+système et l'horloge « jeu. 4 déc. 09:41 ». L'horloge n'est pas centrée : un menu long
+(Terminal en français) passait dessous sur un écran de 1440 px.
 
-**Dock** : panneau `lengthMode = "fit"` (largeur = contenu), centré, flottant, toujours
-visible, translucide ; gestionnaire de tâches à icônes avec lanceurs épinglés : Dolphin, navigateur par
-défaut (`preferred://browser`), Konsole, Bienvenue, Logithèque, Centre système, Configuration
-du système. Un lanceur n'est ajouté que si l'application est installée
-(`applicationExists()`). Un widget absent est ignoré (fonction `add()` du script) au lieu
-d'interrompre le script : une erreur à cet endroit laissait le bureau sans barre ni Dock.
+**Lanceur** : une couronne de 8 favoris autour du logo, la recherche et la grille des
+applications. Clic droit sur une application : l'ajouter à la couronne ou l'en retirer. Il
+s'appuie sur `org.kde.plasma.private.kicker`, une API privée de KDE : à revérifier à chaque
+version de Plasma.
+
+**Dock** : `lengthMode = "fit"`, centré, flottant, toujours visible ; icônes de 48 px, une
+« graine » dorée sous l'application active, grise sous les autres applications ouvertes ;
+corbeille à droite. Un lanceur n'est ajouté que si l'application est installée, et un widget
+absent est ignoré au lieu de laisser le bureau sans barre.
 
 Aperçu (rendu hors Plasma par `desktop/tools/render_previews.py`, mêmes SVG que les thèmes) :
 `desktop/previews/sunflower-desktop.png`, `desktop/previews/sunflower-boot.png`.
@@ -111,7 +117,7 @@ loupe / le zoom seulement si ces effets sont activés.
 | `autostart/org.sunflower.ensure-panels.desktop` | Filet de sécurité des panneaux (voir §6) |
 | `dolphinrc` | Infobulles avec aperçu (`ShowToolTips=true`), curseur de zoom (`ShowZoomSlider=true`). Les miniatures sont déjà actives par défaut (`PreviewsShown=true`) |
 
-Couleurs, icônes (`breeze`), curseur (`breeze_cursors`), style (`Breeze`) et fond d'écran
+Couleurs, icônes (`Sunflower`), curseur (`breeze_cursors`), style (`kvantum-dark`) et fond d'écran
 (`Sunflower`, variantes clair/sombre) viennent du Global Theme (`contents/defaults`), que
 Plasma recopie dans `~/.config/kdedefaults/` au démarrage. Schéma par défaut :
 **SunflowerDark** ; aussi fournis : **SunflowerLight**, **SunflowerHighContrast**
@@ -127,12 +133,12 @@ fenêtre (`[MainWindow] State`). Raccourci : **F11**. Dolphin s'en souvient ensu
 
 ## 5. Fenêtres : décoration Sunflower et boutons
 
-Décoration **Aurorae « Sunflower »** (moteur SVG `org.kde.kwin.aurorae.v2`, thèmes
+Décoration **Aurorae « Sunflower »** (moteur `org.sunflower.decoration`, thèmes
 `Sunflower` clair et `Sunflower-Dark` sombre, `/usr/share/aurorae/themes/`) : barre de titre
 fine (24 px) de la couleur de la fenêtre, titre centré, **trois pastilles rondes à gauche**
-(corail = fermer, or = réduire, indigo = agrandir ; symbole au survol du groupe), coins hauts
+(corail = fermer, or = réduire, indigo = agrandir ; symbole au survol du groupe), quatre coins
 arrondis (12 px), liseré d'1 px, ombre douce. Fenêtre inactive : pastilles grises.
-`BorderSize=None` : pas de bordure visible, les zones de redimensionnement invisibles
+`BorderSize=None` et `BorderSizeAuto=false` (sinon KWin ignore la première) : pas de bordure visible, les zones de redimensionnement invisibles
 d'Aurorae restent actives sur les côtés et en bas.
 
 Source unique : `desktop/tools/gen_themes.py` (couleurs lues dans `tokens.json`) ; les SVG
@@ -148,19 +154,30 @@ sunflower-window-buttons right    # retour : sunflower-window-buttons left
 (clés `kwinrc [org.kde.kdecoration2] ButtonsOnLeft/ButtonsOnRight`, rechargement de KWin par
 `qdbus6 org.kde.KWin /KWin reconfigure`).
 
-**Clair / sombre** : la décoration ne suit pas seule le schéma de couleurs ; il faut écrire
-`theme=__aurorae__svg__Sunflower` (clair) ou `__aurorae__svg__Sunflower-Dark` (sombre) dans
-`kwinrc [org.kde.kdecoration2]` en même temps que le schéma (à faire dans
-`sunflower_core.appearance`). **Coins bas** : Aurorae ne les arrondit pas ; il faudrait un
-effet tiers, non inclus (il casse souvent entre deux versions de KWin).
+**Coins ronds** : le paquet `sunflower-decoration` compile le moteur SVG d'Aurorae (KDE) avec un
+petit correctif (`sunflower.patch`) qui demande à KWin d'arrondir la fenêtre, comme Breeze. L'effet
+tiers KDE-Rounded-Corners a été essayé puis écarté : lié à une version exacte de KWin, et écran
+vide en rendu logiciel sur notre banc.
+
+**Clair / sombre** : Réglages → page d'accueil, *Sunflower clair* (`org.sunflower.light`, couleurs
+seules) ou *Sunflower*. `sunflower_core.appearance` change aussi décoration et contrôles.
 
 ### Style Plasma « Sunflower »
 
 `/usr/share/plasma/desktoptheme/Sunflower` (`plasmarc [Theme] name=Sunflower`) : fonds des
 panneaux, du Dock, des menus/fenêtres contextuelles et des infobulles arrondis, translucides
 (flou si KWin le permet, sinon version opaque `solid/`), recolorés par le schéma de couleurs
-(classes `ColorScheme-*`). Les autres éléments (boutons, curseurs, indicateurs de tâches)
-retombent sur Breeze. Fond d'écran par défaut du thème : `Sunflower`.
+(classes `ColorScheme-*`). Boutons, champs, listes, onglets, curseurs, interrupteurs, barres de
+défilement et Dock sont aussi redessinés ; le reste retombe sur Breeze. Fond d'écran par défaut du thème : `Sunflower`.
+
+### Contrôles, icônes et noms
+
+- **Contrôles des applications Qt** : thème Kvantum `Sunflower`, généré par
+  `desktop/tools/gen_kvantum.py` depuis `tokens.json`.
+- **Icônes** : thème `Sunflower` généré par `assets/icons/build_theme.py` (dossiers indigo au
+  pétale d'or, état du système, applications courantes) ; tout le reste vient de Breeze.
+- **Noms** : `sunflower-rename-apps`, lancé par un hook pacman, copie les `.desktop` de KDE dans
+  `/usr/local/share/applications` avec un nom simple (Dolphin → Fichiers, Konsole → Terminal).
 
 ### Démarrage
 
@@ -208,17 +225,12 @@ ls ~/.local/state/sunflower/
 
 ## 7. Points non vérifiés
 
-- **Rien n'a encore tourné sur un vrai Plasma 6.8** : décoration Aurorae, style Plasma,
-  écran de démarrage et Plymouth sont vérifiés par rendu des SVG (Qt) et contre les sources
-  KDE/Plymouth, pas à l'écran.
+- Rendu sur matériel réel et avec un vrai GPU (flou, animations) ; disposition Classic.
 - La cause exacte de l'absence de panneaux observée dans UTM n'a pas pu être reproduite ;
   les deux correctifs (§6) couvrent les causes plausibles.
-- Rendu réel des deux dispositions (hauteurs calculées depuis `gridUnit`, Dock `fit`).
 - Le menu global n'affiche que les menus des applications qui l'exportent (Qt/KDE ;
   GTK seulement via `appmenu-gtk-module`, non installé par défaut).
 - Interaction exacte entre le script de premier démarrage et `cachyos-kde-settings`.
-- Les icônes monochromes `breeze` sur le schéma sombre (Plasma 6 les recolore selon le schéma,
-  attendu mais non observé).
 
 ## 8. Ce qui reste visiblement KDE / Plasma
 
@@ -226,16 +238,8 @@ ls ~/.local/state/sunflower/
 |---|---|
 | « À propos » : versions *KDE Plasma* / *KDE Frameworks* / *Qt* | lignes codées en dur dans kinfocenter |
 | Menus *Aide → À propos de KDE* des applications KDE | KXmlGui, non configurable |
-| Noms d'applications : « KDE Partition Manager », « Configuration du système » et ses pages *Plasma* | renommer demande de copier les `.desktop` entiers dans `/usr/local/share/applications` (pas de surcharge partielle freedesktop), maintenance à chaque mise à jour : non fait |
+| Titres de fenêtres : « — Dolphin », « — Configuration du système » | écrits par les applications elles-mêmes |
 | Écran de verrouillage | thème Breeze de kscreenlocker (fond d'écran Sunflower, mise en page KDE) |
 | Écran de connexion `plasma-login-manager` | réglé par CachyOS (`/etc/plasmalogin.conf`) ; suit probablement le Global Theme (non vérifié) |
-| Indicateurs de tâches du Dock, boutons et curseurs des widgets | éléments Breeze (`tasks.svg`, `button.svg`…) non redessinés |
-| Icônes | Breeze (voir D9 dans `TECHNOLOGY_DECISIONS.md`) |
-
-## Menu des applications
-- **Barre du haut** : menu Plasma (Kickoff) avec l'icône Sunflower et des favoris préconfigurés
-  (navigateur, Welcome, System, Software, Dolphin, Konsole, AI Center, Toolbox — seulement ceux installés).
-- **Dock, en premier** : grille plein écran des applications (« Application Dashboard », paquet
-  `kdeplasma-addons`), pour ceux qui viennent de macOS.
-- Les favoris sont écrits dans la configuration du widget ; Plasma les migre lui-même au premier
-  chargement (`favoritesPortedToKAstats=false`). Non vérifié sur un vrai Plasma.
+| Icônes des pages de Réglages et icônes rares | héritées de Breeze |
+| Curseur de la souris | `breeze_cursors` |

@@ -51,13 +51,13 @@ Chaque décision : options comparées, choix, raison. Licences vérifiées le 20
   Le logo est dessiné en formes SVG (pas de police embarquée). Aucun asset Apple, Zorin ou
   CachyOS n'est copié.
 
-## D9 — Apparence : thèmes maison sur les moteurs KDE, icônes Breeze conservées
-- Décoration **Aurorae** (SVG, moteur de KWin) et **style Plasma** dessinés pour Sunflower,
-  générés depuis `tokens.json` (`desktop/tools/gen_themes.py`) : aucune copie de WhiteSur,
-  de macOS ni d'asset Apple. Pas de décoration compilée (Klassy, etc.) : elle casse à chaque
-  version de KWin.
-- Icônes : **Breeze** conservées. Complètes, maintenues par KDE, déjà installées, et leurs
-  dossiers prennent la couleur d'accent (or Sunflower). Papirus (GPL-3.0) a une identité
-  propre très reconnaissable et ajoute plusieurs centaines de Mo ; un thème d'icônes maison
+## D9 — Apparence : dessin original sur les moteurs KDE
+- Décoration, style Plasma, contrôles **Kvantum** et icônes sont dessinés pour Sunflower et
+  générés depuis `tokens.json` : aucune copie de WhiteSur, de MacTahoe, de macOS ni d'asset Apple.
+- **Kvantum** (GPL-3.0, dépôt Arch) plutôt qu'un style Qt compilé : un SVG et un fichier de
+  réglages suffisent.
+- **Décoration** : Aurorae recompilé avec un correctif court (`sunflower-decoration`), parce que
+  l'original n'arrondit pas les coins bas. Écarté : l'effet KDE-Rounded-Corners (voir DESKTOP.md §5).
+- **Icônes** : thème Sunflower pour ce que l'on voit tous les jours, Breeze pour le reste. Un thème
   complet est hors de portée.
 - Démarrage : Plymouth `two-step` (module fourni par plymouth) plutôt qu'un script Plymouth.

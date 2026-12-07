@@ -1,6 +1,6 @@
 # Icônes d'applications Sunflower
 
-Famille de 18 icônes pour les applications Sunflower OS. Elles suivent une grammaire proche de
+Famille de 31 icônes pour les applications Sunflower OS. Elles suivent une grammaire proche de
 macOS Sonoma (carré à coins continus, un seul glyphe simple, lumière venant du haut, ombre légère),
 avec des glyphes originaux : aucun SF Symbol ni logo tiers n'est repris. Windows Center utilise deux
 fenêtres génériques superposées, pas le logo Microsoft.

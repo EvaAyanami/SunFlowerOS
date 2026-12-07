@@ -18,7 +18,7 @@ ISO construite en CI (GitHub Actions) et démarrée dans QEMU (UEFI + BIOS) avec
 | Icônes des applications | ✅ | 31 icônes, 16 → 512 px, et thème d'icônes Sunflower |
 | Fonds d'écran | ✅ | 3 fonds |
 | Bureau Sunflower (îlots, Dock, lanceur, contrôles, décoration) | ✅ | vraie session Plasma 6.8 capturée en CI, clair et sombre : [capture](screenshots/desktop-dark.png) ; disposition Classic et matériel réel non vérifiés |
-| Dock | ✅ | visible au démarrage réel de l'ISO (QEMU, CI) : [capture](screenshots/live-desktop.png) |
+| Dock | ✅ | visible au démarrage réel de l'ISO (QEMU, CI) : [capture](screenshots/live-installer.png) |
 | Barre supérieure | ✅ | visible au démarrage réel de l'ISO (QEMU, CI) |
 | Centre de contrôle | 🧪 | zone de notification Plasma (native), non personnalisée |
 | Welcome Center | 🧪 | tests + captures ; commandes système jamais exécutées |

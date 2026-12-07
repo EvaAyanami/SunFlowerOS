@@ -7,7 +7,7 @@
 
 pkgname=sunflower-core
 pkgver=0.1.0
-pkgrel=3
+pkgrel=4
 pkgdesc="Sunflower OS : bibliothèque Python et CLI « sunflower » (matériel, pilotes, modules, diagnostic)"
 arch=('any')
 license=('GPL-3.0-or-later')

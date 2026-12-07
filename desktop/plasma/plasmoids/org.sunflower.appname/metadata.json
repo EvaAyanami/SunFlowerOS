@@ -1,0 +1,16 @@
+{
+    "KPlugin": {
+        "Authors": [{ "Name": "Sunflower OS" }],
+        "Category": "Windows and Tasks",
+        "Description": "Name of the active application",
+        "Description[fr]": "Nom de l'application active",
+        "Icon": "start-here-sunflower",
+        "Id": "org.sunflower.appname",
+        "License": "GPL-3.0-or-later",
+        "Name": "Active Application",
+        "Name[fr]": "Application active",
+        "Version": "1.0"
+    },
+    "KPackageStructure": "Plasma/Applet",
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

@@ -97,15 +97,15 @@ def aurorae_variant(dark: bool) -> dict:
 def aurorae_decoration(v: dict) -> str:
     """decoration.svg : cadre à 9 morceaux (ombre + barre de titre aux coins arrondis).
 
-    Cadre type 80×80 : fenêtre = [24,56]×[18,50], marges des morceaux = 36 px partout.
+    Cadre type 80×92 : fenêtre = [24,56]×[18,62], marges des morceaux = 36 px (48 en bas).
     """
     m = 36
     xs = [(0, m), (m, 44), (44, 80)]
-    ys = [(0, m), (m, 44), (44, 80)]
+    ys = [(0, m), (m, 44), (44, 92)]      # bas plus haut : il contient tout l'arrondi
     names = [["topleft", "top", "topright"], ["left", "center", "right"],
              ["bottomleft", "bottom", "bottomright"]]
-    wx0, wx1, wy0, wy1 = PAD_L, 80 - PAD_R, PAD_T, 80 - PAD_B
-    sy0, sy1 = wy0 + SHADOW_DY, wy1 + SHADOW_DY          # boîte d'ombre [24,56]×[24,56]
+    wx0, wx1, wy0, wy1 = PAD_L, 80 - PAD_R, PAD_T, 92 - PAD_B
+    sy0, sy1 = wy0 + SHADOW_DY, wy1 + SHADOW_DY          # boîte d'ombre [24,56]×[24,68]
     rs = R_WIN
 
     def piece(prefix: str, gid: str, alpha: float, bar: str, ox: int) -> str:
@@ -124,7 +124,13 @@ def aurorae_decoration(v: dict) -> str:
                         f'stop-opacity="{alpha * (1 - i / 8) ** 2.2:.4f}"/>' for i in range(9))
             defs.append(f'<radialGradient id="{gname}" gradientUnits="userSpaceOnUse" cx="{cx}" cy="{cy}" r="{full}">'
                         f'<stop offset="0" stop-color="#000" stop-opacity="{alpha:.4f}"/>{g}</radialGradient>')
-            body.append(f'<rect x="{x0}" y="{y0}" width="{x1-x0}" height="{y1-y0}" fill="url(#{gname})"/>')
+            yt = cy if r == 2 else y0          # coin bas : bord droit jusqu'à cy, puis l'arrondi
+            body.append(f'<rect x="{x0}" y="{yt}" width="{x1-x0}" height="{y1-yt}" fill="url(#{gname})"/>')
+            if yt > y0:
+                a, b = (wx0, wx0 - SHADOW) if c == 0 else (wx1, wx1 + SHADOW)
+                defs.append(f'<linearGradient id="{gname}-s" gradientUnits="userSpaceOnUse" x1="{a}" y1="0" x2="{b}" y2="0">'
+                            + stops(alpha) + '</linearGradient>')
+                body.append(f'<rect x="{x0}" y="{y0}" width="{x1-x0}" height="{yt-y0}" fill="url(#{gname}-s)"/>')
         else:                     # bord : dégradé linéaire perpendiculaire
             if r == 0:
                 a, b = (0, sy0), (0, sy0 - SHADOW)
@@ -157,9 +163,11 @@ def aurorae_decoration(v: dict) -> str:
         elif gid == "right":
             body.append(rect(wx1, y0, 1, y1 - y0))
         elif gid == "bottomleft":
-            body.append(rect(wx0 - 1, y0, 1, wy1 + 1 - y0) + rect(wx0, wy1, x1 - wx0, 1))
+            body.append(f'<path d="M{wx0-1},{wy1-rs} A{ro},{ro} 0 0 0 {wx0+rs},{wy1+1} V{wy1} '
+                        f'A{rs},{rs} 0 0 1 {wx0},{wy1-rs} Z" {ring}/>' + rect(wx0 - 1, y0, 1, wy1 - rs - y0))
         elif gid == "bottomright":
-            body.append(rect(wx1, y0, 1, wy1 + 1 - y0) + rect(x0, wy1, wx1 - x0, 1))
+            body.append(f'<path d="M{wx1+1},{wy1-rs} A{ro},{ro} 0 0 1 {wx1-rs},{wy1+1} V{wy1} '
+                        f'A{rs},{rs} 0 0 0 {wx1},{wy1-rs} Z" {ring}/>' + rect(wx1, y0, 1, wy1 - rs - y0))
         elif gid == "bottom":
             body.append(rect(x0, wy1, x1 - x0, 1))
         # --- barre de titre (partie de la fenêtre comprise dans ce morceau)
@@ -169,6 +177,8 @@ def aurorae_decoration(v: dict) -> str:
             body.append(f'<path d="M{wx0},{m} V{wy0+rs} A{rs},{rs} 0 0 1 {wx0+rs},{wy0} V{m} Z" fill="{bar}"/>')
         elif gid == "topright":
             body.append(f'<path d="M{wx1-rs},{wy0} A{rs},{rs} 0 0 1 {wx1},{wy0+rs} V{m} H{wx1-rs} Z" fill="{bar}"/>')
+        elif r == 2 and c != 1:
+            pass        # coins bas : le contenu de la fenêtre, arrondi par KWin, les remplit
         elif fx1 > fx0 and fy1 > fy0:
             body.append(f'<rect x="{fx0}" y="{fy0}" width="{fx1-fx0}" height="{fy1-fy0}" fill="{bar}"/>')
         return defs, (f'<g id="{prefix}-{gid}" transform="translate({ox},0)">{box(x0, y0, x1-x0, y1-y0)}'
@@ -186,7 +196,7 @@ def aurorae_decoration(v: dict) -> str:
     groups.append(f'<rect id="decoration-maximized-center" x="200" y="0" width="16" height="16" fill="{v["bar"]}"/>')
     groups.append(f'<rect id="decoration-maximized-inactive-center" x="220" y="0" width="16" height="16" fill="{v["bar_in"]}"/>')
     body = "<defs>" + "".join(defs) + "</defs>\n" + "\n".join(groups) + "\n"
-    return svg(240, 80, body)
+    return svg(240, 92, body)
 
 
 # Pastilles : couleurs propres à Sunflower (corail / or / indigo), pas de vert.
@@ -405,6 +415,191 @@ def frame_svg(radius: int, fill_opacity: float, shadow_len: int, shadow_alpha: f
     return svg(max(side, W) + 40, oy + side, body, SCHEME_STYLE)
 
 
+# ---------------------------------------------------------------- petits éléments du style
+WIDGET_STYLE = SCHEME_STYLE + (".ColorScheme-Highlight{color:#f5b700;stop-color:#f5b700}"
+                               ".ColorScheme-NegativeText{color:#da4453;stop-color:#da4453}")
+ANY = ("topleft", "top", "topright", "left", "center", "right", "bottomleft", "bottom", "bottomright")
+
+
+class Widgets:
+    """Assemble un widgets/*.svg : cadres à 9 morceaux recolorés par le schéma."""
+
+    def __init__(self) -> None:
+        self.y, self.out = 0, []
+
+    def paint(self, cls: str, op: float) -> str:
+        return f'class="ColorScheme-{cls}" fill="currentColor" fill-opacity="{op}"'
+
+    def frame(self, prefix: str, r: int, cls: str, op: float, ring: int = 0,
+              margins: tuple[int, int] | None = None) -> None:
+        """ring=0 : plein ; ring=n : seulement un liseré de n px. margins = (vertical, horizontal)."""
+        n, w, y = 8, 2 * r + 8, self.y
+        f = self.paint(cls, op)
+        pre = f"{prefix}-" if prefix else ""
+        for i, name in enumerate(ANY):
+            c, l = i % 3, i // 3
+            x0, y0 = (0, r, r + n)[c], (0, r, r + n)[l]
+            pw, ph = (r, n, r)[c], (r, n, r)[l]
+            body = box(x0, y0, pw, ph)
+            if c != 1 and l != 1:
+                cx, cy = (r if c == 0 else r + n), (r if l == 0 else r + n)
+                sx, sy = (-1 if c == 0 else 1), (-1 if l == 0 else 1)
+                sw = 1 if sx * sy > 0 else 0
+                if ring:
+                    q = r - ring
+                    d = (f"M{cx + sx * r},{cy} A{r},{r} 0 0 {sw} {cx},{cy + sy * r} V{cy + sy * q} "
+                         f"A{q},{q} 0 0 {1 - sw} {cx + sx * q},{cy} Z")
+                else:
+                    d = f"M{cx},{cy} H{cx + sx * r} A{r},{r} 0 0 {sw} {cx},{cy + sy * r} Z"
+                body += f'<path d="{d}" {f}/>'
+            elif not ring:
+                body += f'<rect x="{x0}" y="{y0}" width="{pw}" height="{ph}" {f}/>'
+            elif name != "center":
+                lx, ly = (w - ring if name == "right" else x0), (w - ring if name == "bottom" else y0)
+                lw, lh = (n, ring) if c == 1 else (ring, n)
+                body += f'<rect x="{lx}" y="{ly}" width="{lw}" height="{lh}" {f}/>'
+            self.out.append(f'<g id="{pre}{name}" transform="translate(0,{y})">{body}</g>')
+        if margins:
+            v, h = margins
+            for side, (mw, mh) in {"top": (1, v), "bottom": (1, v), "left": (h, 1), "right": (h, 1)}.items():
+                self.out.append(f'<rect id="{pre}hint-{side}-margin" x="{w + 4}" y="{y}" width="{mw}" height="{mh}" '
+                                'fill="#f0f" fill-opacity="0"/>')
+        self.y += w + 8
+
+    def shape(self, name: str, w: float, h: float, body: str = "") -> None:
+        self.out.append(f'<g id="{name}" transform="translate(0,{self.y})">{box(0, 0, w, h)}{body}</g>')
+        self.y += int(h) + 8
+
+    def svg(self) -> str:
+        return svg(120, self.y, "\n".join(self.out) + "\n", WIDGET_STYLE)
+
+
+def task_frame(w: Widgets, prefix: str, bg: float, seed: tuple[str, float, float] | None) -> None:
+    """Icône du Dock : fond doux au survol, graine sous l'icône = application ouverte.
+
+    seed = (couleur, opacité, largeur). Le morceau « bottom » est étiré (hint-stretch-borders)."""
+    r, n, y = 7, 40, w.y
+    for i, name in enumerate(ANY):
+        c, l = i % 3, i // 3
+        x0, y0 = (0, r, r + n)[c], (0, r, r + n)[l]
+        pw, ph = (r, n, r)[c], (r, n, r)[l]
+        body = box(x0, y0, pw, ph)
+        if bg:
+            f = w.paint("Text", bg)
+            if c != 1 and l != 1:
+                cx, cy = (r if c == 0 else r + n), (r if l == 0 else r + n)
+                sx, sy = (-1 if c == 0 else 1), (-1 if l == 0 else 1)
+                body += (f'<path d="M{cx},{cy} H{cx + sx * r} A{r},{r} 0 0 {1 if sx * sy > 0 else 0} '
+                         f'{cx},{cy + sy * r} Z" {f}/>')
+            else:
+                body += f'<rect x="{x0}" y="{y0}" width="{pw}" height="{ph}" {f}/>'
+        if seed and name == "bottom":
+            cls, op, sw = seed
+            body += (f'<rect x="{r + n / 2 - sw / 2}" y="{r + n + 2.5}" width="{sw}" height="3.5" rx="1.75" '
+                     f'{w.paint(cls, op)}/>')
+        w.out.append(f'<g id="{prefix}-{name}" transform="translate(0,{y})">{body}</g>')
+    # Marges de l'icône : 48 px dans un Dock de 60, la graine tient dessous.
+    for side, (mw, mh) in {"top": (1, 4), "bottom": (1, 6), "left": (2, 1), "right": (2, 1)}.items():
+        w.out.append(f'<rect id="{prefix}-hint-{side}-margin" x="70" y="{y}" width="{mw}" height="{mh}" '
+                     'fill="#f0f" fill-opacity="0"/>')
+    w.y += 2 * r + n + 8
+
+
+def widget_files() -> dict[str, str]:
+    files = {}
+
+    w = Widgets()                                        # boutons
+    for p in ("", "toolbutton-"):
+        if not p:
+            w.frame("normal", 8, "Text", 0.10, margins=(5, 8))
+        w.frame(p + "hover", 8, "Text", 0.10, margins=(5, 8) if not p else (4, 4))
+        w.frame(p + "pressed", 8, "Text", 0.22, margins=(5, 8) if not p else (4, 4))
+        w.frame(p + "focus", 8, "Highlight", 1, ring=2, margins=(5, 8) if not p else (4, 4))
+    files["button"] = w.svg()
+
+    w = Widgets()                                        # listes et grilles
+    w.frame("normal", 8, "Text", 0)
+    w.frame("hover", 8, "Text", 0.08)
+    w.frame("selected", 8, "Highlight", 0.26)
+    w.frame("selected+hover", 8, "Highlight", 0.34)
+    files["viewitem"] = w.svg()
+
+    w = Widgets()
+    for name, op in (("normal", 0), ("hover", 0.08), ("pressed", 0.16), ("section", 0)):
+        w.frame(name, 8, "Text", op, margins=(4, 6))
+    w.shape("separator", 16, 1, f'<rect width="16" height="1" {w.paint("Text", 0.12)}/>')
+    files["listitem"] = w.svg()
+
+    w = Widgets()                                        # champs de saisie
+    w.frame("base", 9, "Text", 0.08, margins=(6, 10))
+    # Plasma déborde du champ de la valeur de ces marges : 1 px, l'anneau reste collé au bord.
+    w.frame("hover", 9, "Text", 0.20, ring=1, margins=(1, 1))
+    w.frame("focus", 10, "Highlight", 1, ring=2, margins=(1, 1))
+    w.frame("focusframe", 10, "Highlight", 1, ring=2, margins=(1, 1))
+    w.shape("hint-focus-over-base", 1, 1)
+    files["lineedit"] = w.svg()
+
+    w = Widgets()                                        # en-têtes : pas de bandeau
+    for p in ("header", "footer"):
+        w.frame(p, 8, "Text", 0)
+    for side, (mw, mh) in {"top": (1, 4), "bottom": (1, 4), "left": (4, 1), "right": (4, 1)}.items():
+        w.shape(f"hint-{side}-margin", mw, mh)
+    files["plasmoidheading"] = w.svg()
+
+    w = Widgets()                                        # onglets : pastille
+    for edge in ("north", "south", "east", "west"):
+        w.frame(f"{edge}-active-tab", 8, "Text", 0.14, margins=(4, 8))
+    files["tabbar"] = w.svg()
+
+    w = Widgets()                                        # Dock
+    w.shape("hint-stretch-borders", 1, 1)
+    for p in ("", "north-", "west-", "east-", "south-"):
+        seeds = {"normal": ("Text", 0.55, 4), "minimized": ("Text", 0.35, 4),
+                 "focus": ("Highlight", 1, 14), "attention": ("NegativeText", 1, 14), "launcher": None}
+        for state, seed in seeds.items():
+            if state != "launcher":
+                task_frame(w, p + state, 0, seed)
+            task_frame(w, p + state + "-hover", 0.10, seed)
+        task_frame(w, p + "hover", 0.10, None)
+        task_frame(w, p + "progress", 0.16, None)
+    files["tasks"] = w.svg()
+
+    w = Widgets()                                        # barres de défilement, sans rail
+    w.shape("hint-scrollbar-size", 6, 6)
+    for o in ("vertical", "horizontal"):
+        w.frame(f"background-{o}", 3, "Text", 0)
+    w.frame("slider", 3, "Text", 0.25)
+    w.frame("mouseover-slider", 3, "Text", 0.45)
+    files["scrollbar"] = w.svg()
+
+    w = Widgets()                                        # curseurs
+    w.shape("hint-handle-size", 18, 18)
+    w.shape("hint-stretch-borders", 1, 1)
+    w.frame("groove", 3, "Text", 0.18)
+    w.frame("groove-highlight", 3, "Highlight", 1)
+    for o in ("horizontal", "vertical"):
+        w.shape(f"{o}-slider-handle", 18, 18, '<circle cx="9" cy="9" r="8" fill="#fff"/>')
+        w.shape(f"{o}-slider-shadow", 20, 20, '<circle cx="10" cy="10.5" r="9.5" fill="#000" fill-opacity="0.22"/>')
+        w.shape(f"{o}-slider-hover", 18, 18, f'<circle cx="9" cy="9" r="3" {w.paint("Highlight", 1)}/>')
+        w.shape(f"{o}-slider-focus", 18, 18, f'<circle cx="9" cy="9" r="3" {w.paint("Highlight", 1)}/>')
+    files["slider"] = w.svg()
+
+    w = Widgets()                                        # interrupteurs
+    w.shape("hint-stretch-borders", 1, 1)
+    w.shape("hint-bar-size", 38, 22)
+    for st, cls, op in (("inactive", "Text", 0.22), ("active", "Highlight", 1)):
+        f = w.paint(cls, op)
+        w.shape(f"{st}-left", 11, 22, f'<path d="M11,0 A11,11 0 0 0 11,22 Z" {f}/>')
+        w.shape(f"{st}-center", 16, 22, f'<rect width="16" height="22" {f}/>')
+        w.shape(f"{st}-right", 11, 22, f'<path d="M0,0 A11,11 0 0 1 0,22 Z" {f}/>')
+    for st in ("handle", "handle-hover", "handle-pressed"):
+        w.shape(st, 22, 22, '<circle cx="11" cy="11" r="8.5" fill="#fff"/>')
+    w.shape("handle-focus", 22, 22, f'<circle cx="11" cy="11" r="3" {w.paint("Highlight", 1)}/>')
+    w.shape("handle-shadow", 24, 24, '<circle cx="12" cy="12.5" r="9.5" fill="#000" fill-opacity="0.18"/>')
+    files["switch"] = w.svg()
+    return files
+
+
 def desktoptheme_files() -> dict[str, str]:
     base = "plasma/desktoptheme/Sunflower/"
     files = {
@@ -438,6 +633,8 @@ def desktoptheme_files() -> dict[str, str]:
         opaque = frame_svg(r, 1.0, s, sa, hv, hh)
         files[base + rel] = opaque                 # sans composition (pas de flou)
         files[base + "solid/" + rel] = opaque      # panneau réglé « opaque »
+    for name, text in widget_files().items():
+        files[base + f"widgets/{name}.svg"] = text
     return files
 
 

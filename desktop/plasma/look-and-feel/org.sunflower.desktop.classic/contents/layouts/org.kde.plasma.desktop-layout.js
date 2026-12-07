@@ -46,11 +46,6 @@ function configure(widget, group, values) {
     }
 }
 
-var SUNFLOWER_ICON = "start-here-sunflower";
-var hasSunflowerIcon =
-    fileExists("/usr/share/icons/hicolor/scalable/apps/" + SUNFLOWER_ICON + ".svg") ||
-    fileExists("/usr/share/icons/hicolor/48x48/apps/" + SUNFLOWER_ICON + ".png");
-
 var LAUNCHERS = existingLaunchers([
     "applications:org.kde.dolphin.desktop",
     "preferred://browser",
@@ -92,11 +87,8 @@ var MENU_FAVORITES = existingLaunchers([
     "applications:org.sunflower.toolbox.desktop"
 ]).map(function (l) { return l.replace(/^applications:/, ""); });
 
-var kickoff = add(panel, "org.kde.plasma.kickoff");
-configure(kickoff, "General", { favorites: MENU_FAVORITES, favoritesPortedToKAstats: false });
-if (hasSunflowerIcon) {
-    configure(kickoff, "General", { icon: SUNFLOWER_ICON });
-}
+var launcher = add(panel, "org.sunflower.launcher");
+configure(launcher, "General", { favorites: MENU_FAVORITES, favoritesPortedToKAstats: false });
 
 configure(add(panel, "org.kde.plasma.icontasks"), "General", { launchers: LAUNCHERS });
 

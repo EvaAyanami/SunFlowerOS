@@ -1,10 +1,10 @@
 id = "base-desktop"
 name = "Bureau Sunflower"
-description = "KDE Plasma 6 avec la configuration Sunflower (barre supérieure, Dock, recherche)."
+description = "Îlots flottants, Dock, lanceur en couronne et recherche."
 category = "system"
 required = true
 [packages]
 repo = ["plasma-desktop", "plasma-nm", "plasma-pa", "bluedevil", "powerdevil", "kscreen",
         "kwin", "krunner", "kdeplasma-addons", "dolphin", "konsole", "kdialog", "ark", "spectacle", "kde-gtk-config",
-        "breeze-gtk", "xdg-desktop-portal-kde", "flatpak", "inter-font", "ttf-jetbrains-mono",
+        "breeze-gtk", "kvantum", "sunflower-decoration", "xdg-desktop-portal-kde", "flatpak", "inter-font", "ttf-jetbrains-mono",
         "sunflower-branding", "sunflower-desktop", "sunflower-core", "plymouth", "sunflower-boot"]

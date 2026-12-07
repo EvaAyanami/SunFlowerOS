@@ -1,8 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Disposition « Sunflower » (façon macOS) pour Plasma 6 :
-//   - barre supérieure fine : lanceur, menu global, espace, zone de notification, horloge + date ;
+// Disposition « Sunflower » pour Plasma 6 :
+//   - deux îlots flottants en haut : lanceur + application active + son menu (gauche),
+//     état du système, date et heure (droite) ;
 //   - « Dock » en bas : flottant, centré, largeur ajustée au contenu, gestionnaire de tâches
-//     à icônes avec lanceurs épinglés.
+//     à icônes avec lanceurs épinglés, corbeille.
 // Exécuté par plasmashell (moteur de scripts du bureau) quand ce Global Theme est appliqué
 // avec sa disposition, ou à la première session d'un nouvel utilisateur.
 // API : https://develop.kde.org/docs/plasma/scripting/api/
@@ -53,12 +54,6 @@ function configure(widget, group, values) {
     }
 }
 
-var SUNFLOWER_ICON = "start-here-sunflower";
-// Icône fournie par sunflower-branding ; à défaut, on garde l'icône par défaut du lanceur.
-var hasSunflowerIcon =
-    fileExists("/usr/share/icons/hicolor/scalable/apps/" + SUNFLOWER_ICON + ".svg") ||
-    fileExists("/usr/share/icons/hicolor/48x48/apps/" + SUNFLOWER_ICON + ".png");
-
 var DOCK_LAUNCHERS = existingLaunchers([
     "applications:org.kde.dolphin.desktop",
     "preferred://browser",
@@ -69,67 +64,72 @@ var DOCK_LAUNCHERS = existingLaunchers([
     "applications:systemsettings.desktop"
 ]);
 
-// ---------------------------------------------------------------- barre supérieure
-var topBar = new Panel;
-topBar.location = "top";
-topBar.height = 2 * Math.ceil(gridUnit * 1.5 / 2);   // fine, hauteur paire (≈ 26 px)
-topBar.floating = false;
-topBar.hiding = "none";
-topBar.opacity = "translucent";   // toujours translucide (flou derrière), même fenêtre agrandie
-
-// Favoris du menu (Plasma les migre vers KActivitiesStats au premier chargement si
-// favoritesPortedToKAstats=false — cf. plasma-desktop applets/kickoff/main.qml).
-var MENU_FAVORITES = existingLaunchers([
-    "preferred://browser",
-    "applications:org.sunflower.welcome.desktop",
-    "applications:org.sunflower.system.desktop",
-    "applications:org.sunflower.software.desktop",
-    "applications:org.kde.dolphin.desktop",
-    "applications:org.kde.konsole.desktop",
-    "applications:org.sunflower.ai.desktop",
-    "applications:org.sunflower.toolbox.desktop"
-]).map(function (l) { return l.replace(/^applications:/, ""); });
-
-var kickoff = add(topBar, "org.kde.plasma.kickoff");
-configure(kickoff, "General", { favorites: MENU_FAVORITES, favoritesPortedToKAstats: false });
-if (hasSunflowerIcon) {
-    configure(kickoff, "General", { icon: SUNFLOWER_ICON });
+// ---------------------------------------------------------------- îlots du haut
+function island(alignment) {
+    var p = new Panel;
+    p.location = "top";
+    p.height = 2 * Math.ceil(gridUnit * 1.8 / 2);   // ≈ 32 px, hauteur paire
+    p.alignment = alignment;
+    p.lengthMode = "fit";
+    p.floating = true;
+    p.hiding = "none";
+    p.opacity = "translucent";
+    return p;
 }
 
-add(topBar, "org.kde.plasma.appmenu");      // menu global (applications Qt/KDE, GTK partiel)
-add(topBar, "org.kde.plasma.panelspacer");
+// Favoris de la couronne (8 au plus ; migrés vers KActivitiesStats au premier chargement).
+var CROWN = existingLaunchers([
+    "preferred://browser",
+    "applications:org.kde.dolphin.desktop",
+    "applications:org.sunflower.software.desktop",
+    "applications:systemsettings.desktop",
+    "applications:org.sunflower.ai.desktop",
+    "applications:org.sunflower.toolbox.desktop",
+    "applications:org.kde.konsole.desktop",
+    "applications:org.sunflower.welcome.desktop"
+]).map(function (l) { return l.replace(/^applications:/, ""); });
 
+var left = island("left");
+configure(add(left, "org.sunflower.launcher"), "General",
+          { favorites: CROWN, favoritesPortedToKAstats: false });
+add(left, "org.sunflower.appname");
+add(left, "org.kde.plasma.appmenu");      // menu global (applications Qt/KDE, GTK partiel)
+
+var right = island("right");
 // Méthode de saisie pour les langues qui en ont besoin (même liste que le panneau par défaut KDE).
 var imeLangs = ["as", "bn", "bo", "brx", "doi", "gu", "hi", "ja", "kn", "ko", "kok", "ks", "lep",
                 "mai", "ml", "mni", "mr", "ne", "or", "pa", "sa", "sat", "sd", "si", "ta", "te",
                 "th", "ur", "vi", "zh_CN", "zh_TW"];
 if (imeLangs.indexOf(languageId) !== -1) {
-    add(topBar, "org.kde.plasma.kimpanel");
+    add(right, "org.kde.plasma.kimpanel");
 }
+add(right, "org.kde.plasma.systemtray");
 
-add(topBar, "org.kde.plasma.systemtray");
-
+// L'horloge vit à droite : centrée, elle serait recouverte par les menus longs (LibreOffice,
+// Konsole en français) sur un écran de portable.
 // Horloge : « jeu. 4 déc. 09:41 » (format QLocale, traduit selon la langue).
-configure(add(topBar, "org.kde.plasma.digitalclock"), "Appearance", {
+configure(add(right, "org.kde.plasma.digitalclock"), "Appearance", {
     showDate: true,
     dateFormat: "custom",
     customDateFormat: "ddd d MMM",
-    dateDisplayFormat: 1          // 1 = BesideTime (date à côté de l'heure)
+    dateDisplayFormat: 1,         // 1 = BesideTime (date à côté de l'heure)
+    autoFontAndSize: false,       // sinon le texte remplit toute la hauteur de l'îlot
+    fontFamily: "Inter",
+    fontSize: 10,
+    fontWeight: 700
 });
 
 // ---------------------------------------------------------------- Dock
 var dock = new Panel;
 dock.location = "bottom";
-dock.height = 2 * Math.ceil(gridUnit * 3 / 2);
+dock.height = 2 * Math.ceil(gridUnit * 3.7 / 2);   // 60 px : icônes de 48
 dock.alignment = "center";
 dock.lengthMode = "fit";      // largeur = contenu
 dock.floating = true;
 dock.hiding = "none";         // visible en permanence : plus simple pour débuter
 dock.opacity = "translucent";
 
-// Grille plein écran des applications (façon Launchpad), en tête du Dock — kdeplasma-addons.
-configure(add(dock, "org.kde.plasma.kickerdash"), "General",
-          { icon: "view-grid", favoriteApps: MENU_FAVORITES, favoritesPortedToKAstats: false });
-
 configure(add(dock, "org.kde.plasma.icontasks"), "General",
-          { launchers: DOCK_LAUNCHERS, fill: false });
+          { launchers: DOCK_LAUNCHERS, fill: false, iconSpacing: 1, indicateAudioStreams: false });
+add(dock, "org.kde.plasma.marginsseparator");
+add(dock, "org.kde.plasma.trash");

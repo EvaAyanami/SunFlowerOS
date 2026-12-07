@@ -16,7 +16,7 @@ Les traits sont convertis en contours pleins (QPainterPathStroker) : aucun strok
 import math
 
 from PySide6.QtCore import QPointF, QRectF, Qt
-from PySide6.QtGui import QPainterPath, QPainterPathStroker
+from PySide6.QtGui import QPainterPath, QPainterPathStroker, QTransform
 
 
 T30 = math.tan(math.radians(30))
@@ -407,6 +407,110 @@ def toolbox(g):
     return [(handle, "primary"), (body, "primary")]
 
 
+# ---------------------------------------------------------------- applications du système
+
+def settings(g):
+    """Fleur-engrenage : huit pétales autour d'un moyeu en réserve."""
+    petals = []
+    for k in range(8):
+        t = math.radians(45 * k)
+        p = QPainterPath()
+        p.addEllipse(QPointF(0, -30), 11 if not g.small else 12, 17)
+        petals.append(QTransform().rotateRadians(t).map(p))
+    ring = union(circle(0, 0, 30), *petals)
+    return [(minus(ring, circle(0, 0, 13 if not g.small else 14)), "primary")]
+
+
+def explorer(g):
+    """Meuble à deux tiroirs, poignées en réserve."""
+    h = 5 if not g.small else 6
+    top = minus(rrect(-42, -42, 42, -4, 9), stroke(poly((-12, -23), (12, -23)), h * 1.6))
+    low = minus(rrect(-42, 4, 42, 42, 9), stroke(poly((-12, 23), (12, 23)), h * 1.6))
+    return [(top, "primary"), (low, "secondary" if not g.small else "primary")]
+
+
+def archive(g):
+    """Paquet fermé par une fermeture à glissière."""
+    body = rrect(-36, -44, 36, 44, 11)
+    teeth = [rrect(-9 if k % 2 else 1, -44 + 12 * k, -1 if k % 2 else 9, -35 + 12 * k, 1) for k in range(5)]
+    if g.small:
+        return [(minus(body, rrect(-5, -44, 5, 5, 0), rrect(-10, 10, 10, 30, 4)), "primary")]
+    return [(minus(body, *teeth, rrect(-9, 18, 9, 36, 5)), "primary")]
+
+
+def screenshot(g):
+    """Quatre coins de cadrage et un point."""
+    w = g.w * 0.85 if not g.small else 12
+    p = QPainterPath()
+    for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1)):
+        p.addPath(poly((40 * sx, 18 * sy), (40 * sx, 40 * sy), (18 * sx, 40 * sy)))
+    return [(stroke(p, w), "primary"), (circle(0, 0, 13), "accent" if not g.small else "primary")]
+
+
+def text(g):
+    """Lignes de texte et curseur de saisie."""
+    w = g.w * 0.75 if not g.small else 10
+    p = QPainterPath()
+    for y, x1 in ((-30, 36), (-5, 36), (20, 0)):
+        p.addPath(poly((-36, y), (x1, y)))
+    return [(stroke(p, w), "primary"), (stroke(poly((20, 12), (20, 36)), w), "accent" if not g.small else "primary")]
+
+
+def document(g):
+    """Page au coin replié, deux lignes en réserve."""
+    page = poly((-32, -44), (12, -44), (32, -24), (32, 44), (-32, 44), close=True)
+    page = union(page, stroke(page, 5))
+    w = 7 if not g.small else 8
+    lines = [stroke(poly((-16, y), (16, y)), w) for y in ((2, 22) if not g.small else (5, 25))]
+    return [(minus(page, *lines), "primary")]
+
+
+def image(g):
+    """Colline et soleil dans un cadre."""
+    frame = rrect(-44, -36, 44, 36, 11)
+    hill = poly((-34, 26), (-10, -6), (6, 12), (16, 2), (34, 26), close=True)
+    return [(minus(frame, union(hill, stroke(hill, 3)), circle(20, -15, 8 if not g.small else 9)), "primary")]
+
+
+def music(g):
+    """Deux croches liées."""
+    w = g.w * 0.75 if not g.small else 10
+    return [(union(stroke(poly((-18, 28), (-18, -30), (30, -38), (30, 20)), w), circle(-28, 28, 13), circle(20, 20, 13)), "primary")]
+
+
+def video(g):
+    """Triangle de lecture aux angles ronds."""
+    t = poly((-20, -30), (30, 0), (-20, 30), close=True)
+    return [(union(t, stroke(t, 14)), "primary")]
+
+
+def calc(g):
+    """Écran et touches ; la touche « = » est dorée."""
+    out = [(rrect(-36, -44, 36, -20, 7), "primary")]
+    keys = [circle(x, y, 8.5) for y in (-2, 18, 38) for x in (-27, 0, 27)]
+    out.append((union(*keys[:-1]), "primary"))
+    out.append((keys[-1], "accent" if not g.small else "primary"))
+    return out
+
+
+def activity(g):
+    """Pouls du système."""
+    w = g.w * 0.8 if not g.small else 12
+    return [(stroke(poly((-46, 4), (-22, 4), (-8, -34), (10, 34), (22, 4), (46, 4)), w), "primary")]
+
+
+def disk(g):
+    """Lecteur : plateau, axe et témoin."""
+    body = rrect(-36, -46, 36, 46, 12)
+    plate = minus(circle(0, -12, 25), circle(0, -12, 8))
+    return [(minus(body, plate, circle(20, 31, 5)), "primary")]
+
+
+def info(g):
+    """La lettre i."""
+    return [(union(circle(0, -32, 10), stroke(poly((0, -6), (0, 36)), g.w * 1.2 if not g.small else 18)), "primary")]
+
+
 GLYPHS = {
     "sunflower-welcome": welcome,
     "sunflower-system": system,
@@ -426,4 +530,17 @@ GLYPHS = {
     "sunflower-files": files,
     "sunflower-terminal": terminal,
     "sunflower-toolbox": toolbox,
+    "sunflower-settings": settings,
+    "sunflower-explorer": explorer,
+    "sunflower-archive": archive,
+    "sunflower-screenshot": screenshot,
+    "sunflower-text": text,
+    "sunflower-document": document,
+    "sunflower-image": image,
+    "sunflower-music": music,
+    "sunflower-video": video,
+    "sunflower-calc": calc,
+    "sunflower-activity": activity,
+    "sunflower-disk": disk,
+    "sunflower-info": info,
 }

@@ -1,0 +1,16 @@
+{
+    "KPackageStructure": "Plasma/LookAndFeel",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Sunflower OS"
+            }
+        ],
+        "Category": "",
+        "Description": "Sunflower en couleurs claires ; garde la disposition en place.",
+        "Id": "org.sunflower.light",
+        "License": "GPL-3.0-or-later",
+        "Name": "Sunflower clair",
+        "Version": "0.1.0"
+    }
+}

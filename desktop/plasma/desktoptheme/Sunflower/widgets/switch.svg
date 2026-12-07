@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- FICHIER GÉNÉRÉ par desktop/tools/gen_themes.py depuis tokens.json — ne pas modifier. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="371" viewBox="0 0 120 371"><defs><style type="text/css" id="current-color-scheme">.ColorScheme-Text{color:#232629;stop-color:#232629}.ColorScheme-Background{color:#eff0f1;stop-color:#eff0f1}.ColorScheme-Highlight{color:#f5b700;stop-color:#f5b700}.ColorScheme-NegativeText{color:#da4453;stop-color:#da4453}</style></defs>
+<g id="hint-stretch-borders" transform="translate(0,0)"><rect x="0" y="0" width="1" height="1" fill="#000" fill-opacity="0"/></g>
+<g id="hint-bar-size" transform="translate(0,9)"><rect x="0" y="0" width="38" height="22" fill="#000" fill-opacity="0"/></g>
+<g id="inactive-left" transform="translate(0,39)"><rect x="0" y="0" width="11" height="22" fill="#000" fill-opacity="0"/><path d="M11,0 A11,11 0 0 0 11,22 Z" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.22"/></g>
+<g id="inactive-center" transform="translate(0,69)"><rect x="0" y="0" width="16" height="22" fill="#000" fill-opacity="0"/><rect width="16" height="22" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.22"/></g>
+<g id="inactive-right" transform="translate(0,99)"><rect x="0" y="0" width="11" height="22" fill="#000" fill-opacity="0"/><path d="M0,0 A11,11 0 0 1 0,22 Z" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.22"/></g>
+<g id="active-left" transform="translate(0,129)"><rect x="0" y="0" width="11" height="22" fill="#000" fill-opacity="0"/><path d="M11,0 A11,11 0 0 0 11,22 Z" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="1"/></g>
+<g id="active-center" transform="translate(0,159)"><rect x="0" y="0" width="16" height="22" fill="#000" fill-opacity="0"/><rect width="16" height="22" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="1"/></g>
+<g id="active-right" transform="translate(0,189)"><rect x="0" y="0" width="11" height="22" fill="#000" fill-opacity="0"/><path d="M0,0 A11,11 0 0 1 0,22 Z" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="1"/></g>
+<g id="handle" transform="translate(0,219)"><rect x="0" y="0" width="22" height="22" fill="#000" fill-opacity="0"/><circle cx="11" cy="11" r="8.5" fill="#fff"/></g>
+<g id="handle-hover" transform="translate(0,249)"><rect x="0" y="0" width="22" height="22" fill="#000" fill-opacity="0"/><circle cx="11" cy="11" r="8.5" fill="#fff"/></g>
+<g id="handle-pressed" transform="translate(0,279)"><rect x="0" y="0" width="22" height="22" fill="#000" fill-opacity="0"/><circle cx="11" cy="11" r="8.5" fill="#fff"/></g>
+<g id="handle-focus" transform="translate(0,309)"><rect x="0" y="0" width="22" height="22" fill="#000" fill-opacity="0"/><circle cx="11" cy="11" r="3" class="ColorScheme-Highlight" fill="currentColor" fill-opacity="1"/></g>
+<g id="handle-shadow" transform="translate(0,339)"><rect x="0" y="0" width="24" height="24" fill="#000" fill-opacity="0"/><circle cx="12" cy="12.5" r="9.5" fill="#000" fill-opacity="0.18"/></g>
+</svg>

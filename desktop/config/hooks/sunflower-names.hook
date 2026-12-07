@@ -1,0 +1,14 @@
+[Trigger]
+Operation = Install
+Operation = Upgrade
+Operation = Remove
+Type = Path
+Target = usr/share/applications/org.kde.*.desktop
+Target = usr/share/applications/systemsettings.desktop
+Target = usr/share/applications/kvantummanager.desktop
+Target = usr/lib/sunflower/sunflower-rename-apps
+
+[Action]
+Description = Noms des applications Sunflower...
+When = PostTransaction
+Exec = /usr/bin/sh -c '[ ! -x /usr/lib/sunflower/sunflower-rename-apps ] || exec /usr/lib/sunflower/sunflower-rename-apps'

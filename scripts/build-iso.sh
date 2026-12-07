@@ -117,12 +117,14 @@ build_packages() {
     # Dépendances de construction (les depends sunflower-* ne sont pas encore dans un dépôt :
     # makepkg tourne donc avec --nodeps, et on installe ici les makedepends/checkdepends).
     sudo pacman -S --needed --noconfirm python python-build python-installer \
-        python-setuptools python-wheel ||
+        python-setuptools python-wheel \
+        aurorae cmake extra-cmake-modules ninja qt6-tools ||
         die "installation des dépendances de construction impossible"
 
     rm -rf "$LOCAL_REPO"
     mkdir -p "$LOCAL_REPO"
-    local order=(sunflower-branding sunflower-boot sunflower-core sunflower-desktop sunflower-welcome) p
+    local order=(sunflower-branding sunflower-boot sunflower-core sunflower-desktop sunflower-welcome
+                 sunflower-decoration) p
     for p in "${order[@]}"; do
         [[ -f "$REPO_ROOT/packages/$p/PKGBUILD" ]] || die "packages/$p/PKGBUILD introuvable"
         msg2 "makepkg : $p"

@@ -158,7 +158,8 @@ class TestAppearance(unittest.TestCase):
     def test_commands(self):
         cmds = appearance.commands(theme="dark", dock_edge="left", dock_size=56, reduce_motion=True)
         self.assertEqual(cmds[0], ["plasma-apply-colorscheme", "SunflowerDark"])
-        self.assertIn("p.location = 'left';", cmds[1][-1])
+        self.assertEqual(cmds[1][-1], "kvantum-dark")
+        self.assertIn("p.location = 'left';", cmds[2][-1])
         self.assertTrue(any("AnimationDurationFactor" in c for c in cmds))
         self.assertIn("__aurorae__svg__Sunflower-Dark", cmds[-2])
 

@@ -1,0 +1,82 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Donne aux applications KDE un nom simple (« Fichiers » au lieu de « Dolphin »).
+
+Lancé en root par le hook pacman sunflower-names à chaque installation ou mise à jour d'une de
+ces applications. Copie le .desktop d'origine dans /usr/local/share/applications (prioritaire
+sur /usr/share) en ne changeant que le nom : le reste suit donc les mises à jour. Un fichier
+de même nom créé par l'administrateur n'est jamais touché. Le nom d'origine reste cherchable.
+"""
+import sys
+from pathlib import Path
+
+NAMES = {  # fichier : (en, fr)
+    "org.kde.dolphin": ("Files", "Fichiers"),
+    "org.kde.konsole": ("Terminal", "Terminal"),
+    "systemsettings": ("Settings", "Réglages"),
+    "org.kde.ark": ("Archives", "Archives"),
+    "org.kde.spectacle": ("Screenshot", "Capture d'écran"),
+    "org.kde.kate": ("Code Editor", "Éditeur de code"),
+    "org.kde.kwrite": ("Text Editor", "Éditeur de texte"),
+    "org.kde.okular": ("Documents", "Documents"),
+    "org.kde.gwenview": ("Photos", "Photos"),
+    "org.kde.elisa": ("Music", "Musique"),
+    "org.kde.haruna": ("Videos", "Vidéos"),
+    "org.kde.kcalc": ("Calculator", "Calculatrice"),
+    "org.kde.plasma-systemmonitor": ("Activity Monitor", "Moniteur d'activité"),
+    "org.kde.partitionmanager": ("Disks", "Disques"),
+    "org.kde.filelight": ("Disk Usage", "Espace disque"),
+    "org.kde.kinfocenter": ("About This Computer", "À propos de cet ordinateur"),
+    "org.kde.discover": ("Software Store", "Logithèque"),
+    "kvantummanager": ("Controls Style", "Style des contrôles"),
+}
+HIDDEN = {"kvantummanager"}      # réglage interne du thème, absent du lanceur
+MARK = "X-Sunflower-Generated=true"
+
+
+def rename(text: str, en: str, fr: str) -> str:
+    out, group, original, keywords = [], "", "", False
+    for line in text.splitlines():
+        if line.startswith("["):
+            if group == "[Desktop Entry]" and not keywords and original:
+                out.append(f"Keywords={original};")
+            group = line.strip()
+            out.append(line)
+            if group == "[Desktop Entry]":
+                out += [f"Name={en}", f"Name[fr]={fr}", MARK]
+            continue
+        if group == "[Desktop Entry]":
+            key = line.split("=", 1)[0].strip()
+            if key == "Name":
+                original = line.split("=", 1)[1].strip()
+            if key == "Name" or key.startswith("Name["):
+                continue
+            if key == "Keywords" or key.startswith("Keywords["):
+                keywords = True
+                line = line.rstrip(";") + f";{original};" if original else line
+        out.append(line)
+    if group == "[Desktop Entry]" and not keywords and original:
+        out.append(f"Keywords={original};")
+    return "\n".join(out) + "\n"
+
+
+def main(src: Path, dest: Path) -> None:
+    for app, (en, fr) in NAMES.items():
+        s, d = src / f"{app}.desktop", dest / f"{app}.desktop"
+        if d.exists() and MARK not in d.read_text(encoding="utf-8"):
+            continue                                     # fichier de l'administrateur
+        if s.is_file():
+            dest.mkdir(parents=True, exist_ok=True)
+            text = rename(s.read_text(encoding="utf-8"), en, fr)
+            # Nom générique partagé par toutes les pages de réglages : les Réglages ont le leur.
+            text = text.replace("\nIcon=preferences-system\n", "\nIcon=systemsettings\n")
+            if app in HIDDEN:
+                text = text.replace(MARK, MARK + "\nNoDisplay=true", 1)
+            d.write_text(text, encoding="utf-8")
+        else:
+            d.unlink(missing_ok=True)                    # application désinstallée
+
+
+if __name__ == "__main__":
+    a = sys.argv[1:] or ["/usr/share/applications", "/usr/local/share/applications"]
+    main(Path(a[0]), Path(a[1]))

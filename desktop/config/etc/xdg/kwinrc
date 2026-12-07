@@ -22,16 +22,16 @@ BorderActivate=9
 # titre fine de la couleur de la fenêtre, titre centré, trois pastilles à gauche, coins
 # hauts arrondis et ombre douce. Le Global Theme écrit les mêmes valeurs dans
 # ~/.config/kdedefaults ; celles-ci servent de repli (thème global changé, session neuve).
-# Clés : kwin/src/decorations/settings.cpp ; .v2 = moteur SVG d'Aurorae (Plasma 6.8).
+# Clés : kwin/src/decorations/settings.cpp ; moteur : paquet sunflower-decoration
+# (Aurorae v2 de Plasma 6.8, plus l'arrondi des quatre coins par KWin).
 #   BorderSize=None : pas de bordure visible ; Aurorae garde des zones de redimensionnement
 #   invisibles sur les côtés et en bas (aurorae/src/v2/decoration.cpp, updateResizeOnlyBorders).
 #   Boutons : X=fermer, I=réduire, A=agrandir, _=espace. Retour à droite :
 #   sunflower-window-buttons right   (retour à gauche : sunflower-window-buttons left)
-# Coins bas : Aurorae ne les arrondit pas ; il faudrait un effet tiers, non inclus (il casse
-# souvent entre deux versions de KWin).
 [org.kde.kdecoration2]
-library=org.kde.kwin.aurorae.v2
+library=org.sunflower.decoration
 theme=__aurorae__svg__Sunflower-Dark
 BorderSize=None
+BorderSizeAuto=false
 ButtonsOnLeft=XIA
 ButtonsOnRight=_

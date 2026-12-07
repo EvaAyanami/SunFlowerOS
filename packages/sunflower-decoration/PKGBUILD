@@ -1,0 +1,38 @@
+# Maintainer: Sunflower OS
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
+# Décoration de fenêtres : moteur SVG « v2 » d'Aurorae (KDE, GPL-2.0-or-later) avec un ajout,
+# setBorderRadius(), pour que KWin arrondisse lui-même les quatre coins de la fenêtre comme il
+# le fait pour Breeze. Installé sous un autre nom : l'Aurorae d'origine reste intact.
+# Écarté : l'effet KDE-Rounded-Corners (refusé à chaque version de KWin, et écran vide
+# en rendu logiciel lors de nos essais, donc risqué en machine virtuelle).
+
+pkgname=sunflower-decoration
+pkgver=6.8.4
+pkgrel=1
+pkgdesc="Sunflower OS : décoration de fenêtres aux quatre coins arrondis (Aurorae modifié)"
+arch=('x86_64')
+url="https://invent.kde.org/plasma/aurorae"
+license=('GPL-2.0-or-later')
+depends=('aurorae' 'kdecoration' 'ksvg' 'kcoreaddons' 'kconfig')
+makedepends=('cmake' 'extra-cmake-modules' 'ninja' 'qt6-tools')
+options=('!debug')
+source=("https://download.kde.org/stable/plasma/$pkgver/aurorae-$pkgver.tar.xz"
+        sunflower.patch)
+sha256sums=('6d91de8d57fdbbc52848aeda4338a5f7b1cd08b674e586dd42b28cf4952fd526'
+            'e151f4840b328135009d08745502343e3a4632054abc8637bbb04ec83293d3cf')
+
+prepare() {
+    patch -d "aurorae-$pkgver" -p1 < sunflower.patch
+}
+
+build() {
+    cmake -B build -S "aurorae-$pkgver" -G Ninja -Wno-dev \
+        -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF
+    cmake --build build --target aurorae_v2
+}
+
+package() {
+    local so; so=$(find build -name 'org.sunflower.decoration.so' -print -quit)
+    install -Dm755 "$so" "$pkgdir/usr/lib/qt6/plugins/org.kde.kdecoration3/org.sunflower.decoration.so"
+}

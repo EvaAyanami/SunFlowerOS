@@ -3,7 +3,7 @@
 # Présélection : profil « Standard »
 ---
 - name: "Bureau Sunflower"
-  description: "KDE Plasma 6 avec la configuration Sunflower (barre supérieure, Dock, recherche). Profils : Minimal, Standard, Développeur, IA, Cybersécurité, Gaming."
+  description: "Îlots flottants, Dock, lanceur en couronne et recherche. Profils : Minimal, Standard, Développeur, IA, Cybersécurité, Gaming."
   critical: true
   immutable: true
   selected: true
@@ -25,6 +25,8 @@
     - "spectacle"
     - "kde-gtk-config"
     - "breeze-gtk"
+    - "kvantum"
+    - "sunflower-decoration"
     - "xdg-desktop-portal-kde"
     - "flatpak"
     - "inter-font"

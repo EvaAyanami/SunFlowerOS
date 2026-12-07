@@ -1,0 +1,26 @@
+# Captures du bureau dans un vrai Plasma sans écran (≈ 3 min) : à utiliser avant l'ISO.
+name: Captures du bureau
+
+on:
+  push:
+    branches: ["ui/**"]
+  workflow_dispatch:
+
+concurrency:
+  group: desktop-shots-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: GPU virtuel (KWin a besoin d'un périphérique DRM, rendu par llvmpipe)
+        run: |
+          sudo modprobe vgem || sudo modprobe vkms || { find /lib/modules/$(uname -r) -name 'v*gem*' -o -name 'vkms*'; apt-cache search linux-modules | grep azure | tail -5; exit 1; }
+          ls -l /dev/dri
+      - name: Captures
+        run: docker run --rm --privileged -v /dev/dri:/dev/dri -v "$PWD:/src" -w /src archlinux:base-devel scripts/ci-desktop-setup.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: desktop-shots, path: shots}

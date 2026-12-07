@@ -168,7 +168,7 @@ class SharedBridges(unittest.TestCase):
         b = bridges.AppearanceBridge()
         cmds = b.build("dark", "left", 48, True, None)
         self.assertEqual(cmds[0], ["plasma-apply-colorscheme", "SunflowerDark"])
-        self.assertIn("p.location = 'left';", cmds[1][-1])
+        self.assertIn("p.location = 'left';", cmds[2][-1])
         self.assertIn("plasma-apply-colorscheme SunflowerDark", b.commandText("dark", "", 0, None, None))
         self.assertIn("taille", b.commandText("", "", 500, None, None))
 

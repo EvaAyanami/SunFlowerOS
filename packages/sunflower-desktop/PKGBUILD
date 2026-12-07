@@ -10,11 +10,11 @@
 
 pkgname=sunflower-desktop
 pkgver=0.1.0
-pkgrel=3
-pkgdesc="Sunflower OS : configuration du bureau Plasma 6 (barre supérieure + Dock, KRunner, Overview, couleurs)"
+pkgrel=5
+pkgdesc="Sunflower OS : bureau (îlots, Dock, lanceur en couronne, thèmes et réglages par défaut)"
 arch=('any')
 license=('GPL-3.0-or-later' 'CC-BY-SA-4.0')
-depends=('plasma-desktop' 'plasma-workspace' 'kwin' 'aurorae' 'krunner' 'kdeplasma-addons' 'dolphin' 'breeze' 'breeze-icons'
+depends=('sunflower-decoration' 'plasma-desktop' 'plasma-workspace' 'kwin' 'aurorae' 'krunner' 'kdeplasma-addons' 'dolphin' 'breeze' 'breeze-icons' 'kvantum' 'python'
          'kconfig' 'diffutils' 'grep' 'systemd' 'inter-font' 'ttf-jetbrains-mono' 'sunflower-branding')
 optdepends=('konsole: terminal épinglé dans le Dock'
             'spectacle: captures d''écran (touche Impr. écran)'
@@ -25,7 +25,7 @@ optdepends=('konsole: terminal épinglé dans le Dock'
 # non modifiées. Voir docs/DESKTOP.md.
 checkdepends=('python')
 backup=('etc/xdg/kwinrc' 'etc/xdg/kdeglobals' 'etc/xdg/krunnerrc' 'etc/xdg/dolphinrc'
-        'etc/xdg/ksplashrc' 'etc/xdg/kcm-about-distrorc')
+        'etc/xdg/ksplashrc' 'etc/xdg/kcm-about-distrorc' 'etc/xdg/Kvantum/kvantum.kvconfig')
 
 _reporoot() { realpath "$startdir/../.."; }
 
@@ -35,6 +35,8 @@ check() {
     python "$root/desktop/tools/gen_colorschemes.py" --check
     # Les thèmes Aurorae / Plasma / Plymouth commités doivent correspondre au générateur.
     python "$root/desktop/tools/gen_themes.py" --check
+    python "$root/desktop/tools/gen_kvantum.py" --check
+    python -m unittest discover -s "$root/desktop/tests"
 }
 
 package() {
@@ -52,6 +54,11 @@ package() {
         install -Dm644 "$d/plasma/look-and-feel/$lnf/contents/layouts/defaults" \
             "$pkgdir/usr/share/plasma/look-and-feel/$lnf/contents/layouts/defaults"
     done
+    install -Dm644 -t "$pkgdir/usr/share/plasma/look-and-feel/org.sunflower.desktop/contents/previews" \
+        "$d/plasma/look-and-feel/org.sunflower.desktop/contents/previews/preview.png"
+    # Thème clair : couleurs seules, sans disposition.
+    cp -r --no-preserve=ownership "$d/plasma/look-and-feel/org.sunflower.light" "$pkgdir/usr/share/plasma/look-and-feel/"
+
     # Écran de démarrage de session (logo seul) : uniquement dans le thème principal ; le
     # thème Classic le désigne par son nom (ksplashrc Theme=org.sunflower.desktop).
     local splash="$pkgdir/usr/share/plasma/look-and-feel/org.sunflower.desktop/contents/splash"
@@ -65,6 +72,16 @@ package() {
     done
     (cd "$d/plasma/desktoptheme" && find Sunflower -type f -exec \
         install -Dm644 {} "$pkgdir/usr/share/plasma/desktoptheme/{}" \;)
+
+    # Widgets Sunflower (lanceur en couronne, application active) et contrôles Kvantum.
+    (cd "$d/plasma/plasmoids" && find . -type f -exec \
+        install -Dm644 {} "$pkgdir/usr/share/plasma/plasmoids/{}" \;)
+    install -Dm644 -t "$pkgdir/usr/share/Kvantum/Sunflower" "$d"/kvantum/Sunflower/*
+    install -Dm644 "$d/config/etc/xdg/Kvantum/kvantum.kvconfig" "$pkgdir/etc/xdg/Kvantum/kvantum.kvconfig"
+
+    # Noms simples des applications KDE, refaits à chaque mise à jour (hook pacman).
+    install -Dm755 "$d/bin/sunflower-rename-apps" "$pkgdir/usr/lib/sunflower/sunflower-rename-apps"
+    install -Dm644 "$d/config/hooks/sunflower-names.hook" "$pkgdir/usr/share/libalpm/hooks/sunflower-names.hook"
 
     install -Dm644 -t "$pkgdir/usr/share/color-schemes" "$d"/plasma/color-schemes/*.colors
 

@@ -1,0 +1,33 @@
+# Valeurs écrites dans ~/.config/kdedefaults/ par KLookAndFeelManager
+# (plasma-workspace, libklookandfeel/klookandfeelmanager.cpp) à l'application du thème
+# et au démarrage de session ; l'utilisateur garde la main via Configuration du système.
+
+[kdeglobals][KDE]
+widgetStyle=kvantum
+
+[kdeglobals][General]
+ColorScheme=SunflowerLight
+
+[kdeglobals][Icons]
+Theme=Sunflower
+
+# Style Plasma Sunflower : panneaux, Dock, menus et infobulles translucides et arrondis.
+[plasmarc][Theme]
+name=Sunflower
+
+[Wallpaper]
+Image=Sunflower
+
+[kcminputrc][Mouse]
+cursorTheme=breeze_cursors
+
+# Décoration « Sunflower » : thème SVG Aurorae, moteur du paquet sunflower-decoration.
+[kwinrc][org.kde.kdecoration2]
+library=org.sunflower.decoration
+theme=__aurorae__svg__Sunflower
+NoPlugin=false
+BorderSize=None
+
+# Écran de démarrage de session : logo seul (contents/splash/Splash.qml du thème principal).
+[ksplashrc][KSplash]
+Theme=org.sunflower.desktop

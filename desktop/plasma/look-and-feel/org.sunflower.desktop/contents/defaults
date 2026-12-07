@@ -3,13 +3,13 @@
 # et au démarrage de session ; l'utilisateur garde la main via Configuration du système.
 
 [kdeglobals][KDE]
-widgetStyle=Breeze
+widgetStyle=kvantum-dark
 
 [kdeglobals][General]
 ColorScheme=SunflowerDark
 
 [kdeglobals][Icons]
-Theme=breeze
+Theme=Sunflower
 
 # Style Plasma Sunflower : panneaux, Dock, menus et infobulles translucides et arrondis.
 [plasmarc][Theme]
@@ -21,11 +21,10 @@ Image=Sunflower
 [kcminputrc][Mouse]
 cursorTheme=breeze_cursors
 
-# Décoration Aurorae « Sunflower » (moteur SVG v2 ; KWin migre aussi l'ancien
-# identifiant org.kde.kwin.aurorae, kwin/src/decorations/decorationbridge.cpp).
+# Décoration « Sunflower » : thème SVG Aurorae, moteur du paquet sunflower-decoration.
 # Variante claire : theme=__aurorae__svg__Sunflower.
 [kwinrc][org.kde.kdecoration2]
-library=org.kde.kwin.aurorae.v2
+library=org.sunflower.decoration
 theme=__aurorae__svg__Sunflower-Dark
 NoPlugin=false
 BorderSize=None

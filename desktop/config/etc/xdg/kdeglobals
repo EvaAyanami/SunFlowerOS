@@ -17,3 +17,6 @@ activeFont=Inter,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1
 # Global Theme par défaut des nouveaux utilisateurs (Sunflower : barre + Dock).
 # Disposition « Windows » : org.sunflower.desktop.classic.
 LookAndFeelPackage=org.sunflower.desktop
+# Thèmes clair et sombre proposés par la page d'accueil des Réglages.
+DefaultLightLookAndFeel=org.sunflower.light
+DefaultDarkLookAndFeel=org.sunflower.desktop

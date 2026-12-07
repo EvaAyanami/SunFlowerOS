@@ -14,11 +14,12 @@
 
 pkgname=sunflower-branding
 pkgver=0.1.0
-pkgrel=2
+pkgrel=4
 pkgdesc="Sunflower OS : identité visuelle (jetons de design, icônes, fonds d'écran)"
 arch=('any')
 license=('CC-BY-SA-4.0' 'GPL-3.0-or-later')
-depends=('hicolor-icon-theme')
+depends=('hicolor-icon-theme' 'breeze-icons')
+makedepends=('python')
 
 _reporoot() { realpath "$startdir/../.."; }
 
@@ -41,6 +42,8 @@ package() {
         [[ -e "$svg" ]] || continue
         install -Dm644 "$svg" "$pkgdir/usr/share/icons/hicolor/scalable/apps/${svg##*/}"
     done
+    # Thème d'icônes « Sunflower » : dossiers, état, alias des applications KDE (hérite de Breeze).
+    python3 "$a/icons/build_theme.py" "$pkgdir/usr/share/icons/Sunflower"
     # Icône du lanceur (start-here-sunflower) : uniquement si le symbole final existe.
     # Sans elle, la disposition Plasma garde l'icône par défaut du lanceur.
     if [[ -f "$a/branding/logo-symbol.svg" ]]; then

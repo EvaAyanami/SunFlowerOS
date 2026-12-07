@@ -1,0 +1,51 @@
+--- a/v2/CMakeLists.txt
++++ b/v2/CMakeLists.txt
+@@ -3,7 +3,7 @@
+ 
+ add_library(aurorae_v2 MODULE)
+ set_target_properties(aurorae_v2 PROPERTIES
+-    LIBRARY_OUTPUT_NAME "org.kde.kwin.aurorae.v2"
++    LIBRARY_OUTPUT_NAME "org.sunflower.decoration"
+ )
+ 
+ target_sources(aurorae_v2 PRIVATE
+--- a/v2/decoration.cpp
++++ b/v2/decoration.cpp
+@@ -32,6 +32,9 @@
+ namespace Aurorae
+ {
+ 
++// Sunflower : radius.window de assets/branding/tokens.json (coins dessinés par gen_themes.py).
++static constexpr qreal s_cornerRadius = 12;
++
+ Decoration::Decoration(QObject *parent, const QVariantList &args)
+     : KDecoration3::Decoration(parent, args)
+ {
+@@ -369,6 +372,8 @@
+ 
+ void Decoration::updateBorders()
+ {
++    setBorderRadius(KDecoration3::BorderRadius(window()->isMaximized() ? 0 : s_cornerRadius));
++
+     if (window()->isMaximized()) {
+         setBorders(m_theme->maximizedBorders(buttonSizeFactor()));
+     } else {
+@@ -514,13 +519,16 @@
+     painter.setPen(Qt::NoPen);
+     painter.setBrush(Qt::black);
+     painter.setCompositionMode(QPainter::CompositionMode_DestinationOut);
+-    painter.drawRect(innerRect);
++    painter.setRenderHint(QPainter::Antialiasing);
++    painter.drawRoundedRect(innerRect, s_cornerRadius, s_cornerRadius);
++    // Coins hauts : la barre de titre y peint déjà sa part d'ombre (paintFrame).
++    painter.drawRect(QRectF(innerRect.topLeft(), QSizeF(innerRect.width(), innerRect.height() / 2)));
+     painter.end();
+ 
+     auto shadow = std::make_shared<KDecoration3::DecorationShadow>();
+     shadow->setShadow(image);
+     shadow->setPadding(m_theme->padding());
+-    shadow->setInnerShadowRect(innerRect);
++    shadow->setInnerShadowRect(innerRect.adjusted(s_cornerRadius, s_cornerRadius, -s_cornerRadius, -s_cornerRadius));
+     setShadow(shadow);
+ 
+     m_shadow = shadow;

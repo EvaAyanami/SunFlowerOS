@@ -24,6 +24,19 @@
     "sunflower-studio":   {"label": "Project Studio",        "base": {"token": "indigo"},          "glyph": "white"},
     "sunflower-virt":     {"label": "Virtualization Center", "base": {"oklch": [0.42, 0.100, 250]}, "glyph": "white"},
     "sunflower-windows":  {"label": "Windows Center",        "base": {"oklch": [0.64, 0.120, 282]}, "glyph": "white"},
-    "sunflower-terminal": {"label": "Terminal",              "base": {"token": "graphite"},        "glyph": "white"}
+    "sunflower-terminal": {"label": "Terminal",              "base": {"token": "graphite"},        "glyph": "white"},
+    "sunflower-settings": {"label": "Réglages", "base": {"oklch": [0.4, 0.02, 265]}, "glyph": "white"},
+    "sunflower-explorer": {"label": "Fichiers", "base": {"oklch": [0.55, 0.17, 275]}, "glyph": "white"},
+    "sunflower-archive": {"label": "Archives", "base": {"oklch": [0.62, 0.1, 75]}, "glyph": "white"},
+    "sunflower-screenshot": {"label": "Capture d'écran", "base": {"oklch": [0.45, 0.06, 285]}, "glyph": "white"},
+    "sunflower-text": {"label": "Éditeur de texte", "base": {"oklch": [0.5, 0.05, 235]}, "glyph": "white"},
+    "sunflower-document": {"label": "Documents", "base": {"oklch": [0.58, 0.18, 22]}, "glyph": "white"},
+    "sunflower-image": {"label": "Images", "base": {"oklch": [0.6, 0.13, 195]}, "glyph": "white"},
+    "sunflower-music": {"label": "Musique", "base": {"oklch": [0.58, 0.2, 350]}, "glyph": "white"},
+    "sunflower-video": {"label": "Vidéos", "base": {"oklch": [0.5, 0.18, 310]}, "glyph": "white"},
+    "sunflower-calc": {"label": "Calculatrice", "base": {"oklch": [0.36, 0.02, 60]}, "glyph": "white"},
+    "sunflower-activity": {"label": "Moniteur système", "base": {"oklch": [0.46, 0.1, 155]}, "glyph": "white"},
+    "sunflower-disk": {"label": "Disques", "base": {"oklch": [0.5, 0.03, 240]}, "glyph": "white"},
+    "sunflower-info": {"label": "À propos", "base": {"oklch": [0.56, 0.14, 255]}, "glyph": "white"}
   }
 }

@@ -34,6 +34,10 @@ def commands(theme: str | None = None, dock_edge: str | None = None, dock_size: 
         if theme not in THEMES:
             raise ValueError(f"thème inconnu : {theme}")
         cmds.append(["plasma-apply-colorscheme", THEMES[theme]])
+        # Contrôles des applications (Kvantum : variante choisie par le nom du style) ; lu au
+        # lancement de chaque application. En contraste élevé, Breeze suit le schéma à la lettre.
+        style = {"light": "kvantum", "dark": "kvantum-dark", "high-contrast": "Breeze"}[theme]
+        cmds.append(["kwriteconfig6", "--file", "kdeglobals", "--group", "KDE", "--key", "widgetStyle", style])
     if accent:
         if not (accent.startswith("#") and len(accent) == 7):
             raise ValueError("couleur d'accent attendue au format #RRGGBB")
